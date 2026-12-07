@@ -3,7 +3,7 @@ import { Check, FileDown, Lock, Play, Sparkles } from 'lucide-react';
 import { useGameAudio } from '../hooks/useGameAudio';
 import { getMissionUnlockStatus } from '../services/episodeRecord';
 import { EpisodeMeta, MissionId, MissionMeta, MissionResult } from '../types/game';
-import { SeamlessStageFrame } from './SeamlessStageFrame';
+import { SeamlessStageFrame, StageFitMode } from './SeamlessStageFrame';
 
 interface EpisodeMapworldProps {
   episode: EpisodeMeta;
@@ -28,6 +28,7 @@ interface HotspotRect {
 interface MapworldConfig {
   bgImage: string;
   stageRatio: number;
+  fitMode?: StageFitMode;
   startLabel: string;
   reflectionLockMessage: string;
   hotspots: HotspotRect[];
@@ -35,17 +36,18 @@ interface MapworldConfig {
 
 export const MAPWORLD_CONFIGS: Record<number, MapworldConfig> = {
   1: {
-    bgImage: '/assets/aistudio/Gemini_Generated_Image_4k1oe4k1oe4k1oe4_77340fb5.jpg',
-    stageRatio: 2612 / 1632,
+    bgImage: '/assets/aistudio/Gemini_Generated_Image_lwyc6hlwyc6hlwyc_07b4c96e.webp',
+    stageRatio: 3168 / 1344,
+    fitMode: 'cover-landscape',
     startLabel: 'MULAI EPISODE 1',
     reflectionLockMessage:
       'Selesaikan Misi 1 hingga Misi 4 terlebih dahulu untuk membuka The Knowledge Chamber.',
     hotspots: [
-      { missionId: 'M1', top: '23%', left: '10%', width: '22%', height: '34%' },
-      { missionId: 'M2', top: '22%', left: '38%', width: '23%', height: '28%' },
-      { missionId: 'M3', top: '20%', left: '66%', width: '24%', height: '33%' },
-      { missionId: 'M4', top: '52%', left: '19%', width: '24%', height: '31%' },
-      { missionId: 'Reflection', top: '54%', left: '60%', width: '24%', height: '32%' },
+      { missionId: 'M1', top: '18%', left: '20.5%', width: '16%', height: '31%' },
+      { missionId: 'M2', top: '24%', left: '41.5%', width: '17%', height: '25%' },
+      { missionId: 'M3', top: '17%', left: '61.5%', width: '17.5%', height: '31%' },
+      { missionId: 'M4', top: '47%', left: '27.5%', width: '17.5%', height: '30%' },
+      { missionId: 'Reflection', top: '48%', left: '57%', width: '17.5%', height: '30%' },
     ],
   },
   2: {
@@ -169,6 +171,7 @@ export function EpisodeMapworld({
     <SeamlessStageFrame
       bgImage={config.bgImage}
       stageRatio={config.stageRatio}
+      fitMode={config.fitMode ?? 'contain-wings'}
       hudChildren={
         <>
           {/* Tombol Navigasi: Peta Episode (Sudut Kiri Atas) */}
@@ -182,10 +185,10 @@ export function EpisodeMapworld({
             title="Peta Episode"
             style={{
               position: 'absolute',
-              top: 'max(5.5%, calc(2.5% + env(safe-area-inset-top)))',
-              left: 'max(3%, calc(2% + env(safe-area-inset-left)))',
-              width: '7%',
-              height: '14%',
+              top: 'max(6%, calc(3.5% + env(safe-area-inset-top)))',
+              left: 'max(5.5%, calc(3.5% + env(safe-area-inset-left)))',
+              width: 'clamp(34px, 17cqmin, 92px)',
+              height: 'clamp(34px, 17cqmin, 92px)',
             }}
             className="flex cursor-pointer items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-amber-300"
           >
@@ -207,18 +210,21 @@ export function EpisodeMapworld({
             aria-label={`Unduh Hasil Episode ${episode.id}`}
             style={{
               position: 'absolute',
-              top: 'max(5.5%, calc(3% + env(safe-area-inset-top)))',
-              right: 'max(2.5%, calc(2% + env(safe-area-inset-right)))',
-              height: '7.6%',
-              padding: '0 2.2cqmin',
-              gap: '1cqmin',
-              fontSize: '2.1cqmin',
-              borderWidth: 'max(1px, 0.32cqmin)',
+              top: 'max(6.5%, calc(3.5% + env(safe-area-inset-top)))',
+              right: 'max(5%, calc(3.5% + env(safe-area-inset-right)))',
+              height: 'clamp(24px, 10.5cqmin, 52px)',
+              padding: '0 clamp(10px, 3cqmin, 24px)',
+              gap: 'clamp(4px, 1.3cqmin, 10px)',
+              fontSize: 'clamp(10px, 3.1cqmin, 17px)',
+              borderWidth: 'max(1.5px, 0.38cqmin)',
             }}
             className="episode-record-download inline-flex cursor-pointer items-center justify-center rounded-full border-white bg-emerald-600 font-bold text-white shadow-lg transition-all hover:bg-emerald-700 active:scale-95 whitespace-nowrap"
           >
             <FileDown
-              style={{ width: '2.5cqmin', height: '2.5cqmin' }}
+              style={{
+                width: 'clamp(11px, 3.4cqmin, 21px)',
+                height: 'clamp(11px, 3.4cqmin, 21px)',
+              }}
               className="shrink-0"
               aria-hidden="true"
             />
@@ -232,18 +238,21 @@ export function EpisodeMapworld({
             aria-label={config.startLabel}
             style={{
               position: 'absolute',
-              bottom: 'max(4%, calc(3% + env(safe-area-inset-bottom)))',
-              right: 'max(2.5%, calc(2% + env(safe-area-inset-right)))',
-              height: '8.5%',
-              padding: '0 2.6cqmin',
-              gap: '1.1cqmin',
-              fontSize: '2.35cqmin',
-              borderWidth: 'max(1px, 0.35cqmin)',
+              bottom: 'max(5%, calc(3.5% + env(safe-area-inset-bottom)))',
+              right: 'max(5%, calc(3.5% + env(safe-area-inset-right)))',
+              height: 'clamp(26px, 11.5cqmin, 58px)',
+              padding: '0 clamp(12px, 3.6cqmin, 30px)',
+              gap: 'clamp(5px, 1.4cqmin, 11px)',
+              fontSize: 'clamp(11px, 3.4cqmin, 19px)',
+              borderWidth: 'max(1.5px, 0.4cqmin)',
             }}
             className="font-display inline-flex cursor-pointer items-center justify-center rounded-full border-amber-200 bg-gradient-to-b from-emerald-500 to-emerald-700 font-extrabold tracking-wide text-white shadow-xl transition-all hover:scale-105 hover:brightness-110 active:scale-95 whitespace-nowrap"
           >
             <Play
-              style={{ width: '2.6cqmin', height: '2.6cqmin' }}
+              style={{
+                width: 'clamp(11px, 3.5cqmin, 22px)',
+                height: 'clamp(11px, 3.5cqmin, 22px)',
+              }}
               className="shrink-0 fill-current"
               aria-hidden="true"
             />
@@ -288,9 +297,9 @@ export function EpisodeMapworld({
                     position: 'absolute',
                     top: '2%',
                     right: '2%',
-                    width: '5.2cqmin',
-                    height: '5.2cqmin',
-                    borderWidth: 'max(1px, 0.32cqmin)',
+                    width: 'clamp(16px, 5.6cqmin, 38px)',
+                    height: 'clamp(16px, 5.6cqmin, 38px)',
+                    borderWidth: 'max(1px, 0.34cqmin)',
                   }}
                   className={`pointer-events-none inline-flex items-center justify-center rounded-full border-white shadow-lg ${
                     isCompleted
@@ -302,23 +311,35 @@ export function EpisodeMapworld({
                 >
                   {isCompleted ? (
                     <Check
-                      style={{ width: '2.9cqmin', height: '2.9cqmin' }}
+                      style={{
+                        width: 'clamp(9px, 3.1cqmin, 22px)',
+                        height: 'clamp(9px, 3.1cqmin, 22px)',
+                      }}
                       strokeWidth={3}
                       aria-hidden="true"
                     />
                   ) : !isUnlocked ? (
                     <Lock
-                      style={{ width: '2.6cqmin', height: '2.6cqmin' }}
+                      style={{
+                        width: 'clamp(8px, 2.8cqmin, 19px)',
+                        height: 'clamp(8px, 2.8cqmin, 19px)',
+                      }}
                       aria-hidden="true"
                     />
                   ) : mission.isReflection ? (
                     <Sparkles
-                      style={{ width: '2.7cqmin', height: '2.7cqmin' }}
+                      style={{
+                        width: 'clamp(9px, 2.9cqmin, 20px)',
+                        height: 'clamp(9px, 2.9cqmin, 20px)',
+                      }}
                       aria-hidden="true"
                     />
                   ) : (
                     <Play
-                      style={{ width: '2.5cqmin', height: '2.5cqmin' }}
+                      style={{
+                        width: 'clamp(8px, 2.7cqmin, 18px)',
+                        height: 'clamp(8px, 2.7cqmin, 18px)',
+                      }}
                       className="translate-x-[0.15cqmin] fill-current"
                       aria-hidden="true"
                     />

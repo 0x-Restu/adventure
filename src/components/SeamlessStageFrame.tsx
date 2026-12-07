@@ -1,4 +1,6 @@
-import { CSSProperties, ReactNode, useEffect, useRef, useState } from 'react';
+import { CSSProperties, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
+
+export type StageFitMode = 'contain-wings' | 'cover-landscape';
 
 interface SeamlessEdges {
   src: string;
@@ -29,8 +31,6 @@ function createMirroredStrip(
     canvas.height = outH;
 
     ctx.save();
-    // Flip horizontally so the exact outermost edge (x=0 or x=nw-1)
-    // meets #game-stage seam-to-seam with identical pixel values.
     ctx.translate(outW, 0);
     ctx.scale(-1, 1);
     ctx.drawImage(img, srcX, 0, srcW, nh, 0, 0, outW, outH);
@@ -53,10 +53,13 @@ function createMirroredStrip(
   return canvas.toDataURL('image/jpeg', 0.9);
 }
 
-function useSeamlessEdges(src: string): SeamlessEdges | null {
-  const [edges, setEdges] = useState<SeamlessEdges | null>(() => edgeCache.get(src) ?? null);
+function useSeamlessEdges(src: string, enabled: boolean): SeamlessEdges | null {
+  const [edges, setEdges] = useState<SeamlessEdges | null>(() =>
+    enabled ? (edgeCache.get(src) ?? null) : null,
+  );
 
   useEffect(() => {
+    if (!enabled) return;
     const cached = edgeCache.get(src);
     if (cached) {
       setEdges(cached);
@@ -87,14 +90,15 @@ function useSeamlessEdges(src: string): SeamlessEdges | null {
     return () => {
       cancelled = true;
     };
-  }, [src]);
+  }, [src, enabled]);
 
-  return edges?.src === src ? edges : null;
+  return enabled && edges?.src === src ? edges : null;
 }
 
 interface SeamlessStageFrameProps {
   bgImage: string;
   stageRatio: number;
+  fitMode?: StageFitMode;
   stageChildren: ReactNode;
   hudChildren: ReactNode;
 }
@@ -102,14 +106,14 @@ interface SeamlessStageFrameProps {
 export function SeamlessStageFrame({
   bgImage,
   stageRatio,
+  fitMode = 'contain-wings',
   stageChildren,
   hudChildren,
 }: SeamlessStageFrameProps) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const [vpSize, setVpSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
-  const edges = useSeamlessEdges(bgImage);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = viewportRef.current;
     if (!el) return;
 
@@ -131,28 +135,46 @@ export function SeamlessStageFrame({
   }, []);
 
   const vpRatio = vpSize.h > 0 ? vpSize.w / vpSize.h : stageRatio;
-  const hasSideWings = vpSize.h > 0 && vpRatio > stageRatio + 0.015;
-  const hasVerticalWings = vpSize.h > 0 && vpRatio < stageRatio - 0.015;
   const isLandscape = vpSize.h > 0 ? vpSize.w > vpSize.h : true;
+  const useCover = fitMode === 'cover-landscape' && vpSize.h > 0 && vpRatio >= 1.55;
 
-  // Calculate exact pixel box when measured; fall back cleanly to CSS container units
-  const stageStyle: CSSProperties =
-    vpSize.w > 0 && vpSize.h > 0
-      ? hasSideWings
-        ? {
-            width: `${Math.round(vpSize.h * stageRatio)}px`,
-            height: `${Math.round(vpSize.h)}px`,
-          }
-        : {
-            width: `${Math.round(vpSize.w)}px`,
-            height: `${Math.round(vpSize.w / stageRatio)}px`,
-          }
-      : {
-          width: `min(100vw, calc(100dvh * ${stageRatio}))`,
-          height: `min(100dvh, calc(100vw / ${stageRatio}))`,
+  const hasSideWings = !useCover && vpSize.h > 0 && vpRatio > stageRatio + 0.015;
+  const hasVerticalWings = !useCover && vpSize.h > 0 && vpRatio < stageRatio - 0.015;
+
+  const edges = useSeamlessEdges(bgImage, !useCover || hasVerticalWings);
+
+  let stageStyle: CSSProperties;
+  if (vpSize.w > 0 && vpSize.h > 0) {
+    if (useCover) {
+      if (vpRatio <= stageRatio) {
+        stageStyle = {
+          width: `${Math.round(vpSize.h * stageRatio)}px`,
+          height: `${Math.round(vpSize.h)}px`,
         };
+      } else {
+        stageStyle = {
+          width: `${Math.round(vpSize.w)}px`,
+          height: `${Math.round(vpSize.w / stageRatio)}px`,
+        };
+      }
+    } else if (hasSideWings) {
+      stageStyle = {
+        width: `${Math.round(vpSize.h * stageRatio)}px`,
+        height: `${Math.round(vpSize.h)}px`,
+      };
+    } else {
+      stageStyle = {
+        width: `${Math.round(vpSize.w)}px`,
+        height: `${Math.round(vpSize.w / stageRatio)}px`,
+      };
+    }
+  } else {
+    stageStyle = {
+      width: `min(100vw, calc(100dvh * ${stageRatio}))`,
+      height: `min(100dvh, calc(100vw / ${stageRatio}))`,
+    };
+  }
 
-  // Soft feather only on edges that actually have wings extending beyond them
   const maskImage =
     edges && hasSideWings
       ? 'linear-gradient(to right, transparent 0%, black 1.6%, black 98.4%, transparent 100%)'
@@ -169,14 +191,14 @@ export function SeamlessStageFrame({
       {/* Proportional, non-stretched #game-stage locking artwork + hotspots */}
       <div
         id="game-stage"
+        className="shrink-0"
         style={{
           ...stageStyle,
           position: 'relative',
-          margin: 'auto',
           containerType: 'size',
         }}
       >
-        {/* Seamless mirrored edge wings attached directly to #game-stage borders */}
+        {/* Seamless mirrored edge wings only when viewport has empty outer margins */}
         {edges && hasSideWings && (
           <>
             <div

@@ -5,7 +5,7 @@ import { getMapworldBgImage } from './EpisodeMapworld';
 const BG_IMAGE_PATH =
   '/assets/aistudio/Gemini_Generated_Image_nsck2hnsck2hnsck__1__27dff5a8.webp';
 const EPISODE_BG_IMAGE_PATH =
-  '/assets/aistudio/Gemini_Generated_Image_5lwfhw5lwfhw5lwf_45070109.jpg';
+  '/assets/aistudio/Gemini_Generated_Image_yfaep0yfaep0yfae_28d808ac.webp';
 
 export function AdventureBackdrop({
   screen,

@@ -23,8 +23,8 @@ interface EpisodeSelectScreenProps {
 }
 
 const STAGE_BG_IMAGE_PATH =
-  '/assets/aistudio/Gemini_Generated_Image_5lwfhw5lwfhw5lwf_45070109.jpg';
-const STAGE_ASPECT_RATIO = 2752 / 1536;
+  '/assets/aistudio/Gemini_Generated_Image_yfaep0yfaep0yfae_28d808ac.webp';
+const STAGE_ASPECT_RATIO = 3168 / 1344;
 
 const EPISODE_BADGE_IMAGES: Record<number, string> = {
   1: '/assets/episodes/episode-1.webp',
@@ -50,14 +50,14 @@ export function EpisodeSelectScreen({
       <SeamlessStageFrame
         bgImage={STAGE_BG_IMAGE_PATH}
         stageRatio={STAGE_ASPECT_RATIO}
+        fitMode="cover-landscape"
         hudChildren={
           <div
             className="absolute flex items-center justify-between"
             style={{
-              top: 'max(5.5%, calc(2.5% + env(safe-area-inset-top)))',
-              left: 'max(3%, calc(2% + env(safe-area-inset-left)))',
-              right: 'max(2.5%, calc(2% + env(safe-area-inset-right)))',
-              height: '7.4%',
+              top: 'max(6%, calc(3.5% + env(safe-area-inset-top)))',
+              left: 'max(5.5%, calc(3.5% + env(safe-area-inset-left)))',
+              right: 'max(5.5%, calc(3.5% + env(safe-area-inset-right)))',
             }}
           >
             <button
@@ -68,16 +68,19 @@ export function EpisodeSelectScreen({
               }}
               aria-label="Beranda"
               style={{
-                height: '100%',
-                padding: '0 2.4cqmin',
-                gap: '1.1cqmin',
-                fontSize: '2.3cqmin',
-                borderWidth: 'max(1px, 0.32cqmin)',
+                height: 'clamp(24px, 10.5cqmin, 54px)',
+                padding: '0 clamp(10px, 3.2cqmin, 24px)',
+                gap: 'clamp(4px, 1.4cqmin, 10px)',
+                fontSize: 'clamp(10px, 3.3cqmin, 18px)',
+                borderWidth: 'max(1.5px, 0.4cqmin)',
               }}
-              className="inline-flex items-center rounded-full border-white bg-violet-700 font-bold text-white shadow-md transition-all hover:bg-violet-800 active:scale-95 whitespace-nowrap"
+              className="inline-flex items-center rounded-full border-white bg-violet-700 font-bold text-white shadow-lg transition-all hover:bg-violet-800 active:scale-95 whitespace-nowrap"
             >
               <ArrowLeft
-                style={{ width: '2.6cqmin', height: '2.6cqmin' }}
+                style={{
+                  width: 'clamp(12px, 3.5cqmin, 22px)',
+                  height: 'clamp(12px, 3.5cqmin, 22px)',
+                }}
                 className="shrink-0"
                 aria-hidden="true"
               />
@@ -93,14 +96,17 @@ export function EpisodeSelectScreen({
               aria-label="Pengaturan"
               title="Pengaturan"
               style={{
-                height: '100%',
-                aspectRatio: '1 / 1',
-                borderWidth: 'max(1px, 0.32cqmin)',
+                width: 'clamp(24px, 10.5cqmin, 54px)',
+                height: 'clamp(24px, 10.5cqmin, 54px)',
+                borderWidth: 'max(1.5px, 0.4cqmin)',
               }}
-              className="inline-flex items-center justify-center rounded-full border-white bg-violet-700 text-white shadow-md transition-all hover:bg-violet-800 active:scale-95"
+              className="inline-flex items-center justify-center rounded-full border-white bg-violet-700 text-white shadow-lg transition-all hover:bg-violet-800 active:scale-95"
             >
               <Settings
-                style={{ width: '3.4cqmin', height: '3.4cqmin' }}
+                style={{
+                  width: 'clamp(13px, 4.6cqmin, 26px)',
+                  height: 'clamp(13px, 4.6cqmin, 26px)',
+                }}
                 aria-hidden="true"
               />
             </button>

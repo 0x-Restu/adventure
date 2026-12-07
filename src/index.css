@@ -75,13 +75,13 @@
 #episode-grid {
   position: absolute;
   top: 18%;
-  left: 18%;
-  width: 64%;
-  height: 55.5%;
+  left: 27.5%;
+  width: 45%;
+  height: 55%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 1% 1.5%;
+  gap: 1.5% 0.6%;
   place-items: center;
 }
 
