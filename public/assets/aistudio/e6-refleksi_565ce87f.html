@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruang Kebijaksanaan Terpadu – Episode 6 · Refleksi</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="logo" src="assets/logo.svg" width="26" height="26" alt=""><b>Kebijaksanaan Terpadu</b></div>
+  <div class="actions">
+    <span class="chip">Skor <b id="score">0</b></span>
+    <span class="chip"><span id="chip-crystal"></span>Mahkota <b id="crystal-n">0/10</b></span>
+    <button class="ghost" id="btn-restart" type="button">Ulangi refleksi</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">EPISODE 6 · REFLEKSI · INTEGRATED MATHEMATICAL THINKING</p>
+  <h1>The Chamber of Integrated Wisdom</h1>
+  <p class="sub">Merefleksikan keterpaduan konsep, representasi, model, strategi, penalaran, dan validasi serta perubahan keyakinan diri setelah menyelesaikan seluruh tantangan Episode 6.</p>
+
+  <ol class="rail" id="rail" aria-label="Adegan refleksi"></ol>
+
+  <section class="grid">
+    <div class="card stage-card">
+      <div class="card-head"><span class="tagline"><i class="dot"></i><b id="scene-tag"></b></span><span id="stage-hint" class="muted"></span></div>
+      <div class="stage" id="stage"></div>
+      <div class="card-foot muted"><span>Tidak ada jawaban yang memalukan. Refleksi jujur adalah yang terbaik</span><span>Ketuk, klik, atau seret</span></div>
+    </div>
+
+    <aside class="card panel">
+      <div class="panel-top"><b id="scene-id"></b><span class="muted" id="scene-count"></span></div>
+      <div class="bar"><i id="progress"></i></div>
+      <div class="npc">
+        <div class="avatar"><img id="npcimg" src="assets/npc-sage.svg" alt="Knowledge Sage"></div>
+        <div class="bubble" id="npc"></div>
+      </div>
+      <h2 id="title"></h2>
+      <p id="instruction" class="muted"></p>
+      <div id="feedback" class="feedback" hidden role="status" aria-live="polite"></div>
+      <div class="btnrow">
+        <button class="ghost" id="btn-hint" type="button">Butuh petunjuk?</button>
+        <button class="primary" id="btn-check" type="button"></button>
+      </div>
+      <p class="tiny muted" id="panel-note"></p>
+    </aside>
+  </section>
+
+  <section class="gate">
+    <div class="gate-main">
+      <b>Rangkuman Capaian Episode 6</b>
+      <ul id="gate">
+        <li data-g="connect">Menghubungkan beberapa konsep</li>
+        <li data-g="rep">Menggunakan representasi secara strategis</li>
+        <li data-g="model">Membangun model sesuai konteks</li>
+        <li data-g="strategy">Memilih, melaksanakan, dan mengevaluasi strategi</li>
+        <li data-g="reason">Memberikan alasan, bukti, dan validasi</li>
+        <li data-g="integrate">Mengintegrasikan seluruh proses berpikir</li>
+      </ul>
+    </div>
+    <div class="gate-crystal" id="gate-crystal"></div>
+  </section>
+
+  <details class="design">
+    <summary>Rancangan didaktis refleksi ini</summary>
+    <div class="cols">
+      <div>
+        <h3>Indikator refleksi dan keberhasilan</h3>
+        <ul>
+          <li>Menyadari keterkaitan antar-konsep.</li>
+          <li>Menentukan dan mengevaluasi representasi.</li>
+          <li>Menilai peran model dalam penyelesaian.</li>
+          <li>Menilai dan membandingkan strategi.</li>
+          <li>Mengevaluasi kekuatan alasan dan validasi.</li>
+          <li>Menyusun alur berpikir terpadu.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Learning obstacle yang didemonstrasikan</h3>
+        <ul>
+          <li>Pengetahuan terfragmentasi antar-konsep.</li>
+          <li>Ketergantungan pada satu prosedur.</li>
+          <li>Ketidaksesuaian representasi dengan tujuan.</li>
+          <li>Kesulitan membangun model.</li>
+          <li>Strategi tidak efektif atau kurang fleksibel.</li>
+          <li>Alasan dan validasi yang lemah.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kecemasan matematika (MA) yang ditangani</h3>
+        <ul>
+          <li>Rasa cemas terhadap masalah kompleks.</li>
+          <li>Ragu memilih konsep atau strategi.</li>
+          <li>Takut membuat kesalahan pada banyak langkah.</li>
+          <li>Kurang percaya diri mengintegrasikan konsep.</li>
+          <li>Peningkatan kepercayaan diri dirayakan lewat perbandingan awal dan akhir.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<script src="e6ref.js"></script>
+<script src="../episode-record.js"></script>
+</body>
+</html>

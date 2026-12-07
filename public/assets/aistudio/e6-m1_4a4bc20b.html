@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexus Koneksi Matematis – Episode 6 · Misi 1</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="logo" src="assets/logo.svg" width="26" height="26" alt=""><b>Berpikir Matematis Terpadu</b></div>
+  <div class="actions">
+    <span class="chip">Skor <b id="score">0</b></span>
+    <span class="chip"><span id="chip-crystal"></span>Kristal <b id="crystal-n">0/5</b></span>
+    <a class="ghost" href="../E01_M01_S02-S05_8_Alternatif/index.html#episodes">Pilih episode</a>
+    <button class="ghost" id="btn-restart" type="button">Ulangi misi</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">EPISODE 6 · MISI 1 · DT 6.1 INTEGRATE</p>
+  <h1>The Nexus of Mathematical Connections</h1>
+  <p class="sub">Mengidentifikasi, menghubungkan, dan mengoordinasikan beberapa konsep (pecahan, desimal, operasi, dan konteks) dalam satu situasi masalah.</p>
+
+  <ol class="rail" id="rail" aria-label="Adegan misi"></ol>
+
+  <section class="grid">
+    <div class="card stage-card">
+      <div class="card-head"><span class="tagline"><i class="dot"></i><b id="scene-tag"></b></span><span id="stage-hint" class="muted"></span></div>
+      <div class="stage" id="stage"></div>
+      <div class="card-foot muted"><span>Kristal menyala setiap kali satu adegan selesai</span><span>Ketuk, klik, atau seret</span></div>
+    </div>
+
+    <aside class="card panel">
+      <div class="panel-top"><b id="scene-id"></b><span class="muted" id="scene-count"></span></div>
+      <div class="bar"><i id="progress"></i></div>
+      <div class="npc">
+        <div class="avatar"><img id="npcimg" src="assets/npc-sage.svg" alt="Knowledge Sage"></div>
+        <div class="bubble" id="npc"></div>
+      </div>
+      <h2 id="title"></h2>
+      <p id="instruction" class="muted"></p>
+      <div id="feedback" class="feedback" hidden role="status" aria-live="polite"></div>
+      <div class="btnrow">
+        <button class="ghost" id="btn-hint" type="button">Butuh petunjuk?</button>
+        <button class="primary" id="btn-check" type="button"></button>
+      </div>
+      <p class="tiny muted" id="panel-note">Kamu bisa mengubah jawaban sebelum memeriksa. Salah itu bagian dari proses.</p>
+    </aside>
+  </section>
+
+  <section class="gate">
+    <div class="gate-main">
+      <b>Concept Integration Gate</b>
+      <ul id="gate">
+        <li data-g="info">Mengidentifikasi informasi penting</li>
+        <li data-g="concept">Menentukan konsep yang relevan</li>
+        <li data-g="network">Menyusun hubungan dan urutan konsep</li>
+        <li data-g="integrated">Menyelesaikan secara terintegrasi</li>
+      </ul>
+    </div>
+    <div class="gate-crystal" id="gate-crystal"></div>
+  </section>
+
+  <details class="design">
+    <summary>Rancangan didaktis misi ini</summary>
+    <div class="cols">
+      <div>
+        <h3>Tujuan didaktis per adegan</h3>
+        <ul>
+          <li><b>S01</b> Memahami situasi masalah multi-konsep dan mengidentifikasi informasi penting.</li>
+          <li><b>S02</b> Mengidentifikasi konsep matematika yang relevan untuk tiap tahap situasi.</li>
+          <li><b>S03</b> Membangun hubungan dan urutan antar-konsep dalam bentuk peta atau alur.</li>
+          <li><b>S04</b> Menyelesaikan masalah secara terstruktur sesuai hubungan konsep yang dibuat.</li>
+          <li><b>S05</b> Merefleksikan keterhubungan konsep, strategi, dan proses penyelesaian.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hambatan belajar yang ditargetkan</h3>
+        <ul>
+          <li>Pengetahuan terfragmentasi antar-konsep.</li>
+          <li>Ketergantungan pada satu prosedur.</li>
+          <li>Kesulitan menghubungkan operasi.</li>
+          <li>Salah urutan langkah penyelesaian.</li>
+          <li>Konversi representasi yang tidak tepat.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kecemasan matematika (MA) yang ditangani</h3>
+        <ul>
+          <li>Rasa ragu menghadapi masalah multi-konsep.</li>
+          <li>Takut salah memilih operasi atau konsep.</li>
+          <li>Kecemasan karena masalah tampak kompleks.</li>
+          <li>Kurang percaya diri menggabungkan beberapa konsep.</li>
+          <li>Kepercayaan diri dibangun lewat alur yang jelas, umpan balik suportif, dan petunjuk bertahap.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<script src="../episode-record.js"></script>
+<script src="e6m1.js"></script>
+<script src="../audio_game/game-audio.js"></script>
+</body>
+</html>

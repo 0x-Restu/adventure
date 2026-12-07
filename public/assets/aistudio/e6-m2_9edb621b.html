@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Labirin Representasi – Episode 6 · Misi 2</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="logo" src="assets/logo.svg" width="26" height="26" alt=""><b>Berpikir Matematis Terpadu</b></div>
+  <div class="actions">
+    <span class="chip">Skor <b id="score">0</b></span>
+    <span class="chip"><span id="chip-crystal"></span>Prisma <b id="crystal-n">0/5</b></span>
+    <button class="ghost" id="btn-restart" type="button">Ulangi misi</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">EPISODE 6 · MISI 2 · DT 6.2 COORDINATE</p>
+  <h1>The Labyrinth of Representations</h1>
+  <p class="sub">Menggunakan dan mengoordinasikan berbagai representasi (pecahan, desimal, visual, garis bilangan, dan simbol) secara strategis dan konsisten.</p>
+
+  <ol class="rail" id="rail" aria-label="Adegan misi"></ol>
+
+  <section class="grid">
+    <div class="card stage-card">
+      <div class="card-head"><span class="tagline"><i class="dot"></i><b id="scene-tag"></b></span><span id="stage-hint" class="muted"></span></div>
+      <div class="stage" id="stage"></div>
+      <div class="card-foot muted"><span>Prisma menyala setiap kali satu adegan selesai</span><span>Ketuk, klik, atau seret</span></div>
+    </div>
+
+    <aside class="card panel">
+      <div class="panel-top"><b id="scene-id"></b><span class="muted" id="scene-count"></span></div>
+      <div class="bar"><i id="progress"></i></div>
+      <div class="npc">
+        <div class="avatar"><img id="npcimg" src="assets/npc-keeper.svg" alt="Penjaga Representasi"></div>
+        <div class="bubble" id="npc"></div>
+      </div>
+      <h2 id="title"></h2>
+      <p id="instruction" class="muted"></p>
+      <div id="feedback" class="feedback" hidden role="status" aria-live="polite"></div>
+      <div class="btnrow">
+        <button class="ghost" id="btn-hint" type="button">Butuh petunjuk?</button>
+        <button class="primary" id="btn-check" type="button"></button>
+      </div>
+      <p class="tiny muted" id="panel-note">Kamu bisa mengubah jawaban sebelum memeriksa. Salah itu bagian dari proses.</p>
+    </aside>
+  </section>
+
+  <section class="gate">
+    <div class="gate-main">
+      <b>Representation Coordination Gate</b>
+      <ul id="gate">
+        <li data-g="choose">Memilih representasi sesuai tujuan</li>
+        <li data-g="convert">Melakukan konversi yang setara</li>
+        <li data-g="combine">Mengombinasikan dua representasi atau lebih</li>
+        <li data-g="explain">Menjelaskan hubungan dan kesimpulan secara logis</li>
+      </ul>
+    </div>
+    <div class="gate-crystal" id="gate-crystal"></div>
+  </section>
+
+  <details class="design">
+    <summary>Rancangan didaktis misi ini</summary>
+    <div class="cols">
+      <div>
+        <h3>Tujuan didaktis per adegan</h3>
+        <ul>
+          <li><b>S06</b> Memahami pentingnya representasi dan fungsinya dalam penyelesaian masalah.</li>
+          <li><b>S07</b> Memilih representasi yang paling tepat sesuai tujuan (membandingkan).</li>
+          <li><b>S08</b> Melakukan konversi antarrepresentasi (pecahan, desimal, visual) secara setara.</li>
+          <li><b>S09</b> Mengombinasikan beberapa representasi untuk menjelaskan hubungan nilai.</li>
+          <li><b>S10</b> Merefleksikan pemilihan dan penggunaan representasi untuk menyelesaikan masalah secara strategis.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hambatan belajar yang ditargetkan</h3>
+        <ul>
+          <li>Hanya bergantung pada satu bentuk representasi.</li>
+          <li>Kesalahan konversi pecahan–desimal.</li>
+          <li>Tidak memahami kesetaraan nilai.</li>
+          <li>Kesulitan memilih representasi sesuai tujuan.</li>
+          <li>Tidak menghubungkan beberapa representasi.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kecemasan matematika (MA) yang ditangani</h3>
+        <ul>
+          <li>Rasa ragu ketika mengubah bentuk bilangan.</li>
+          <li>Takut salah memilih representasi.</li>
+          <li>Cemas saat diminta menjelaskan alasan.</li>
+          <li>Kurang percaya diri menghubungkan banyak representasi.</li>
+          <li>Merasa terbebani saat memeriksa kembali nilai.</li>
+          <li>Penanganan: baris contoh pada tabel konversi, umpan balik yang menyebut penyebab kesalahan, dan petunjuk bertahap.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<script src="../episode-record.js"></script>
+<script src="e6m2.js"></script>
+<script src="../audio_game/game-audio.js"></script>
+</body>
+</html>

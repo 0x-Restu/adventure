@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    overscroll-behavior-y: contain;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  [role="button"],
+  a {
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-pt {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-px {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.game-title-stroke {
+  -webkit-text-stroke: 2px #0f294a;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px 0 #0c2340) drop-shadow(0 8px 14px rgba(12, 35, 64, 0.35));
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .landscape-compact-title {
+    transform: scale(0.88);
+    transform-origin: center top;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#game-stage {
+  aspect-ratio: 16 / 9;
+  width: min(100vw, 177.78vh);
+  width: min(100vw, 177.78dvh);
+  height: min(100vh, 56.25vw);
+  height: min(100dvh, 56.25vw);
+  position: relative;
+  margin: auto;
+  container-type: size;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+@media (orientation: landscape) and (min-aspect-ratio: 14 / 9) and (max-aspect-ratio: 22 / 9) {
+  #game-stage {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    aspect-ratio: auto;
+  }
+}
+
+#episode-grid {
+  position: absolute;
+  top: 18%;
+  left: 18%;
+  width: 64%;
+  height: 55.5%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 1% 1.5%;
+  place-items: center;
+}
+
+.mapworld-hotspot {
+  position: absolute;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, filter 0.16s ease, background-color 0.16s ease;
+}
+
+.mapworld-hotspot:hover,
+.mapworld-hotspot:active,
+.mapworld-hotspot:focus-visible {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 12px rgba(255, 220, 100, 0.8));
+}

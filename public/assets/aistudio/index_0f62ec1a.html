@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e7">
+    <title>Episode 2 · Makna Pembagian Pecahan</title>
+    <link rel="stylesheet" href="../E01_M01_S02-S05_8_Alternatif/style.css">
+    <link rel="stylesheet" href="episode.css">
+  </head>
+  <body>
+    <main>
+      <section class="episode-map" id="episode-map" aria-label="Peta Episode 2">
+        <div class="map-artwork">
+          <img src="../halaman_episod2.png" alt="Peta Episode 2: Makna Pembagian Pecahan, dengan empat misi dan ruang refleksi">
+          <button class="map-hotspot mission-one" id="mission-one" type="button" aria-label="Misi 1: The River of Measures">
+            <span class="visually-hidden">Misi 1: The River of Measures</span>
+          </button>
+          <button class="map-hotspot mission-two" id="mission-two" type="button" aria-label="Misi 2: The Bridge of Units">
+            <span class="visually-hidden">Misi 2: The Bridge of Units</span>
+          </button>
+          <button class="map-hotspot mission-three" id="mission-three" type="button" aria-label="Misi 3: Observatory of Infinite Ratios">
+            <span class="visually-hidden">Misi 3: Observatory of Infinite Ratios</span>
+          </button>
+          <button class="map-hotspot mission-four" id="mission-four" type="button" aria-label="Misi 4: Kingdom Supply Expedition">
+            <span class="visually-hidden">Misi 4: Kingdom Supply Expedition</span>
+          </button>
+          <button class="map-hotspot reflection" id="episode-reflection" type="button" aria-label="Reflection: The Chamber of Measured Wisdom">
+            <span class="visually-hidden">Reflection: The Chamber of Measured Wisdom</span>
+          </button>
+          <button class="map-hotspot start-episode" id="start-episode" type="button" aria-label="Mulai Episode 2">
+            <span class="visually-hidden">Mulai Episode 2</span>
+          </button>
+          <button class="map-hotspot episode-list" id="episode-list" type="button" aria-label="Kembali ke peta episode">
+            <span class="visually-hidden">Kembali ke peta episode</span>
+          </button>
+          <p class="map-notice" id="map-notice" role="status" hidden></p>
+        </div>
+      </section>
+
+      <section class="mission-screen" id="mission-screen" aria-label="Misi 1: The River of Measures" hidden>
+        <header class="topbar">
+          <a class="brand" href="#" aria-label="Peta Episode 2">
+            <span class="brand-mark" aria-hidden="true">✿</span>
+            <span>Episode <strong>2</strong></span>
+          </a>
+          <nav class="game-nav-actions" aria-label="Navigasi misi">
+            <button class="home-button" id="back-to-map" type="button"><span aria-hidden="true">⌂</span> Peta episode</button>
+            <button class="reset-button" id="restart-mission" type="button">↻ <span>Ulangi misi</span></button>
+          </nav>
+        </header>
+
+        <main class="page">
+          <section class="intro">
+            <div>
+              <p class="eyebrow">EPISODE 2 <span>•</span> MISI 1</p>
+              <h1>The River of Measures</h1>
+              <p class="intro-copy">Ukur panjang sungai dengan satuan pecahan dan temukan makna pembagian.</p>
+            </div>
+            <div class="mission-stamp"><span aria-hidden="true">🌊</span><span>Belajar sambil<br><strong>berpetualang</strong></span></div>
+          </section>
+
+          <div class="game-layout">
+            <section class="garden-card" aria-label="Ilustrasi interaktif The River of Measures">
+              <div class="garden-heading">
+                <span class="garden-label"><span class="status-dot"></span> SUNGAI UKUR</span>
+                <span class="garden-tip" id="garden-tip">Pilih bagian sungai</span>
+              </div>
+              <div class="garden-board" id="scene-frame">
+                <img class="garden-image" id="scene-image" src="PM-1.png" alt="S01: Discovering the Quantity">
+                <div class="scene-interactions" id="scene-interactions"></div>
+              </div>
+              <div class="garden-foot">
+                <span><span class="legend-swatch"></span> Interaksi langsung pada gambar</span>
+                <span id="scene-caption">S01 · Mengamati panjang sungai</span>
+              </div>
+            </section>
+
+            <aside class="mission-card" aria-live="polite">
+              <div class="progress-row">
+                <span id="step-label">S01 · MENGAMATI</span>
+                <span id="progress-label">1 dari 5</span>
+              </div>
+              <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+              <div class="mission-content">
+                <span class="scene-icon" id="scene-icon" aria-hidden="true">🔎</span>
+                <p class="eyebrow" id="step-kicker">MISI 1 · THE RIVER OF MEASURES</p>
+                <h2 id="step-title">Menemukan panjang sungai</h2>
+                <p class="mission-description" id="step-instruction"></p>
+              </div>
+
+              <div class="selection-box" id="selection-box">
+                <div class="selection-topline">
+                  <span id="selection-title">Pengamatan</span>
+                  <strong id="selection-count">0 <small>/ 3</small></strong>
+                </div>
+                <div class="mini-progress" aria-hidden="true"><span id="selection-fill"></span></div>
+                <p class="selection-hint" id="selection-hint">Pilih tiga bagian sungai.</p>
+              </div>
+
+              <form class="reflection-form" id="reflection-form" hidden>
+                <label for="reflection-one">Apa yang kamu pelajari tentang pembagian pecahan sebagai mengukur?</label>
+                <textarea id="reflection-one" rows="2"></textarea>
+                <label for="reflection-two">Mengapa hasil pembagian kadang dapat lebih besar dari bilangan yang dibagi?</label>
+                <textarea id="reflection-two" rows="2"></textarea>
+                <label for="reflection-three">Apa hal penting yang perlu kamu ingat dari kegiatan hari ini?</label>
+                <textarea id="reflection-three" rows="2"></textarea>
+              </form>
+
+              <div class="feedback" id="feedback" role="status" hidden></div>
+              <button class="primary-button" id="action-button" type="button">
+                <span id="action-label">Periksa pilihan</span><span aria-hidden="true">→</span>
+              </button>
+              <p class="tiny-note" id="tiny-note">Kamu bisa mengubah pilihan sebelum memeriksa jawaban.</p>
+            </aside>
+          </div>
+
+          <footer class="page-footer">
+            <span>🌊 Mengukur berarti mencari berapa banyak satuan yang muat.</span>
+            <span id="footer-step">Misi 1 · The River of Measures</span>
+          </footer>
+        </main>
+      </section>
+    </main>
+    <p id="episode-record-status" role="status" hidden></p>
+    <script src="../episode-record.js"></script>
+    <script src="episode.js"></script>
+    <script src="../audio_game/game-audio.js"></script>
+  </body>
+</html>

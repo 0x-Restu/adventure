@@ -1,0 +1,6 @@
+{
+  "name": "Fraction Adventure",
+  "description": "Game edukasi matematika interaktif bertema petualangan pecahan dan desimal dengan 6 episode, peta misi, pencatat progres lokal, laporan PDF, dan audio prosedural.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

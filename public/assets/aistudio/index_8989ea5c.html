@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e7">
+    <title>Episode 2 · Misi 3: The Observatory of Infinite Ratios</title>
+    <link rel="stylesheet" href="../E01_M01_S02-S05_8_Alternatif/style.css">
+    <link rel="stylesheet" href="mission.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../E2_M1/index.html" aria-label="Peta Episode 2">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>Episode <strong>2</strong></span>
+      </a>
+      <nav class="game-nav-actions" aria-label="Navigasi misi">
+        <button class="home-button" id="back-to-map" type="button"><span aria-hidden="true">⌂</span> Peta episode</button>
+        <button class="reset-button" id="restart-mission" type="button">↻ <span>Ulangi misi</span></button>
+      </nav>
+    </header>
+
+    <main class="page mission-three">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">EPISODE 2 <span>•</span> MISI 3</p>
+          <h1>The Observatory of Infinite Ratios</h1>
+          <p class="intro-copy">Amati pola pengukuran, samakan unit, dan jelaskan aturan pembagian pecahan.</p>
+        </div>
+        <div class="mission-stamp"><span aria-hidden="true">🔭</span><span>Belajar sambil<br><strong>berpetualang</strong></span></div>
+      </section>
+
+      <div class="game-layout">
+        <section class="garden-card" aria-label="Ilustrasi observatorium">
+          <div class="garden-heading">
+            <span class="garden-label"><span class="status-dot"></span> THE OBSERVATORY OF INFINITE RATIOS</span>
+            <span class="garden-tip" id="garden-tip">Amati pola</span>
+          </div>
+          <div class="garden-board scene-board">
+            <img class="garden-image" id="scene-image" src="assets/backgrounds/BG_E02_M03_S11.png" alt="Observatorium untuk scene S11">
+            <img class="garden-overlay" id="scene-overlay" src="assets/overlays/OV_E02_M03_S11_A.png" alt="">
+            <img class="scene-npc" src="assets/npc/NPC_Ancient_Scholar.png" alt="Pemandu observatorium">
+          </div>
+          <div class="garden-foot">
+            <span><span class="legend-swatch"></span> Amati ilustrasi, model, dan petunjuk</span>
+            <span id="scene-caption">S11 · Observing Measurement Patterns</span>
+          </div>
+        </section>
+
+        <aside class="mission-card" aria-live="polite">
+          <div class="progress-row">
+            <span id="step-label">S11 · OBSERVING</span>
+            <span id="progress-label">1 dari 5</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+          <div class="mission-content">
+            <span class="scene-icon" id="scene-icon" aria-hidden="true">🔎</span>
+            <p class="eyebrow" id="step-kicker">MISI 3 · THE OBSERVATORY OF INFINITE RATIOS</p>
+            <h2 id="step-title">Mengamati pola pengukuran</h2>
+            <p class="mission-description" id="step-instruction"></p>
+          </div>
+
+          <section class="mission-interaction" id="mission-interaction" aria-label="Aktivitas tahap ini"></section>
+
+          <div class="selection-box" id="selection-box">
+            <div class="selection-topline">
+              <span id="selection-title">Kemajuan</span>
+              <strong id="selection-count">0 <small>/ 1</small></strong>
+            </div>
+            <div class="mini-progress" aria-hidden="true"><span id="selection-fill"></span></div>
+            <p class="selection-hint" id="selection-hint"></p>
+          </div>
+
+          <div class="feedback" id="feedback" role="status" hidden></div>
+          <button class="primary-button" id="action-button" type="button">
+            <span id="action-label">Periksa pilihan</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="tiny-note" id="tiny-note">Kamu bisa mencoba kembali tanpa penalti.</p>
+        </aside>
+      </div>
+
+      <footer class="page-footer">
+        <span>🔭 Pembagian sebagai pengukuran: berapa banyak unit yang termuat?</span>
+        <span id="footer-step">Misi 3 · The Observatory of Infinite Ratios</span>
+      </footer>
+    </main>
+    <script src="../episode-record.js"></script>
+    <script src="mission.js"></script>
+    <script src="../audio_game/game-audio.js"></script>
+  </body>
+</html>

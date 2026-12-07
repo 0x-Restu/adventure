@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e7">
+    <title>Misi 4 · Village Harvest Festival</title>
+    <link rel="stylesheet" href="../E01_M01_S02-S05_8_Alternatif/style.css">
+    <link rel="stylesheet" href="mission.css">
+  </head>
+  <body class="mission-four">
+    <header class="topbar">
+      <a class="brand" href="../E01_M01_S02-S05_8_Alternatif/index.html#mission-map" aria-label="Kembali ke peta misi Episode 1">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>Kebun <strong>Pecahan</strong></span>
+      </a>
+      <nav class="game-nav-actions" aria-label="Navigasi game">
+        <button class="home-button" id="home-button" type="button"><span aria-hidden="true">⌂</span> Peta misi</button>
+        <button class="reset-button" id="restart-button" type="button">↻ <span>Ulangi misi</span></button>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">EPISODE 1 <span>•</span> MISI 4</p>
+          <h1>Village Harvest Festival</h1>
+          <p class="intro-copy">Gunakan pecahan untuk membantu warga menentukan jumlah beras untuk kue festival.</p>
+        </div>
+        <div class="mission-stamp"><span aria-hidden="true">🌾</span><span>Belajar sambil<br><strong>berpetualang</strong></span></div>
+      </section>
+
+      <div class="game-layout">
+        <section class="garden-card" aria-label="Ilustrasi misi Village Harvest Festival">
+          <div class="garden-heading">
+            <span class="garden-label"><span class="status-dot"></span> VILLAGE HARVEST FESTIVAL</span>
+            <span class="garden-tip" id="garden-tip">Amati hubungan bagian</span>
+          </div>
+          <div class="garden-board">
+            <img class="garden-image" id="scene-art" src="02_Preview_With_Backgrounds/PREVIEW_E01_M04_S17_A_Relasi_Bagian.jpg" alt="Persediaan beras dan hubungan pecahan untuk kue festival">
+            <div class="mission-interactions" id="mission-interactions" aria-label="Interaksi pada ilustrasi"></div>
+          </div>
+          <div class="garden-foot">
+            <span><span class="legend-swatch"></span> Model visual dan jumlah beras</span>
+          </div>
+        </section>
+
+        <aside class="mission-card" aria-live="polite">
+          <div class="progress-row">
+            <span id="scene-label">S17 · RELASI BAGIAN</span>
+            <span id="progress-label">1 dari 8</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+          <div class="mission-content">
+            <span class="scene-icon" id="scene-icon" aria-hidden="true">🔎</span>
+            <p class="eyebrow" id="mission-kicker">MISI 4 · MEMAHAMI CERITA</p>
+            <h2 id="mission-title">Apa yang diminta warga?</h2>
+            <p class="mission-description" id="mission-description"></p>
+          </div>
+          <div class="panel-answer-area" id="panel-answer-area"></div>
+
+          <div class="selection-box" id="selection-box">
+            <div class="selection-topline">
+              <span id="selection-title">Pilihanmu</span>
+              <strong id="selection-count">Belum dipilih</strong>
+            </div>
+            <div class="mini-progress" aria-hidden="true"><span id="selection-fill"></span></div>
+            <p class="selection-hint" id="selection-hint">Pilih jawaban pada gambar.</p>
+          </div>
+
+          <div class="feedback" id="feedback" role="status" hidden></div>
+
+          <button class="primary-button" id="action-button" type="button">
+            <span id="action-label">Lanjutkan</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="tiny-note" id="tiny-note">Kamu bisa mencoba kembali jika jawaban belum tepat.</p>
+        </aside>
+      </div>
+
+      <footer class="page-footer">
+        <span>🔷 Hubungkan cerita, model pecahan, dan keputusan.</span>
+        <span id="footer-tip">Kamu bisa mencoba kembali jika jawaban belum tepat.</span>
+      </footer>
+    </main>
+    <script src="../episode-record.js"></script>
+    <script src="mission.js"></script>
+    <script src="../audio_game/game-audio.js"></script>
+  </body>
+</html>

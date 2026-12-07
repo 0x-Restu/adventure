@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bengkel Strategi – Episode 6 · Misi 3</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="logo" src="assets/logo.svg" width="26" height="26" alt=""><b>Berpikir Matematis Terpadu</b></div>
+  <div class="actions">
+    <span class="chip">Skor <b id="score">0</b></span>
+    <span class="chip"><span id="chip-crystal"></span>Lambang <b id="crystal-n">0/5</b></span>
+    <button class="ghost" id="btn-restart" type="button">Ulangi misi</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">EPISODE 6 · MISI 3 · DT 6.3 STRATEGIZE</p>
+  <h1>The Forge of Integrated Strategies</h1>
+  <p class="sub">Merencanakan, memilih, mengombinasikan, melaksanakan, memonitor, dan mengevaluasi strategi penyelesaian masalah multi-konsep secara efektif.</p>
+
+  <ol class="rail" id="rail" aria-label="Adegan misi"></ol>
+
+  <section class="grid">
+    <div class="card stage-card">
+      <div class="card-head"><span class="tagline"><i class="dot"></i><b id="scene-tag"></b></span><span id="stage-hint" class="muted"></span></div>
+      <div class="stage" id="stage"></div>
+      <div class="card-foot muted"><span>Lambang menyala setiap kali satu adegan selesai</span><span>Ketuk, klik, atau seret</span></div>
+    </div>
+
+    <aside class="card panel">
+      <div class="panel-top"><b id="scene-id"></b><span class="muted" id="scene-count"></span></div>
+      <div class="bar"><i id="progress"></i></div>
+      <div class="npc">
+        <div class="avatar"><img id="npcimg" src="assets/npc-master.svg" alt="Master Strategi"></div>
+        <div class="bubble" id="npc"></div>
+      </div>
+      <h2 id="title"></h2>
+      <p id="instruction" class="muted"></p>
+      <div id="feedback" class="feedback" hidden role="status" aria-live="polite"></div>
+      <div class="btnrow">
+        <button class="ghost" id="btn-hint" type="button">Butuh petunjuk?</button>
+        <button class="primary" id="btn-check" type="button"></button>
+      </div>
+      <p class="tiny muted" id="panel-note">Kamu bisa mengubah jawaban sebelum memeriksa. Salah itu bagian dari proses.</p>
+    </aside>
+  </section>
+
+  <section class="gate">
+    <div class="gate-main">
+      <b>Integrated Strategy Gate</b>
+      <ul id="gate">
+        <li data-g="plan">Menyusun rencana strategi yang relevan</li>
+        <li data-g="execute">Melaksanakan strategi secara tepat</li>
+        <li data-g="monitor">Memonitor dan memeriksa kewajaran hasil</li>
+        <li data-g="compare">Membandingkan dan mengevaluasi strategi</li>
+        <li data-g="choose">Menentukan strategi paling efektif disertai alasan</li>
+      </ul>
+    </div>
+    <div class="gate-crystal" id="gate-crystal"></div>
+  </section>
+
+  <details class="design">
+    <summary>Rancangan didaktis misi ini</summary>
+    <div class="cols">
+      <div>
+        <h3>Tujuan didaktis per adegan</h3>
+        <ul>
+          <li><b>S11</b> Mengenali bahwa suatu masalah dapat diselesaikan dengan lebih dari satu strategi.</li>
+          <li><b>S12</b> Menyusun rencana strategi yang terstruktur dan relevan dengan tujuan masalah.</li>
+          <li><b>S13</b> Melaksanakan strategi dan memonitor kelogisan serta kesesuaian hasil sementara.</li>
+          <li><b>S14</b> Membandingkan dan mengevaluasi strategi berdasarkan beberapa kriteria.</li>
+          <li><b>S15</b> Merefleksikan proses perencanaan, pelaksanaan, evaluasi, dan perbaikan strategi.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hambatan belajar yang ditargetkan</h3>
+        <ul>
+          <li>Ketergantungan pada satu prosedur.</li>
+          <li>Tidak terbiasa merencanakan strategi.</li>
+          <li>Kesulitan memonitor dan memeriksa hasil.</li>
+          <li>Tidak mengevaluasi keefektifan strategi.</li>
+          <li>Pemilihan strategi tidak sesuai konteks.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kecemasan matematika (MA) yang ditangani</h3>
+        <ul>
+          <li>Ragu menentukan strategi yang tepat.</li>
+          <li>Cemas saat harus mencoba strategi berbeda.</li>
+          <li>Takut salah memilih strategi.</li>
+          <li>Kurang percaya diri mengevaluasi strategi.</li>
+          <li>Merasa tertekan menyelesaikan masalah multi-langkah.</li>
+          <li>Rasa aman dibangun lewat dua strategi yang sama-sama valid, pemantauan bertahap, dan umpan balik suportif.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<script src="e6m3.js"></script>
+<script src="../audio_game/game-audio.js"></script>
+<script src="../episode-record.js"></script>
+</body>
+</html>

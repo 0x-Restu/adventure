@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e7">
+    <title>Misi Kebun Pecahan</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <section class="opening-screen title-screen" id="title-screen" aria-label="Halaman utama">
+      <div class="opening-artwork">
+        <img class="opening-art" src="../halaman_utama.png" alt="Fraction Adventure — Petualangan Pecahan dan Desimal">
+        <button class="image-hotspot home-start-hotspot" id="open-episodes-button" type="button" aria-label="Mulai Petualangan">
+          <span class="visually-hidden">Mulai Petualangan</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="opening-screen episode-screen" id="episode-screen" aria-label="Pilih episode" hidden>
+      <div class="opening-artwork">
+        <img class="opening-art" src="../halaman_episode.png" alt="Pilih Episode Petualangan Pecahan dan Desimal">
+        <button class="image-hotspot episode-hotspot episode-one" id="episode-1-button" type="button" aria-label="Episode 1: Makna Perkalian Pecahan">
+          <span class="visually-hidden">Episode 1: Makna Perkalian Pecahan</span>
+        </button>
+        <button class="image-hotspot episode-hotspot episode-two" type="button" aria-label="Episode 2: Makna Pembagian Pecahan">
+          <span class="visually-hidden">Episode 2: Makna Pembagian Pecahan</span>
+        </button>
+        <button class="image-hotspot episode-hotspot episode-three" type="button" data-episode="3" aria-label="Episode 3: Representasi Pecahan dan Desimal">
+          <span class="visually-hidden">Episode 3: Representasi Pecahan dan Desimal</span>
+        </button>
+        <button class="image-hotspot episode-hotspot episode-four" type="button" data-episode="4" aria-label="Episode 4: Pemodelan Kontekstual Pecahan dan Desimal">
+          <span class="visually-hidden">Episode 4: Pemodelan Kontekstual Pecahan dan Desimal</span>
+        </button>
+        <button class="image-hotspot episode-hotspot episode-five" type="button" data-episode="5" aria-label="Episode 5: Penalaran Matematis Operasi Pecahan dan Desimal">
+          <span class="visually-hidden">Episode 5: Penalaran Matematis Operasi Pecahan dan Desimal</span>
+        </button>
+        <button class="image-hotspot episode-hotspot episode-six" type="button" data-episode="6" aria-label="Episode 6: Integrasi Multi-Konsep Pecahan dan Desimal">
+          <span class="visually-hidden">Episode 6: Integrasi Multi-Konsep Pecahan dan Desimal</span>
+        </button>
+        <p class="episode-notice" id="episode-notice" role="status" hidden></p>
+        <button class="image-hotspot episode-home-hotspot" id="back-to-title-button" type="button" aria-label="Kembali ke halaman utama">
+          <span class="visually-hidden">Kembali ke halaman utama</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="opening-screen mission-map-screen" id="mission-map-screen" aria-label="Peta misi Episode 1" hidden>
+      <div class="opening-artwork mission-map-artwork">
+        <img class="opening-art" src="bg_e1.png" alt="Peta dunia Episode 1 dengan empat misi dan ruang refleksi">
+        <button class="image-hotspot mission-map-hotspot mission-one-hotspot" id="mission-1-button" type="button" aria-label="Misi 1: The Lost Garden">
+          <span class="visually-hidden">Misi 1: The Lost Garden</span>
+        </button>
+        <button class="image-hotspot mission-map-hotspot mission-two-hotspot" id="mission-2-button" type="button" data-mission="2" aria-label="Misi 2: Crystal Mosaic">
+          <span class="visually-hidden">Misi 2: Crystal Mosaic</span>
+        </button>
+        <button class="image-hotspot mission-map-hotspot mission-three-hotspot" type="button" data-mission="3" aria-label="Misi 3: Hall of Ancient Patterns">
+          <span class="visually-hidden">Misi 3: Hall of Ancient Patterns</span>
+        </button>
+        <button class="image-hotspot mission-map-hotspot mission-four-hotspot" type="button" data-mission="4" aria-label="Misi 4: Village Harvest Festival">
+          <span class="visually-hidden">Misi 4: Village Harvest Festival</span>
+        </button>
+        <button class="image-hotspot mission-map-hotspot reflection-hotspot" type="button" data-mission="Reflection" aria-label="Reflection: The Knowledge Chamber">
+          <span class="visually-hidden">Reflection: The Knowledge Chamber</span>
+        </button>
+        <button class="image-hotspot mission-map-hotspot mission-start-hotspot" id="start-episode-button" type="button" aria-label="Mulai Episode 1">
+          <span class="visually-hidden">Mulai Episode 1</span>
+        </button>
+        <button class="image-hotspot mission-map-hotspot episode-list-hotspot" id="back-to-episodes-button" type="button" aria-label="Kembali ke peta episode">
+          <span class="visually-hidden">Kembali ke peta episode</span>
+        </button>
+        <p class="episode-notice mission-notice" id="mission-notice" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="opening-screen episode-map-screen" id="episode-map-screen" aria-label="Peta misi episode" hidden>
+      <div class="opening-artwork episode-map-artwork" id="episode-map-artwork">
+        <img class="opening-art" id="episode-map-image" src="../halaman_episode3.png" alt="Peta misi episode">
+        <button class="image-hotspot episode-mission-hotspot episode-mission-one" type="button" data-episode-mission="1" aria-label="Misi 1">
+          <span class="visually-hidden">Misi 1</span>
+        </button>
+        <button class="image-hotspot episode-mission-hotspot episode-mission-two" type="button" data-episode-mission="2" aria-label="Misi 2">
+          <span class="visually-hidden">Misi 2</span>
+        </button>
+        <button class="image-hotspot episode-mission-hotspot episode-mission-three" type="button" data-episode-mission="3" aria-label="Misi 3">
+          <span class="visually-hidden">Misi 3</span>
+        </button>
+        <button class="image-hotspot episode-mission-hotspot episode-mission-four" type="button" data-episode-mission="4" aria-label="Misi 4">
+          <span class="visually-hidden">Misi 4</span>
+        </button>
+        <button class="image-hotspot episode-mission-hotspot episode-mission-reflection" type="button" data-episode-mission="reflection" aria-label="Ruang refleksi">
+          <span class="visually-hidden">Ruang refleksi</span>
+        </button>
+        <button class="image-hotspot episode-mission-hotspot episode-mission-start" type="button" id="start-selected-episode-button" aria-label="Mulai episode">
+          <span class="visually-hidden">Mulai episode</span>
+        </button>
+        <button class="image-hotspot episode-mission-hotspot episode-mission-back" type="button" id="back-to-episode-list-button" aria-label="Kembali ke pemilih episode">
+          <span class="visually-hidden">Kembali ke pemilih episode</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="game-screen" id="game-screen" hidden>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Misi Kebun Pecahan">
+          <span class="brand-mark" aria-hidden="true">✿</span>
+          <span>Kebun <strong>Pecahan</strong></span>
+        </a>
+        <nav class="game-nav-actions" aria-label="Navigasi game">
+          <button class="home-button" id="home-button" type="button"><span aria-hidden="true">⌂</span> Pilih episode</button>
+          <button class="reset-button" id="reset-button" type="button">↻ <span>Ulangi misi</span></button>
+        </nav>
+      </header>
+
+      <main class="page">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">EPISODE 1 <span>•</span> MISI 1</p>
+          <h1>Petualangan di taman pecahan</h1>
+          <p class="intro-copy">Pilih petak, temukan bagian taman, dan buktikan bahwa pecahan bisa terlihat.</p>
+        </div>
+        <div class="mission-stamp"><span aria-hidden="true">🌱</span><span>Belajar sambil<br><strong>berpetualang</strong></span></div>
+      </section>
+
+      <div class="game-layout">
+        <section class="garden-card" aria-label="Papan taman interaktif">
+          <div class="garden-heading">
+            <span class="garden-label"><span class="status-dot"></span> TAMAN 4 × 4</span>
+            <span class="garden-tip" id="garden-tip">Ketuk petak untuk memilih</span>
+          </div>
+          <div class="garden-board" id="garden-board">
+            <img class="garden-image" id="garden-image" src="04_Master_Bersih/BG_E01_M01_Taman_16_Petak_Clean.png" alt="Ilustrasi taman dengan 16 petak rumput">
+            <img class="garden-overlay" id="garden-overlay" alt="" aria-hidden="true" hidden>
+            <svg class="cell-layer" id="cell-layer" viewBox="0 0 1920 1080" role="group" aria-label="16 petak taman yang dapat dipilih"></svg>
+          </div>
+          <div class="garden-foot">
+            <span><span class="legend-swatch"></span> Petak pilihanmu</span>
+            <span id="garden-caption">Setiap petak bernilai 1/16 taman</span>
+          </div>
+        </section>
+
+        <aside class="mission-card" aria-live="polite">
+          <div class="progress-row">
+            <span id="scene-label">ADEGAN 02</span>
+            <span id="progress-label">1 dari 4</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+          <div class="mission-content">
+            <span class="scene-icon" id="scene-icon" aria-hidden="true">🧭</span>
+            <p class="eyebrow" id="mission-kicker">MISI 1 · MEMILIH BAGIAN</p>
+            <h2 id="mission-title">Berapa bagian taman yang bisa kita pilih?</h2>
+            <p class="mission-description" id="mission-description"></p>
+          </div>
+
+          <div class="selection-box" id="selection-box">
+            <div id="selection-count-panel">
+              <div class="selection-topline">
+              <span id="selection-title">Petak terpilih</span>
+              <strong id="selection-count">0 <small>/ 8</small></strong>
+              </div>
+              <div class="mini-progress" aria-hidden="true"><span id="selection-fill"></span></div>
+              <p class="selection-hint" id="selection-hint">Pilih 8 petak untuk melanjutkan.</p>
+            </div>
+            <div class="selection-scaffold" id="selection-scaffold" hidden>
+              <strong></strong>
+              <p></p>
+            </div>
+          </div>
+
+          <div class="feedback" id="feedback" role="status" hidden></div>
+
+          <div class="answer-options" id="answer-options" hidden>
+            <p class="answer-prompt">4 dari 16 petak sama dengan…</p>
+            <div class="answer-list">
+              <button class="answer-option" type="button" data-answer="1/2">1/2</button>
+              <button class="answer-option" type="button" data-answer="1/4">1/4</button>
+              <button class="answer-option" type="button" data-answer="1/8">1/8</button>
+            </div>
+          </div>
+
+          <div class="reflection" id="reflection" hidden>
+            <label for="reflection-answer">Ceritakan dengan singkat: bagaimana kamu tahu jawabannya?</label>
+            <textarea id="reflection-answer" rows="3" maxlength="240" placeholder=""></textarea>
+          </div>
+
+          <button class="primary-button" id="action-button" type="button" disabled>
+            <span id="action-label">Pilih petak dulu</span><span aria-hidden="true">→</span>
+          </button>
+          <button class="secondary-button" id="choose-mission-button" type="button" hidden>
+            <span aria-hidden="true">⌂</span> Pilih episode
+          </button>
+          <p class="tiny-note" id="tiny-note">Kamu bisa mengubah pilihan sebelum memeriksa jawaban.</p>
+        </aside>
+      </div>
+
+      <footer class="page-footer">
+        <span>🌼 Satu taman, banyak cara melihat pecahan.</span>
+        <span>Gunakan mouse atau sentuh petak.</span>
+      </footer>
+      </main>
+    </div>
+    <p id="episode-record-status" role="status" hidden></p>
+    <script src="../episode-record.js"></script>
+    <script src="game.js"></script>
+    <script src="../audio_game/game-audio.js"></script>
+  </body>
+</html>

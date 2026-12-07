@@ -1,0 +1,68 @@
+{
+  "original": true,
+  "license": "Original sounds synthesized for Fraction Adventure",
+  "sample_rate": 32000,
+  "format": "ogg",
+  "tracks": {
+    "ui_click": {
+      "file": "assets/audio/ui_click.ogg",
+      "seconds": 0.09,
+      "kb": 4
+    },
+    "ui_back": {
+      "file": "assets/audio/ui_back.ogg",
+      "seconds": 0.12,
+      "kb": 4
+    },
+    "drag_pickup": {
+      "file": "assets/audio/drag_pickup.ogg",
+      "seconds": 0.18,
+      "kb": 5
+    },
+    "drag_hover": {
+      "file": "assets/audio/drag_hover.ogg",
+      "seconds": 0.07,
+      "kb": 4
+    },
+    "drop_success": {
+      "file": "assets/audio/drop_success.ogg",
+      "seconds": 0.65,
+      "kb": 6
+    },
+    "drop_return": {
+      "file": "assets/audio/drop_return.ogg",
+      "seconds": 0.28,
+      "kb": 5
+    },
+    "answer_correct": {
+      "file": "assets/audio/answer_correct.ogg",
+      "seconds": 0.95,
+      "kb": 8
+    },
+    "answer_retry": {
+      "file": "assets/audio/answer_retry.ogg",
+      "seconds": 0.56,
+      "kb": 6
+    },
+    "hint_open": {
+      "file": "assets/audio/hint_open.ogg",
+      "seconds": 0.54,
+      "kb": 6
+    },
+    "crystal_award": {
+      "file": "assets/audio/crystal_award.ogg",
+      "seconds": 1.4,
+      "kb": 10
+    },
+    "bgm_nexus_exploration": {
+      "file": "assets/audio/bgm_nexus_exploration.ogg",
+      "seconds": 38.4,
+      "kb": 204
+    },
+    "bgm_reflection": {
+      "file": "assets/audio/bgm_reflection.ogg",
+      "seconds": 38.4,
+      "kb": 234
+    }
+  }
+}

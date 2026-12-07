@@ -1,0 +1,277 @@
+import { useState } from 'react';
+import {
+  ArrowLeft,
+  Music,
+  Settings,
+  UserCog,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
+import { EPISODES } from '../data/episodes';
+import { useGameAudio } from '../hooks/useGameAudio';
+import { getMissionUnlockStatus } from '../services/episodeRecord';
+import { MissionResult, ParticipantProfile } from '../types/game';
+
+interface EpisodeSelectScreenProps {
+  profile: ParticipantProfile | null;
+  results: MissionResult[];
+  onSelectEpisode: (episodeId: number) => void;
+  onEditProfile: () => void;
+  onBackToHome: () => void;
+}
+
+const STAGE_BG_IMAGE_PATH =
+  '/assets/aistudio/Gemini_Generated_Image_5lwfhw5lwfhw5lwf_45070109.jpg';
+
+const EPISODE_BADGE_IMAGES: Record<number, string> = {
+  1: '/assets/episodes/episode-1.webp',
+  2: '/assets/episodes/episode-2.webp',
+  3: '/assets/episodes/episode-3.webp',
+  4: '/assets/episodes/episode-4.webp',
+  5: '/assets/episodes/episode-5.webp',
+  6: '/assets/episodes/episode-6.webp',
+};
+
+export function EpisodeSelectScreen({
+  profile,
+  results,
+  onSelectEpisode,
+  onEditProfile,
+  onBackToHome,
+}: EpisodeSelectScreenProps) {
+  const { musicOn, sfxOn, toggleMusic, toggleSfx, play } = useGameAudio();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+
+  return (
+    <>
+      <div
+        id="game-stage"
+        style={{ backgroundImage: `url('${STAGE_BG_IMAGE_PATH}')` }}
+        className="select-none shadow-2xl"
+      >
+        {/* Proportional Top Corner Controls inside #game-stage */}
+        <div
+          className="absolute z-20 flex items-center justify-between"
+          style={{
+            top: 'calc(2.5% + env(safe-area-inset-top))',
+            left: 'calc(2% + env(safe-area-inset-left))',
+            right: 'calc(2% + env(safe-area-inset-right))',
+            height: '7.4%',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => {
+              play('click');
+              onBackToHome();
+            }}
+            aria-label="Beranda"
+            style={{
+              height: '100%',
+              padding: '0 2.4cqmin',
+              gap: '1.1cqmin',
+              fontSize: '2.3cqmin',
+              borderWidth: 'max(1px, 0.32cqmin)',
+            }}
+            className="inline-flex items-center rounded-full border-white bg-violet-700 font-bold text-white shadow-md transition-all hover:bg-violet-800 active:scale-95 whitespace-nowrap"
+          >
+            <ArrowLeft
+              style={{ width: '2.6cqmin', height: '2.6cqmin' }}
+              className="shrink-0"
+              aria-hidden="true"
+            />
+            <span>Beranda</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              play('click');
+              setSettingsOpen(true);
+            }}
+            aria-label="Pengaturan"
+            title="Pengaturan"
+            style={{
+              height: '100%',
+              aspectRatio: '1 / 1',
+              borderWidth: 'max(1px, 0.32cqmin)',
+            }}
+            className="inline-flex items-center justify-center rounded-full border-white bg-violet-700 text-white shadow-md transition-all hover:bg-violet-800 active:scale-95"
+          >
+            <Settings
+              style={{ width: '3.4cqmin', height: '3.4cqmin' }}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+
+        {/* Enlarged & Locked 3x2 Episode Grid fitted inside the stone wall */}
+        <section id="episode-grid" aria-label="Daftar 6 Episode Petualangan">
+          {EPISODES.map((episode) => {
+            const status = getMissionUnlockStatus(episode.id, results);
+            const completedCount = (['M1', 'M2', 'M3', 'M4'] as const).filter(
+              (m) => status[m].completed,
+            ).length;
+            const badgeSrc = EPISODE_BADGE_IMAGES[episode.id];
+
+            return (
+              <button
+                key={episode.id}
+                type="button"
+                onClick={() => {
+                  play('whoosh');
+                  onSelectEpisode(episode.id);
+                }}
+                aria-label={`${episode.code}: ${episode.title} (${completedCount}/4 Misi selesai)`}
+                className="group flex h-full w-full min-h-0 min-w-0 items-center justify-center transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-amber-300"
+              >
+                <img
+                  src={badgeSrc}
+                  alt={`${episode.code}: ${episode.title}`}
+                  draggable={false}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  className="drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)] select-none"
+                />
+              </button>
+            );
+          })}
+        </section>
+      </div>
+
+      {/* Modal Pengaturan (Profil, Musik, Efek Suara) */}
+      {settingsOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={() => setSettingsOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="episode-settings-title"
+            className="w-full max-w-sm rounded-3xl border-2 border-amber-300 bg-white p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-100 text-violet-700">
+                  <Settings className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h2
+                  id="episode-settings-title"
+                  className="font-display text-lg font-extrabold text-slate-900"
+                >
+                  Pengaturan
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  play('click');
+                  setSettingsOpen(false);
+                }}
+                aria-label="Tutup pengaturan"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 active:scale-95"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              {/* Info Peserta & Tombol Ubah Profil */}
+              <div className="rounded-2xl border border-violet-200 bg-violet-50/80 p-3.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-violet-700">
+                  Profil Peserta
+                </p>
+                <p className="mt-1 truncate text-sm font-extrabold text-slate-900">
+                  {profile?.name || 'Pengguna'}
+                </p>
+                {profile?.className && (
+                  <p className="text-xs font-semibold text-slate-600">
+                    Kelas {profile.className}
+                  </p>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    play('click');
+                    setSettingsOpen(false);
+                    onEditProfile();
+                  }}
+                  className="mt-3 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-bold text-white shadow-xs transition-all hover:bg-violet-800 active:scale-95"
+                >
+                  <UserCog className="h-4 w-4 text-amber-200" aria-hidden="true" />
+                  <span>Ubah Profil</span>
+                </button>
+              </div>
+
+              {/* Musik Latar */}
+              <button
+                type="button"
+                onClick={() => toggleMusic()}
+                className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 active:scale-[0.99]"
+              >
+                <span className="flex items-center gap-2.5 text-sm font-bold text-slate-800">
+                  <span
+                    className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                      musicOn
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : 'bg-slate-200 text-slate-500'
+                    }`}
+                  >
+                    <Music className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  Musik Latar
+                </span>
+                <span
+                  className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
+                    musicOn
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-300 text-slate-700'
+                  }`}
+                >
+                  {musicOn ? 'Aktif' : 'Nonaktif'}
+                </span>
+              </button>
+
+              {/* Efek Suara */}
+              <button
+                type="button"
+                onClick={() => toggleSfx()}
+                className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 active:scale-[0.99]"
+              >
+                <span className="flex items-center gap-2.5 text-sm font-bold text-slate-800">
+                  <span
+                    className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                      sfxOn
+                        ? 'bg-sky-100 text-sky-700'
+                        : 'bg-slate-200 text-slate-500'
+                    }`}
+                  >
+                    {sfxOn ? (
+                      <Volume2 className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <VolumeX className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </span>
+                  Efek Suara
+                </span>
+                <span
+                  className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
+                    sfxOn
+                      ? 'bg-sky-600 text-white'
+                      : 'bg-slate-300 text-slate-700'
+                  }`}
+                >
+                  {sfxOn ? 'Aktif' : 'Nonaktif'}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

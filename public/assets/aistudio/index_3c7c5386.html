@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#251149">
+    <title>Reflection · Episode 2</title>
+    <link rel="stylesheet" href="../reflection/reflection.css">
+    <link rel="stylesheet" href="reflection2.css">
+  </head>
+  <body>
+    <main class="reflection-app">
+      <header class="reflection-header">
+        <a class="back-link" href="../E2_M1/index.html">← Peta Episode 2</a>
+        <h1>Ruang Refleksi · Episode 2</h1>
+        <button class="reset-button" id="reset-button" type="button">Ulangi refleksi</button>
+      </header>
+
+      <section class="reflection-stage" aria-label="Ruang refleksi Episode 2">
+        <img id="scene-background" class="scene-art" src="assets/backgrounds/BG_E02_REF_S21.png" alt="">
+        <img id="scene-art" class="scene-art scene-overlay" src="assets/overlays/OV_E02_REF_S21_A.png" alt="">
+        <div id="scene-interactions" class="scene-interactions"></div>
+      </section>
+
+      <p id="reflection-status" class="reflection-status" role="status" aria-live="polite"></p>
+
+      <nav class="reflection-controls" aria-label="Navigasi refleksi">
+        <button id="previous-button" type="button">← Sebelumnya</button>
+        <div class="progress-area">
+          <span id="progress-label">S21 · 1 dari 10</span>
+          <span class="progress-track" aria-hidden="true"><span id="progress-fill"></span></span>
+        </div>
+        <button id="next-button" class="primary-button" type="button">Mulai refleksi →</button>
+      </nav>
+    </main>
+    <script src="../episode-record.js"></script>
+    <script src="reflection2.js"></script>
+    <script src="../audio_game/game-audio.js"></script>
+  </body>
+</html>

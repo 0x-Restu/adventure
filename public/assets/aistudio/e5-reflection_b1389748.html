@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Kebijaksanaan Bernalar – Episode 5 · Reflection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🦉</span><b>Kebijaksanaan Bernalar</b></div>
+  <div class="actions">
+    <span class="chip">⭐ Skor: <b id="score">0</b></span>
+    <button class="ghost" id="btn-restart">↻ Ulangi misi</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">EPISODE REFLECTION (E5)</p>
+  <h1>The Chamber of Reasoned Wisdom</h1>
+  <p class="sub">Merefleksikan proses penalaran matematis (dugaan, bukti, justifikasi, strategi, counterexample, generalisasi), pengalaman belajar, dan perubahan rasa percaya diri terhadap matematika.</p>
+
+  <section class="grid">
+    <div class="card stage-card">
+      <div class="card-head"><span><i class="dot"></i><b id="scene-tag">RECAP</b></span><span id="stage-hint" class="muted"></span></div>
+      <div class="stage" id="stage"></div>
+      <div class="card-foot muted"><span>💎 Kristal menyala saat jawabanmu benar</span><span>Gunakan mouse atau sentuh layar</span></div>
+    </div>
+
+    <aside class="card panel">
+      <div class="panel-top"><b id="scene-id">ADEGAN S01</b><span class="muted" id="scene-count">1 dari 5</span></div>
+      <div class="bar"><i id="progress"></i></div>
+      <div class="npc"><div class="avatar"><img id="npcimg" src="assets/npc-penjaga.svg" alt="Penjaga Danau"></div><div class="bubble" id="npc"></div></div>
+      <h2 id="title"></h2>
+      <p id="instruction" class="muted"></p>
+      <div id="feedback" class="feedback" hidden></div>
+      <button class="primary" id="btn-check">Periksa jawaban <span>→</span></button>
+      <p class="tiny muted" id="panel-note">Kamu bisa mengubah jawaban sebelum memeriksa.</p>
+    </aside>
+  </section>
+
+  <section class="gate">
+    <b>Indikator Refleksi &amp; Keberhasilan</b>
+    <ul id="gate">
+      <li data-s="E5-S22">Menjelaskan perbedaan dugaan dan tebakan</li>
+      <li data-s="E5-S23">Mengidentifikasi ciri alasan yang kuat</li>
+      <li data-s="E5-S24">Menilai strategi berdasarkan beberapa kriteria</li>
+    </ul>
+  </section>
+</main>
+<script src="../episode-record.js"></script>
+<script src="e5ref.js"></script>
+<script src="../audio_game/game-audio.js"></script>
+</body>
+</html>
