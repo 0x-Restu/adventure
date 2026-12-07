@@ -12,6 +12,7 @@ import { EPISODES } from '../data/episodes';
 import { useGameAudio } from '../hooks/useGameAudio';
 import { getMissionUnlockStatus } from '../services/episodeRecord';
 import { MissionResult, ParticipantProfile } from '../types/game';
+import { SeamlessStageFrame } from './SeamlessStageFrame';
 
 interface EpisodeSelectScreenProps {
   profile: ParticipantProfile | null;
@@ -23,6 +24,7 @@ interface EpisodeSelectScreenProps {
 
 const STAGE_BG_IMAGE_PATH =
   '/assets/aistudio/Gemini_Generated_Image_5lwfhw5lwfhw5lwf_45070109.jpg';
+const STAGE_ASPECT_RATIO = 2752 / 1536;
 
 const EPISODE_BADGE_IMAGES: Record<number, string> = {
   1: '/assets/episodes/episode-1.webp',
@@ -45,99 +47,98 @@ export function EpisodeSelectScreen({
 
   return (
     <>
-      <div
-        id="game-stage"
-        style={{ backgroundImage: `url('${STAGE_BG_IMAGE_PATH}')` }}
-        className="select-none shadow-2xl"
-      >
-        {/* Proportional Top Corner Controls inside #game-stage */}
-        <div
-          className="absolute z-20 flex items-center justify-between"
-          style={{
-            top: 'max(5.5%, calc(2.5% + env(safe-area-inset-top)))',
-            left: 'max(3%, calc(2% + env(safe-area-inset-left)))',
-            right: 'max(2.5%, calc(2% + env(safe-area-inset-right)))',
-            height: '7.4%',
-          }}
-        >
-          <button
-            type="button"
-            onClick={() => {
-              play('click');
-              onBackToHome();
-            }}
-            aria-label="Beranda"
+      <SeamlessStageFrame
+        bgImage={STAGE_BG_IMAGE_PATH}
+        stageRatio={STAGE_ASPECT_RATIO}
+        hudChildren={
+          <div
+            className="absolute flex items-center justify-between"
             style={{
-              height: '100%',
-              padding: '0 2.4cqmin',
-              gap: '1.1cqmin',
-              fontSize: '2.3cqmin',
-              borderWidth: 'max(1px, 0.32cqmin)',
+              top: 'max(5.5%, calc(2.5% + env(safe-area-inset-top)))',
+              left: 'max(3%, calc(2% + env(safe-area-inset-left)))',
+              right: 'max(2.5%, calc(2% + env(safe-area-inset-right)))',
+              height: '7.4%',
             }}
-            className="inline-flex items-center rounded-full border-white bg-violet-700 font-bold text-white shadow-md transition-all hover:bg-violet-800 active:scale-95 whitespace-nowrap"
           >
-            <ArrowLeft
-              style={{ width: '2.6cqmin', height: '2.6cqmin' }}
-              className="shrink-0"
-              aria-hidden="true"
-            />
-            <span>Beranda</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                play('click');
+                onBackToHome();
+              }}
+              aria-label="Beranda"
+              style={{
+                height: '100%',
+                padding: '0 2.4cqmin',
+                gap: '1.1cqmin',
+                fontSize: '2.3cqmin',
+                borderWidth: 'max(1px, 0.32cqmin)',
+              }}
+              className="inline-flex items-center rounded-full border-white bg-violet-700 font-bold text-white shadow-md transition-all hover:bg-violet-800 active:scale-95 whitespace-nowrap"
+            >
+              <ArrowLeft
+                style={{ width: '2.6cqmin', height: '2.6cqmin' }}
+                className="shrink-0"
+                aria-hidden="true"
+              />
+              <span>Beranda</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              play('click');
-              setSettingsOpen(true);
-            }}
-            aria-label="Pengaturan"
-            title="Pengaturan"
-            style={{
-              height: '100%',
-              aspectRatio: '1 / 1',
-              borderWidth: 'max(1px, 0.32cqmin)',
-            }}
-            className="inline-flex items-center justify-center rounded-full border-white bg-violet-700 text-white shadow-md transition-all hover:bg-violet-800 active:scale-95"
-          >
-            <Settings
-              style={{ width: '3.4cqmin', height: '3.4cqmin' }}
-              aria-hidden="true"
-            />
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => {
+                play('click');
+                setSettingsOpen(true);
+              }}
+              aria-label="Pengaturan"
+              title="Pengaturan"
+              style={{
+                height: '100%',
+                aspectRatio: '1 / 1',
+                borderWidth: 'max(1px, 0.32cqmin)',
+              }}
+              className="inline-flex items-center justify-center rounded-full border-white bg-violet-700 text-white shadow-md transition-all hover:bg-violet-800 active:scale-95"
+            >
+              <Settings
+                style={{ width: '3.4cqmin', height: '3.4cqmin' }}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        }
+        stageChildren={
+          <section id="episode-grid" aria-label="Daftar 6 Episode Petualangan">
+            {EPISODES.map((episode) => {
+              const status = getMissionUnlockStatus(episode.id, results);
+              const completedCount = (['M1', 'M2', 'M3', 'M4'] as const).filter(
+                (m) => status[m].completed,
+              ).length;
+              const badgeSrc = EPISODE_BADGE_IMAGES[episode.id];
 
-        {/* Enlarged & Locked 3x2 Episode Grid fitted inside the stone wall */}
-        <section id="episode-grid" aria-label="Daftar 6 Episode Petualangan">
-          {EPISODES.map((episode) => {
-            const status = getMissionUnlockStatus(episode.id, results);
-            const completedCount = (['M1', 'M2', 'M3', 'M4'] as const).filter(
-              (m) => status[m].completed,
-            ).length;
-            const badgeSrc = EPISODE_BADGE_IMAGES[episode.id];
-
-            return (
-              <button
-                key={episode.id}
-                type="button"
-                onClick={() => {
-                  play('whoosh');
-                  onSelectEpisode(episode.id);
-                }}
-                aria-label={`${episode.code}: ${episode.title} (${completedCount}/4 Misi selesai)`}
-                className="group flex h-full w-full min-h-0 min-w-0 items-center justify-center transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-amber-300"
-              >
-                <img
-                  src={badgeSrc}
-                  alt={`${episode.code}: ${episode.title}`}
-                  draggable={false}
-                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                  className="drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)] select-none"
-                />
-              </button>
-            );
-          })}
-        </section>
-      </div>
+              return (
+                <button
+                  key={episode.id}
+                  type="button"
+                  onClick={() => {
+                    play('whoosh');
+                    onSelectEpisode(episode.id);
+                  }}
+                  aria-label={`${episode.code}: ${episode.title} (${completedCount}/4 Misi selesai)`}
+                  className="group flex h-full w-full min-h-0 min-w-0 items-center justify-center transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-amber-300"
+                >
+                  <img
+                    src={badgeSrc}
+                    alt={`${episode.code}: ${episode.title}`}
+                    draggable={false}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                    className="drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)] select-none"
+                  />
+                </button>
+              );
+            })}
+          </section>
+        }
+      />
 
       {/* Modal Pengaturan (Profil, Musik, Efek Suara) */}
       {settingsOpen && (
