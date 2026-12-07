@@ -174,10 +174,10 @@ export function EpisodeMapworld({
         title="Peta Episode"
         style={{
           position: 'absolute',
-          top: 'calc(2.5% + env(safe-area-inset-top))',
-          left: 'calc(2% + env(safe-area-inset-left))',
-          width: '7.8%',
-          height: '15.5%',
+          top: 'max(5.5%, calc(2.5% + env(safe-area-inset-top)))',
+          left: 'max(3%, calc(2% + env(safe-area-inset-left)))',
+          width: '7%',
+          height: '14%',
         }}
         className="z-20 flex cursor-pointer items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-amber-300"
       >
@@ -199,8 +199,8 @@ export function EpisodeMapworld({
         aria-label={`Unduh Hasil Episode ${episode.id}`}
         style={{
           position: 'absolute',
-          top: 'calc(3% + env(safe-area-inset-top))',
-          right: 'calc(2% + env(safe-area-inset-right))',
+          top: 'max(5.5%, calc(3% + env(safe-area-inset-top)))',
+          right: 'max(2.5%, calc(2% + env(safe-area-inset-right)))',
           height: '7.6%',
           padding: '0 2.2cqmin',
           gap: '1cqmin',
@@ -299,8 +299,8 @@ export function EpisodeMapworld({
         aria-label={config.startLabel}
         style={{
           position: 'absolute',
-          bottom: 'calc(3% + env(safe-area-inset-bottom))',
-          right: 'calc(2% + env(safe-area-inset-right))',
+          bottom: 'max(4%, calc(3% + env(safe-area-inset-bottom)))',
+          right: 'max(2.5%, calc(2% + env(safe-area-inset-right)))',
           height: '8.5%',
           padding: '0 2.6cqmin',
           gap: '1.1cqmin',

@@ -54,9 +54,9 @@ export function EpisodeSelectScreen({
         <div
           className="absolute z-20 flex items-center justify-between"
           style={{
-            top: 'calc(2.5% + env(safe-area-inset-top))',
-            left: 'calc(2% + env(safe-area-inset-left))',
-            right: 'calc(2% + env(safe-area-inset-right))',
+            top: 'max(5.5%, calc(2.5% + env(safe-area-inset-top)))',
+            left: 'max(3%, calc(2% + env(safe-area-inset-left)))',
+            right: 'max(2.5%, calc(2% + env(safe-area-inset-right)))',
             height: '7.4%',
           }}
         >
