@@ -68,21 +68,21 @@ export function EpisodeSelectScreen({
               }}
               aria-label="Beranda"
               style={{
-                height: 'clamp(26px, 10.5cqmin, 52px)',
-                padding: '0 clamp(12px, 3.2cqmin, 24px)',
-                gap: 'clamp(5px, 1.3cqmin, 10px)',
-                fontSize: 'clamp(11px, 3.2cqmin, 18px)',
-                borderWidth: 'max(2px, 0.5cqmin)',
+                height: 'clamp(26px, 13.5cqmin, 60px)',
+                padding: '0 clamp(12px, 4.2cqmin, 28px)',
+                gap: 'clamp(5px, 1.8cqmin, 12px)',
+                fontSize: 'clamp(11px, 4.4cqmin, 21px)',
+                borderWidth: 'max(2px, 0.55cqmin)',
                 borderColor: '#FFF3C4',
                 boxShadow:
-                  '0 max(3px, 0.7cqmin) 0 #3b0764, 0 8px 16px rgba(15, 23, 42, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.32)',
+                  '0 max(3.5px, 0.85cqmin) 0 #3b0764, 0 8px 16px rgba(15, 23, 42, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.32)',
               }}
               className="font-display box-border inline-flex items-center justify-center rounded-full border-solid bg-gradient-to-b from-violet-500 via-violet-600 to-purple-800 font-extrabold tracking-wide text-white transition-all hover:brightness-110 active:translate-y-[2px] whitespace-nowrap"
             >
               <ArrowLeft
                 style={{
-                  width: 'clamp(13px, 3.5cqmin, 22px)',
-                  height: 'clamp(13px, 3.5cqmin, 22px)',
+                  width: 'clamp(13px, 4.8cqmin, 24px)',
+                  height: 'clamp(13px, 4.8cqmin, 24px)',
                 }}
                 className="shrink-0"
                 aria-hidden="true"
@@ -99,19 +99,19 @@ export function EpisodeSelectScreen({
               aria-label="Pengaturan"
               title="Pengaturan"
               style={{
-                width: 'clamp(26px, 10.5cqmin, 52px)',
-                height: 'clamp(26px, 10.5cqmin, 52px)',
-                borderWidth: 'max(2px, 0.5cqmin)',
+                width: 'clamp(26px, 13.5cqmin, 60px)',
+                height: 'clamp(26px, 13.5cqmin, 60px)',
+                borderWidth: 'max(2px, 0.55cqmin)',
                 borderColor: '#FFF3C4',
                 boxShadow:
-                  '0 max(3px, 0.7cqmin) 0 #3b0764, 0 8px 16px rgba(15, 23, 42, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.32)',
+                  '0 max(3.5px, 0.85cqmin) 0 #3b0764, 0 8px 16px rgba(15, 23, 42, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.32)',
               }}
               className="box-border inline-flex items-center justify-center rounded-full border-solid bg-gradient-to-b from-violet-500 via-violet-600 to-purple-800 text-white transition-all hover:brightness-110 active:translate-y-[2px]"
             >
               <Settings
                 style={{
-                  width: 'clamp(14px, 4.6cqmin, 26px)',
-                  height: 'clamp(14px, 4.6cqmin, 26px)',
+                  width: 'clamp(15px, 6.2cqmin, 30px)',
+                  height: 'clamp(15px, 6.2cqmin, 30px)',
                 }}
                 aria-hidden="true"
               />

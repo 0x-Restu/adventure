@@ -410,8 +410,8 @@ export function EpisodeMapworld({
               aria-label="Kembali ke Peta Episode"
               title="Peta Episode"
               style={{
-                width: 'clamp(40px, 14.5cqmin, 80px)',
-                height: 'clamp(40px, 14.5cqmin, 80px)',
+                width: 'clamp(34px, 20cqmin, 108px)',
+                height: 'clamp(34px, 20cqmin, 108px)',
               }}
               className="flex cursor-pointer items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-amber-300"
             >
@@ -431,21 +431,21 @@ export function EpisodeMapworld({
               }}
               aria-label={`Unduh Hasil Episode ${episode.id}`}
               style={{
-                height: 'clamp(28px, 10.5cqmin, 54px)',
-                padding: '0 clamp(12px, 3.2cqmin, 24px)',
-                gap: 'clamp(5px, 1.3cqmin, 10px)',
-                fontSize: 'clamp(11px, 3.1cqmin, 18px)',
-                borderWidth: 'max(2.5px, 0.55cqmin)',
+                height: 'clamp(26px, 13cqmin, 58px)',
+                padding: '0 clamp(12px, 4cqmin, 28px)',
+                gap: 'clamp(5px, 1.7cqmin, 12px)',
+                fontSize: 'clamp(11px, 4.1cqmin, 20px)',
+                borderWidth: 'max(2px, 0.55cqmin)',
                 borderColor: '#FFF3C4',
                 boxShadow:
-                  '0 max(3.5px, 0.75cqmin) 0 #14532d, 0 8px 18px rgba(15, 23, 42, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.36)',
+                  '0 max(3.5px, 0.85cqmin) 0 #14532d, 0 8px 18px rgba(15, 23, 42, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.36)',
               }}
               className="episode-record-download font-display box-border inline-flex cursor-pointer items-center justify-center rounded-full border-solid bg-gradient-to-b from-emerald-400 via-emerald-500 to-emerald-700 font-extrabold tracking-wide text-white transition-all hover:brightness-110 active:translate-y-[2px] whitespace-nowrap"
             >
               <FileDown
                 style={{
-                  width: 'clamp(13px, 3.5cqmin, 22px)',
-                  height: 'clamp(13px, 3.5cqmin, 22px)',
+                  width: 'clamp(13px, 4.5cqmin, 24px)',
+                  height: 'clamp(13px, 4.5cqmin, 24px)',
                 }}
                 className="shrink-0 drop-shadow-[0_1px_0_rgba(6,78,59,0.75)]"
                 aria-hidden="true"
@@ -465,21 +465,21 @@ export function EpisodeMapworld({
               position: 'absolute',
               bottom: 'max(4%, calc(3% + env(safe-area-inset-bottom)))',
               right: 'max(3.5%, calc(2.5% + env(safe-area-inset-right)))',
-              height: 'clamp(30px, 11.5cqmin, 60px)',
-              padding: '0 clamp(14px, 3.8cqmin, 30px)',
-              gap: 'clamp(6px, 1.4cqmin, 11px)',
-              fontSize: 'clamp(12px, 3.4cqmin, 20px)',
-              borderWidth: 'max(2.5px, 0.6cqmin)',
+              height: 'clamp(28px, 14.5cqmin, 68px)',
+              padding: '0 clamp(16px, 4.8cqmin, 36px)',
+              gap: 'clamp(6px, 1.8cqmin, 13px)',
+              fontSize: 'clamp(12px, 4.6cqmin, 22px)',
+              borderWidth: 'max(2.5px, 0.65cqmin)',
               borderColor: '#F6D365',
               boxShadow:
-                '0 max(4px, 0.85cqmin) 0 #14532d, 0 10px 20px rgba(15, 23, 42, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.4)',
+                '0 max(4px, 0.95cqmin) 0 #14532d, 0 10px 20px rgba(15, 23, 42, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.4)',
             }}
             className="font-display box-border inline-flex cursor-pointer items-center justify-center rounded-full border-solid bg-gradient-to-b from-emerald-400 via-emerald-500 to-emerald-700 font-extrabold tracking-wide text-white transition-all hover:scale-[1.03] hover:brightness-110 active:translate-y-[2px] whitespace-nowrap"
           >
             <Play
               style={{
-                width: 'clamp(12px, 3.5cqmin, 22px)',
-                height: 'clamp(12px, 3.5cqmin, 22px)',
+                width: 'clamp(13px, 4.6cqmin, 24px)',
+                height: 'clamp(13px, 4.6cqmin, 24px)',
               }}
               className="shrink-0 fill-current drop-shadow-[0_1px_0_rgba(6,78,59,0.75)]"
               aria-hidden="true"
@@ -538,9 +538,9 @@ export function EpisodeMapworld({
                       position: 'absolute',
                       top: '-10px',
                       right: '-10px',
-                      width: 'clamp(18px, 5.4cqmin, 36px)',
-                      height: 'clamp(18px, 5.4cqmin, 36px)',
-                      borderWidth: 'max(1.5px, 0.38cqmin)',
+                      width: 'clamp(20px, 6.8cqmin, 42px)',
+                      height: 'clamp(20px, 6.8cqmin, 42px)',
+                      borderWidth: 'max(1.5px, 0.42cqmin)',
                     }}
                     className={`inline-flex items-center justify-center rounded-full border-white shadow-lg ${
                       isCompleted
@@ -553,8 +553,8 @@ export function EpisodeMapworld({
                     {isCompleted ? (
                       <Check
                         style={{
-                          width: 'clamp(10px, 3cqmin, 21px)',
-                          height: 'clamp(10px, 3cqmin, 21px)',
+                          width: 'clamp(11px, 3.6cqmin, 23px)',
+                          height: 'clamp(11px, 3.6cqmin, 23px)',
                         }}
                         strokeWidth={3}
                         aria-hidden="true"
@@ -562,24 +562,24 @@ export function EpisodeMapworld({
                     ) : !isUnlocked ? (
                       <Lock
                         style={{
-                          width: 'clamp(9px, 2.7cqmin, 18px)',
-                          height: 'clamp(9px, 2.7cqmin, 18px)',
+                          width: 'clamp(10px, 3.3cqmin, 20px)',
+                          height: 'clamp(10px, 3.3cqmin, 20px)',
                         }}
                         aria-hidden="true"
                       />
                     ) : mission.isReflection ? (
                       <Sparkles
                         style={{
-                          width: 'clamp(10px, 2.8cqmin, 19px)',
-                          height: 'clamp(10px, 2.8cqmin, 19px)',
+                          width: 'clamp(11px, 3.4cqmin, 21px)',
+                          height: 'clamp(11px, 3.4cqmin, 21px)',
                         }}
                         aria-hidden="true"
                       />
                     ) : (
                       <Play
                         style={{
-                          width: 'clamp(9px, 2.6cqmin, 17px)',
-                          height: 'clamp(9px, 2.6cqmin, 17px)',
+                          width: 'clamp(10px, 3.2cqmin, 19px)',
+                          height: 'clamp(10px, 3.2cqmin, 19px)',
                         }}
                         className="translate-x-[0.12cqmin] fill-current"
                         aria-hidden="true"
