@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">adventure</string>
+    <string name="title_activity_main">adventure</string>
+    <string name="package_name">adventure_math.com</string>
+    <string name="custom_url_scheme">adventure_math.com</string>
+</resources>

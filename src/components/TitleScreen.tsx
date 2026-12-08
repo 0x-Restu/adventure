@@ -25,12 +25,12 @@ export function TitleScreen({
   const { play } = useGameAudio();
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-4xl flex-col items-center justify-start overflow-hidden safe-px pt-1 pb-2 sm:pt-0 sm:pb-4 [@media(max-height:520px)]:pt-0 [@media(max-height:520px)]:pb-1">
-      <div className="flex w-full flex-col items-center text-center sm:-mt-5 md:-mt-7 [@media(max-height:520px)]:-mt-7">
+    <div className="mx-auto flex h-full w-full max-w-4xl flex-col items-center justify-center overflow-hidden safe-px py-2 sm:py-4 [@media(max-height:520px)]:py-1">
+      <div className="flex w-full flex-col items-center justify-center text-center">
         <TransparentLogoImage
           src={LOGO_IMAGE_PATH}
           alt="Fraction Adventure — Petualangan Pecahan dan Desimal: Eksplorasi, Pahami, Selesaikan"
-          className="h-auto w-full max-w-[300px] sm:max-w-[440px] md:max-w-[500px] [@media(max-height:700px)]:max-w-[270px] [@media(max-height:520px)]:max-w-[235px] [@media(max-height:400px)]:max-w-[195px]"
+          className="mx-auto block h-auto w-full max-w-[300px] sm:max-w-[440px] md:max-w-[500px] [@media(max-height:700px)]:max-w-[270px] [@media(max-height:520px)]:max-w-[235px] [@media(max-height:400px)]:max-w-[195px]"
         />
 
         {profile?.name && (

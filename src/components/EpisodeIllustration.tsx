@@ -49,6 +49,8 @@ export function AdventureBackdrop({
   );
 }
 
+const transparentLogoCache = new Map<string, string>();
+
 export function TransparentLogoImage({
   src,
   alt,
@@ -62,9 +64,18 @@ export function TransparentLogoImage({
   stripBorderPad?: number;
   fallback?: React.ReactNode;
 }) {
-  const [processedUrl, setProcessedUrl] = useState<string | null>(null);
+  const cacheKey = `${src}:${stripBorderPad}`;
+  const [processedUrl, setProcessedUrl] = useState<string | null>(
+    () => transparentLogoCache.get(cacheKey) ?? null,
+  );
 
   useEffect(() => {
+    const cached = transparentLogoCache.get(cacheKey);
+    if (cached) {
+      setProcessedUrl(cached);
+      return;
+    }
+
     let cancelled = false;
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -199,6 +210,7 @@ export function TransparentLogoImage({
 
         cropCtx.drawImage(canvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
         const resultUrl = cropCanvas.toDataURL('image/png');
+        transparentLogoCache.set(cacheKey, resultUrl);
         if (!cancelled) {
           setProcessedUrl(resultUrl);
         }
@@ -211,7 +223,7 @@ export function TransparentLogoImage({
     return () => {
       cancelled = true;
     };
-  }, [src, stripBorderPad]);
+  }, [cacheKey, src, stripBorderPad]);
 
   if (!processedUrl) {
     if (fallback) {

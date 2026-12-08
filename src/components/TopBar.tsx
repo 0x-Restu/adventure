@@ -28,10 +28,10 @@ export function TopBar({
 
   return (
     <header
-      className={`sticky top-0 z-30 safe-pt transition-colors ${
+      className={`z-30 safe-pt transition-colors ${
         transparent
-          ? 'bg-transparent'
-          : 'border-b border-sky-200/70 bg-white/90 backdrop-blur-md shadow-xs'
+          ? 'absolute inset-x-0 top-0 bg-transparent'
+          : 'sticky top-0 border-b border-sky-200/70 bg-white/90 backdrop-blur-md shadow-xs'
       }`}
     >
       <div

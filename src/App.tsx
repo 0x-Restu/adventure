@@ -38,6 +38,7 @@ import { E06M03Mission } from './components/missions/e6/E06M03Mission';
 import { E06M04Mission } from './components/missions/e6/E06M04Mission';
 import { E06Reflection } from './components/missions/e6/E06Reflection';
 import { ParticipantDialog } from './components/ParticipantDialog';
+import { SplashScreen } from './components/SplashScreen';
 import { TitleScreen } from './components/TitleScreen';
 import { TopBar } from './components/TopBar';
 import { EPISODES } from './data/episodes';
@@ -68,6 +69,7 @@ interface ToastMessage {
 function FractionAdventureShell() {
   const { play } = useGameAudio();
 
+  const [showSplash, setShowSplash] = useState(true);
   const [screen, setScreen] = useState<ScreenId>('TITLE');
   const [selectedEpisodeId, setSelectedEpisodeId] = useState<number>(1);
   const [activeMissionId, setActiveMissionId] = useState<MissionId>('M1');
@@ -92,6 +94,13 @@ function FractionAdventureShell() {
       setToast(null);
       toastTimerRef.current = null;
     }, 3400);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setShowSplash(false);
+    }, 1700);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -300,6 +309,10 @@ function FractionAdventureShell() {
 
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden text-slate-900">
+      <AnimatePresence>
+        {showSplash && <SplashScreen />}
+      </AnimatePresence>
+
       <AdventureBackdrop screen={screen} episodeId={activeEpisode.id} />
 
       {screen !== 'EPISODE_SELECT' && !isMapworldFixed && (
