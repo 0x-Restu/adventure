@@ -74,14 +74,14 @@
 
 #episode-grid {
   position: absolute;
-  top: 18%;
-  left: 27.5%;
-  width: 45%;
-  height: 55%;
+  top: 20.5%;
+  left: 29.5%;
+  width: 41%;
+  height: 50%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  gap: 1.5% 0.6%;
+  gap: 2% 1.2%;
   place-items: center;
 }
 

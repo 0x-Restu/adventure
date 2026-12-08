@@ -55,9 +55,9 @@ export function EpisodeSelectScreen({
           <div
             className="absolute flex items-center justify-between"
             style={{
-              top: 'max(6%, calc(3.5% + env(safe-area-inset-top)))',
-              left: 'max(5.5%, calc(3.5% + env(safe-area-inset-left)))',
-              right: 'max(5.5%, calc(3.5% + env(safe-area-inset-right)))',
+              top: 'max(3.5%, calc(2% + env(safe-area-inset-top)))',
+              left: 'max(4%, calc(2.5% + env(safe-area-inset-left)))',
+              right: 'max(4%, calc(2.5% + env(safe-area-inset-right)))',
             }}
           >
             <button
@@ -68,23 +68,26 @@ export function EpisodeSelectScreen({
               }}
               aria-label="Beranda"
               style={{
-                height: 'clamp(24px, 10.5cqmin, 54px)',
-                padding: '0 clamp(10px, 3.2cqmin, 24px)',
-                gap: 'clamp(4px, 1.4cqmin, 10px)',
-                fontSize: 'clamp(10px, 3.3cqmin, 18px)',
-                borderWidth: 'max(1.5px, 0.4cqmin)',
+                height: 'clamp(26px, 10.5cqmin, 52px)',
+                padding: '0 clamp(12px, 3.2cqmin, 24px)',
+                gap: 'clamp(5px, 1.3cqmin, 10px)',
+                fontSize: 'clamp(11px, 3.2cqmin, 18px)',
+                borderWidth: 'max(2px, 0.5cqmin)',
+                borderColor: '#FFF3C4',
+                boxShadow:
+                  '0 max(3px, 0.7cqmin) 0 #3b0764, 0 8px 16px rgba(15, 23, 42, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.32)',
               }}
-              className="inline-flex items-center rounded-full border-white bg-violet-700 font-bold text-white shadow-lg transition-all hover:bg-violet-800 active:scale-95 whitespace-nowrap"
+              className="font-display box-border inline-flex items-center justify-center rounded-full border-solid bg-gradient-to-b from-violet-500 via-violet-600 to-purple-800 font-extrabold tracking-wide text-white transition-all hover:brightness-110 active:translate-y-[2px] whitespace-nowrap"
             >
               <ArrowLeft
                 style={{
-                  width: 'clamp(12px, 3.5cqmin, 22px)',
-                  height: 'clamp(12px, 3.5cqmin, 22px)',
+                  width: 'clamp(13px, 3.5cqmin, 22px)',
+                  height: 'clamp(13px, 3.5cqmin, 22px)',
                 }}
                 className="shrink-0"
                 aria-hidden="true"
               />
-              <span>Beranda</span>
+              <span className="leading-none">Beranda</span>
             </button>
 
             <button
@@ -96,16 +99,19 @@ export function EpisodeSelectScreen({
               aria-label="Pengaturan"
               title="Pengaturan"
               style={{
-                width: 'clamp(24px, 10.5cqmin, 54px)',
-                height: 'clamp(24px, 10.5cqmin, 54px)',
-                borderWidth: 'max(1.5px, 0.4cqmin)',
+                width: 'clamp(26px, 10.5cqmin, 52px)',
+                height: 'clamp(26px, 10.5cqmin, 52px)',
+                borderWidth: 'max(2px, 0.5cqmin)',
+                borderColor: '#FFF3C4',
+                boxShadow:
+                  '0 max(3px, 0.7cqmin) 0 #3b0764, 0 8px 16px rgba(15, 23, 42, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.32)',
               }}
-              className="inline-flex items-center justify-center rounded-full border-white bg-violet-700 text-white shadow-lg transition-all hover:bg-violet-800 active:scale-95"
+              className="box-border inline-flex items-center justify-center rounded-full border-solid bg-gradient-to-b from-violet-500 via-violet-600 to-purple-800 text-white transition-all hover:brightness-110 active:translate-y-[2px]"
             >
               <Settings
                 style={{
-                  width: 'clamp(13px, 4.6cqmin, 26px)',
-                  height: 'clamp(13px, 4.6cqmin, 26px)',
+                  width: 'clamp(14px, 4.6cqmin, 26px)',
+                  height: 'clamp(14px, 4.6cqmin, 26px)',
                 }}
                 aria-hidden="true"
               />
