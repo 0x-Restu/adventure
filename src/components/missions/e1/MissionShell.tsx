@@ -43,39 +43,13 @@ export function MissionShell({
   actionDisabled = false,
   onAction,
   onRestart,
-  onBackToMap,
-  showBackToMapButton = false,
   stageContent,
   panelExtras,
 }: MissionShellProps) {
   const { play } = useGameAudio();
 
   return (
-    <div className="mx-auto flex h-full min-h-0 w-full max-w-6xl flex-col gap-2 safe-px py-1.5 sm:gap-3 sm:px-5 sm:py-2.5">
-      {/* Slim Single-Line Mission Strip */}
-      <section className="flex shrink-0 items-center justify-between gap-2 rounded-2xl border border-white/80 bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur-sm sm:px-4">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="shrink-0 rounded-lg bg-violet-100 px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-violet-800 uppercase sm:text-[11px]">
-            {missionBadge}
-          </span>
-          <h2 className="font-display truncate text-sm font-extrabold text-slate-900 sm:text-base">
-            {missionTitle}
-          </h2>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            play('click');
-            onRestart();
-          }}
-          className="inline-flex min-h-[34px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-bold text-slate-700 transition-all hover:bg-slate-100 active:scale-95 whitespace-nowrap sm:min-h-[38px] sm:px-3"
-        >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Ulangi</span>
-        </button>
-      </section>
-
+    <div className="mx-auto flex h-full min-h-0 w-full max-w-6xl flex-col safe-px py-1.5 sm:px-5 sm:py-2.5">
       {/* Main Responsive Two-Column Game Layout (Landscape & Desktop 2-col, Zero Scroll) */}
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 sm:gap-3 [@media(orientation:landscape)]:grid-cols-12 lg:grid-cols-12">
         {/* Interactive Visual Stage */}
@@ -84,9 +58,14 @@ export function MissionShell({
           className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-white/85 bg-white/95 shadow-md backdrop-blur-sm [@media(orientation:landscape)]:col-span-7 lg:col-span-7"
         >
           <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-slate-50/90 px-3 py-1.5 sm:px-4">
-            <span className="font-display truncate text-[11px] font-extrabold tracking-wide text-emerald-800 uppercase sm:text-xs">
-              {stageLabel}
-            </span>
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="shrink-0 rounded-md bg-violet-100 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-violet-800 uppercase">
+                {missionBadge}
+              </span>
+              <span className="font-display truncate text-[11px] font-extrabold tracking-wide text-emerald-800 uppercase sm:text-xs">
+                {stageLabel}
+              </span>
+            </div>
             {stageTip && (
               <span className="hidden truncate text-[11px] font-semibold text-slate-500 sm:inline">
                 {stageTip}
@@ -152,24 +131,23 @@ export function MissionShell({
           </div>
 
           <div className="flex shrink-0 items-center gap-2 pt-0.5">
-            {showBackToMapButton && onBackToMap && (
-              <button
-                type="button"
-                onClick={() => {
-                  play('click');
-                  onBackToMap();
-                }}
-                className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition-all hover:bg-slate-100 active:scale-[0.98] sm:min-h-[44px]"
-              >
-                Peta Misi
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => {
+                play('click');
+                onRestart();
+              }}
+              className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 transition-all hover:bg-slate-100 active:scale-[0.98] whitespace-nowrap sm:min-h-[42px]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Ulangi</span>
+            </button>
 
             <button
               type="button"
               disabled={actionDisabled}
               onClick={onAction}
-              className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-extrabold transition-all whitespace-nowrap sm:min-h-[44px] sm:text-sm ${
+              className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-extrabold transition-all whitespace-nowrap sm:min-h-[42px] sm:text-sm ${
                 actionDisabled
                   ? 'cursor-not-allowed bg-slate-200 text-slate-500'
                   : 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700 active:scale-[0.98]'

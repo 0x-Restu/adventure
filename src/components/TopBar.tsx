@@ -37,7 +37,7 @@ export function TopBar({
       <div
         className={`mx-auto flex max-w-6xl items-center justify-between gap-3 safe-px sm:px-6 ${
           compact
-            ? 'h-11 sm:h-12'
+            ? 'h-10 sm:h-11'
             : 'h-14 sm:h-16 [@media(max-height:520px)]:h-11'
         }`}
       >
@@ -51,7 +51,7 @@ export function TopBar({
               }}
               className={`inline-flex items-center gap-1.5 rounded-full border-2 border-white bg-violet-700 font-bold text-white shadow-md transition-all hover:bg-violet-800 active:scale-95 whitespace-nowrap shrink-0 ${
                 compact
-                  ? 'min-h-[34px] px-3 text-xs sm:min-h-[38px] sm:text-sm'
+                  ? 'min-h-[30px] px-2.5 text-xs sm:min-h-[34px] sm:text-sm'
                   : 'min-h-[40px] px-3.5 text-sm [@media(max-height:520px)]:min-h-[34px] [@media(max-height:520px)]:text-xs'
               }`}
               aria-label={backLabel}
