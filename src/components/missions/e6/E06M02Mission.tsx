@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Check, Grid3X3, MoveHorizontal, Sparkles, Star, X } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -25,12 +25,10 @@ const SCENES = [
     id: 'E6-S06',
     tag: 'ENTER',
     speaker: 'Penjaga Labirin',
-    avatar: '💎',
-    icon: '🚪',
     title: 'Masuki Labirin Representasi',
     say: 'Selamat datang di Labirin Representasi! Di sini, setiap pintu hanya dapat dibuka dengan representasi yang tepat untuk tujuan tertentu.',
     sayDone: 'Kelima pintu terbuka. Satu nilai bisa dituliskan dengan banyak cara, dan tiap cara punya kegunaan.',
-    ins: 'Kelima pintu menunjukkan bilangan yang sama, yaitu 3/4 atau 0,75. Pasangkan kegunaan yang paling cocok pada tiap pintu.',
+    ins: 'Pasangkan kegunaan yang paling cocok pada kelima pintu bernilai 3/4 atau 0,75.',
     stageHint: 'Pasangkan kegunaan ke tiap pintu',
     gate: null,
   },
@@ -38,12 +36,10 @@ const SCENES = [
     id: 'E6-S07',
     tag: 'CHOOSE',
     speaker: 'Penjaga Labirin',
-    avatar: '💎',
-    icon: '🧭',
     title: 'Pilih representasi yang berguna',
     say: 'Tidak semua pintu cocok untuk setiap tujuan. Pilih representasi yang paling membantu, lalu ceritakan alasanmu.',
     sayDone: 'Alasanmu jelas. Bentuk yang sama membuat selisih kecil sekalipun tetap terlihat.',
-    ins: 'Pilih representasi untuk membandingkan ketiga bilangan, lalu pilih alasan yang menjelaskan pilihanmu.',
+    ins: 'Pilih representasi untuk membandingkan ketiga bilangan, lalu pilih alasannya.',
     stageHint: 'Pilih satu, lalu beri alasan',
     gate: 'choose',
   },
@@ -51,12 +47,10 @@ const SCENES = [
     id: 'E6-S08',
     tag: 'TRANSLATE',
     speaker: 'Penjaga Labirin',
-    avatar: '💎',
-    icon: '🔄',
     title: 'Terjemahkan tanpa mengubah nilai',
     say: 'Mengganti bentuk tidak boleh mengubah nilai. Lengkapi tabel ini dengan bentuk yang setara.',
     sayDone: 'Nilainya tetap sama di setiap bentuk. Itulah arti setara.',
-    ins: 'Lengkapi tabel konversi dengan bentuk yang setara. Baris pertama adalah contoh. Ketuk atau seret kartu ke kotak kosong.',
+    ins: 'Lengkapi tabel konversi dengan bentuk yang setara.',
     stageHint: 'Lengkapi tabel konversi',
     gate: 'convert',
   },
@@ -64,12 +58,10 @@ const SCENES = [
     id: 'E6-S09',
     tag: 'COMBINE',
     speaker: 'Penjaga Labirin',
-    avatar: '💎',
-    icon: '🧩',
     title: 'Gabungkan representasi',
     say: 'Satu representasi kadang belum cukup meyakinkan. Gabungkan beberapa, lalu tulis kesimpulannya.',
     sayDone: 'Beberapa representasi yang saling mendukung membuat penjelasanmu sulit dibantah.',
-    ins: 'Pasang dua representasi atau lebih untuk menjelaskan mengapa 3/4 lebih besar daripada 0,68, lalu pilih kesimpulan yang paling kuat.',
+    ins: 'Pasang minimal dua representasi untuk membuktikan 3/4 > 0,68, lalu pilih kesimpulan terkuat.',
     stageHint: 'Susun papan bukti',
     gate: 'combine',
   },
@@ -77,12 +69,10 @@ const SCENES = [
     id: 'E6-S10',
     tag: 'REFLECT',
     speaker: 'Penjaga Labirin',
-    avatar: '💎',
-    icon: '🔷',
     title: 'Refleksi Misi 2',
     say: 'Kamu sudah melewati labirin. Sekarang ceritakan bagaimana representasi membantumu.',
     sayDone: 'Terima kasih sudah merefleksikannya. Prisma koordinasi kini milikmu.',
-    ins: 'Jawab pertanyaan refleksi berikut. Tidak ada jawaban yang menghakimi; tuliskan yang benar-benar kamu pikirkan.',
+    ins: 'Jawab ketiga pertanyaan refleksi berikut sesuai pemikiranmu.',
     stageHint: 'Jawab tiga pertanyaan refleksi',
     gate: 'explain',
   },
@@ -112,15 +102,15 @@ const DOORS = [
   },
   {
     id: 'visual',
-    name: 'Visual (model area)',
-    badge: '▦',
+    name: 'Model area',
+    badge: '10x10',
     fn: 'f3',
     clue: 'Bagian yang diarsir bisa langsung dilihat besarnya dibanding seluruh kotak.',
   },
   {
     id: 'garis',
     name: 'Garis bilangan',
-    badge: '↔',
+    badge: '0-1',
     fn: 'f4',
     clue: 'Titik di garis menunjukkan mana yang lebih kiri atau kanan, jadi mana yang lebih kecil atau besar.',
   },
@@ -513,7 +503,7 @@ export function E06M02Mission({
       }
       recordFail(
         ok >= 3
-          ? `${ok} dari 5 pintu sudah cocok. Kamu sudah mengenal sebagian fungsi representasi. Pintu bertanda ✕ perlu ditinjau lagi.`
+          ? `${ok} dari 5 pintu sudah cocok. Kamu sudah mengenal sebagian fungsi representasi. Pintu yang masih salah perlu ditinjau lagi.`
           : `${ok} dari 5 pintu yang cocok. Tidak apa-apa, tiap representasi punya kekuatan masing-masing. Baca ciri tiap pintu, lalu coba lagi.`,
         DOORS.map((d) => `${d.id}:${s06Place[d.id]}`),
       );
@@ -735,20 +725,24 @@ export function E06M02Mission({
     if (finished) {
       const stars = score >= 85 ? 3 : score >= 65 ? 2 : 1;
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-teal-50 p-6 text-center">
-          <PrismSvg lit={5} size={110} />
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">
-            Misi 2 Tuntas · Coordination Prism Didapat!
+        <div className="flex flex-col items-center gap-2.5 rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-teal-50 p-4 text-center">
+          <PrismSvg lit={5} size={84} />
+          <h3 className="font-display text-lg font-extrabold text-slate-900 sm:text-xl">
+            Misi 2 Tuntas: Coordination Prism Didapat
           </h3>
-          <div className="text-2xl tracking-wider text-amber-500" aria-label={`${stars} dari 3 bintang`}>
-            {'★'.repeat(stars)}
-            <span className="text-slate-300">{'★'.repeat(3 - stars)}</span>
+          <div className="flex items-center gap-1" aria-label={`${stars} dari 3 bintang`}>
+            {Array.from({ length: 3 }, (_, idx) => (
+              <Star
+                key={idx}
+                className={`h-5 w-5 ${idx < stars ? 'fill-amber-400 text-amber-500' : 'text-slate-300'}`}
+                aria-hidden="true"
+              />
+            ))}
           </div>
-          <p className="max-w-lg text-sm leading-relaxed text-slate-700">
-            Kamu memilih, menerjemahkan, dan menggabungkan representasi dengan konsisten. Itu inti
-            mengoordinasikan representasi.
+          <p className="max-w-md text-xs leading-snug text-slate-700 sm:text-sm">
+            Kamu memilih, menerjemahkan, dan menggabungkan representasi dengan konsisten.
           </p>
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-sky-300 bg-white px-5 py-2.5 text-base font-extrabold text-sky-900 shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-sky-300 bg-white px-4 py-1.5 text-sm font-extrabold text-sky-900 shadow-xs">
             <Sparkles className="h-4 w-4 text-sky-600" aria-hidden="true" />
             <span>Skor: {score} / 100 · Refleksi: {reflLevelLabel}</span>
           </div>
@@ -760,13 +754,13 @@ export function E06M02Mission({
       const placed = Object.values(s06Place);
       const pool = FUNCS.filter((f) => !placed.includes(f.id));
       return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
           <DragGhost dragItem={p06.dragItem} />
-          <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-            Pintu representasi · nilai yang sama: <StackedFrac n={3} d={4} size="sm" /> = 0,75
+          <p className="text-[11px] font-extrabold tracking-wide text-slate-600 uppercase">
+            Nilai sama: <StackedFrac n={3} d={4} size="sm" /> = 0,75
           </p>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
             {DOORS.map((d) => {
               const fn = s06Place[d.id] ? FUNCS.find((x) => x.id === s06Place[d.id]) : null;
               const stt = s06Status[d.id];
@@ -774,13 +768,19 @@ export function E06M02Mission({
               return (
                 <div
                   key={d.id}
-                  className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-3"
+                  className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-slate-50/80 p-2"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-200 bg-white font-display text-sm font-extrabold text-sky-900">
-                      {d.badge}
+                  <div className="flex items-center gap-1.5">
+                    <span className="flex h-7 w-9 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-white font-display text-[11px] font-extrabold text-sky-900">
+                      {d.id === 'visual' ? (
+                        <Grid3X3 className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : d.id === 'garis' ? (
+                        <MoveHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        d.badge
+                      )}
                     </span>
-                    <span className="text-sm font-extrabold text-slate-900">{d.name}</span>
+                    <span className="truncate text-xs font-extrabold text-slate-900">{d.name}</span>
                   </div>
 
                   <button
@@ -791,7 +791,7 @@ export function E06M02Mission({
                       if (fn) p06.startItemPointer(fn.id, fn.t, e, d.id);
                     }}
                     onClick={() => p06.handleSlotTap(d.id)}
-                    className={`min-h-[54px] touch-none select-none rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
+                    className={`flex min-h-[36px] touch-none select-none items-center justify-between gap-1 rounded-lg border-2 px-2 py-1 text-left text-[11px] font-bold leading-tight transition-all ${
                       stt === 'ok'
                         ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
                         : stt === 'bad'
@@ -805,9 +805,9 @@ export function E06M02Mission({
                                 : 'border-dashed border-slate-300 bg-white text-slate-500'
                     }`}
                   >
-                    {fn
-                      ? `${fn.t}${stt === 'ok' ? ' ✓' : stt === 'bad' ? ' ✕' : ''}`
-                      : 'Letakkan kegunaan'}
+                    <span className="line-clamp-2">{fn ? fn.t : 'Letakkan kegunaan'}</span>
+                    {fn && stt === 'ok' && <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />}
+                    {fn && stt === 'bad' && <X className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />}
                   </button>
                 </div>
               );
@@ -816,13 +816,10 @@ export function E06M02Mission({
 
           <div
             data-drop-pool="true"
-            className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3"
+            className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2"
           >
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-              Kartu kegunaan
-            </p>
             {pool.length > 0 ? (
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {pool.map((f) => {
                   const isSel = p06.selectedItem === f.id;
                   return (
@@ -832,7 +829,7 @@ export function E06M02Mission({
                       disabled={isLocked}
                       onPointerDown={(e) => p06.startItemPointer(f.id, f.t, e)}
                       onClick={() => p06.handleItemTap(f.id)}
-                      className={`min-h-[44px] touch-none select-none rounded-xl border-2 px-3.5 py-2 text-left text-xs font-bold transition-all ${
+                      className={`min-h-[32px] touch-none select-none rounded-lg border-2 px-2.5 py-1 text-left text-[11px] font-bold transition-all ${
                         isSel
                           ? 'border-sky-600 bg-sky-600 text-white'
                           : 'border-slate-300 bg-slate-50 text-slate-800 hover:border-sky-400'
@@ -844,8 +841,8 @@ export function E06M02Mission({
                 })}
               </div>
             ) : (
-              <span className="text-xs font-medium text-slate-500">
-                Semua kartu sudah dipasang. Ketuk sebuah pintu untuk melepas kartunya.
+              <span className="text-[11px] font-medium text-slate-500">
+                Semua kartu terpasang. Ketuk pintu untuk melepas.
               </span>
             )}
           </div>
@@ -855,24 +852,23 @@ export function E06M02Mission({
 
     if (scene.id === 'E6-S07') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/80 p-4 text-center">
-            <p className="text-sm font-bold text-slate-800">
-              Manakah representasi yang paling tepat untuk <strong>membandingkan</strong> bilangan
-              berikut?
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50/80 px-3 py-2">
+            <p className="text-xs font-bold text-slate-800">
+              Representasi terbaik untuk <strong>membandingkan</strong>:
             </p>
-            <div className="mt-3 flex items-center justify-center gap-4 text-xl font-extrabold text-slate-900 sm:gap-6 sm:text-2xl">
-              <span className="rounded-xl border border-sky-200 bg-white px-4 py-2">
-                <StackedFrac n={3} d={4} size="md" />
+            <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
+              <span className="rounded-lg border border-sky-200 bg-white px-2.5 py-0.5">
+                <StackedFrac n={3} d={4} size="sm" />
               </span>
-              <span className="rounded-xl border border-sky-200 bg-white px-4 py-2">0,68</span>
-              <span className="rounded-xl border border-sky-200 bg-white px-4 py-2">
-                <StackedFrac n={7} d={10} size="md" />
+              <span className="rounded-lg border border-sky-200 bg-white px-2.5 py-0.5">0,68</span>
+              <span className="rounded-lg border border-sky-200 bg-white px-2.5 py-0.5">
+                <StackedFrac n={7} d={10} size="sm" />
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-1.5">
             {REPS.map((r) => {
               const on = s07Choice === r.id;
               return (
@@ -885,7 +881,7 @@ export function E06M02Mission({
                     setS07Choice(r.id);
                     setFeedback(null);
                   }}
-                  className={`flex min-h-[50px] items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`flex min-h-[34px] items-center gap-2 rounded-xl border-2 px-2.5 py-1 text-left text-xs font-bold transition-all ${
                     isLocked && on
                       ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
                       : on
@@ -893,42 +889,44 @@ export function E06M02Mission({
                         : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
                   }`}
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-xs font-extrabold text-white">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-slate-900 text-[10px] font-extrabold text-white">
                     {r.id}
                   </span>
-                  <span>{r.t}</span>
+                  <span className="leading-tight">{r.t}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-              Mengapa kamu memilih itu?
+          <div className="flex flex-col gap-1">
+            <p className="text-[11px] font-extrabold tracking-wide text-slate-600 uppercase">
+              Alasan pilihanmu
             </p>
-            {REASONS.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                disabled={isLocked}
-                onClick={() => {
-                  play('click');
-                  setS07Reason(r.id);
-                  setFeedback(null);
-                }}
-                className={`min-h-[46px] rounded-2xl border-2 px-4 py-2 text-left text-xs font-bold transition-all sm:text-sm ${
-                  s07Reason === r.id
-                    ? 'border-sky-500 bg-sky-50 text-sky-950'
-                    : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
-                }`}
-              >
-                {r.t}
-              </button>
-            ))}
+            <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+              {REASONS.map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  disabled={isLocked}
+                  onClick={() => {
+                    play('click');
+                    setS07Reason(r.id);
+                    setFeedback(null);
+                  }}
+                  className={`min-h-[32px] rounded-xl border-2 px-2.5 py-1 text-left text-[11px] font-bold leading-tight transition-all ${
+                    s07Reason === r.id
+                      ? 'border-sky-500 bg-sky-50 text-sky-950'
+                      : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
+                  }`}
+                >
+                  {r.t}
+                </button>
+              ))}
+            </div>
           </div>
 
           {isLocked && (
-            <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/90 p-3 text-sm font-extrabold text-emerald-950">
+            <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-1.5 text-xs font-extrabold text-emerald-950">
               <span>0,68</span>
               <span>&lt;</span>
               <span>
@@ -961,7 +959,7 @@ export function E06M02Mission({
               if (t) p08.startItemPointer(t.id, t.t, e, slotKey);
             }}
             onClick={() => p08.handleSlotTap(slotKey)}
-            className={`min-h-[48px] min-w-[92px] touch-none select-none rounded-xl border-2 px-3 py-1.5 font-display text-sm font-extrabold transition-all ${
+            className={`inline-flex min-h-[32px] min-w-[76px] touch-none select-none items-center justify-center gap-1 rounded-lg border-2 px-2 py-0.5 font-display text-xs font-extrabold transition-all ${
               stt === 'ok'
                 ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
                 : stt === 'bad'
@@ -975,94 +973,96 @@ export function E06M02Mission({
                         : 'border-dashed border-slate-300 bg-slate-50 text-slate-500'
             }`}
           >
-            {t ? `${t.t}${stt === 'ok' ? ' ✓' : stt === 'bad' ? ' ✕' : ''}` : '…'}
+            {t ? (
+              <>
+                <span>{t.t}</span>
+                {stt === 'ok' && <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />}
+                {stt === 'bad' && <X className="h-3 w-3 text-rose-600" aria-hidden="true" />}
+              </>
+            ) : (
+              '…'
+            )}
           </button>
         );
       };
 
       return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
           <DragGhost dragItem={p08.dragItem} />
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-            <table className="w-full border-collapse text-center text-sm">
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <table className="w-full table-fixed border-collapse text-center text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-600 uppercase">
-                  <th className="px-3 py-2.5">Pecahan</th>
-                  <th className="px-3 py-2.5">Desimal</th>
-                  <th className="px-3 py-2.5">Bentuk visual (area)</th>
+                <tr className="border-b border-slate-200 bg-slate-50 text-[10px] font-extrabold text-slate-600 uppercase">
+                  <th className="px-2 py-1">Pecahan</th>
+                  <th className="px-2 py-1">Desimal</th>
+                  <th className="px-2 py-1">Model area</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-slate-100 bg-slate-50/40">
-                  <td className="px-3 py-2.5">
-                    <StackedFrac n={3} d={4} size="md" />
+                  <td className="px-2 py-1">
+                    <StackedFrac n={3} d={4} size="sm" />
                   </td>
-                  <td className="px-3 py-2.5 font-extrabold text-slate-900">0,75</td>
-                  <td className="flex justify-center px-3 py-2">
-                    <AreaGridSvg n={75} label="Contoh 3/4" sizeClass="h-16 w-16" />
+                  <td className="px-2 py-1 font-extrabold text-slate-900">0,75</td>
+                  <td className="px-2 py-1">
+                    <div className="flex justify-center">
+                      <AreaGridSvg n={75} label="Contoh 3/4" sizeClass="h-10 w-10" />
+                    </div>
                   </td>
                 </tr>
                 <tr className="border-b border-slate-100">
-                  <td className="px-3 py-2.5">
-                    <StackedFrac n={7} d={10} size="md" />
+                  <td className="px-2 py-1">
+                    <StackedFrac n={7} d={10} size="sm" />
                   </td>
-                  <td className="px-3 py-2.5">{renderSlot('x1')}</td>
-                  <td className="flex justify-center px-3 py-2">
-                    <AreaGridSvg n={70} label="Model 7/10" sizeClass="h-16 w-16" />
+                  <td className="px-2 py-1">{renderSlot('x1')}</td>
+                  <td className="px-2 py-1">
+                    <div className="flex justify-center">
+                      <AreaGridSvg n={70} label="Model 7/10" sizeClass="h-10 w-10" />
+                    </div>
                   </td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-2.5">{renderSlot('x2')}</td>
-                  <td className="px-3 py-2.5 font-extrabold text-slate-900">0,68</td>
-                  <td className="flex justify-center px-3 py-2">
-                    <AreaGridSvg n={68} label="Model 0,68" sizeClass="h-16 w-16" />
+                  <td className="px-2 py-1">{renderSlot('x2')}</td>
+                  <td className="px-2 py-1 font-extrabold text-slate-900">0,68</td>
+                  <td className="px-2 py-1">
+                    <div className="flex justify-center">
+                      <AreaGridSvg n={68} label="Model 0,68" sizeClass="h-10 w-10" />
+                    </div>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p className="text-xs font-medium text-slate-500">
-            Baris pertama adalah contoh: 3/4 = 0,75 = 75 dari 100 petak.
-          </p>
-
           <div
             data-drop-pool="true"
-            className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-2"
           >
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-              Kartu bentuk
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {pool.map((t) => {
-                const isSel = p08.selectedItem === t.id;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    disabled={isLocked}
-                    onPointerDown={(e) => p08.startItemPointer(t.id, t.t, e)}
-                    onClick={() => p08.handleItemTap(t.id)}
-                    className={`min-h-[44px] touch-none select-none rounded-xl border-2 px-4 py-2 font-display text-sm font-extrabold transition-all ${
-                      isSel
-                        ? 'border-sky-600 bg-sky-600 text-white'
-                        : 'border-slate-300 bg-slate-50 text-slate-800 hover:border-sky-400'
-                    }`}
-                  >
-                    {t.t}
-                  </button>
-                );
-              })}
-            </div>
+            {pool.map((t) => {
+              const isSel = p08.selectedItem === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  disabled={isLocked}
+                  onPointerDown={(e) => p08.startItemPointer(t.id, t.t, e)}
+                  onClick={() => p08.handleItemTap(t.id)}
+                  className={`min-h-[32px] touch-none select-none rounded-lg border-2 px-2.5 py-1 font-display text-xs font-extrabold transition-all ${
+                    isSel
+                      ? 'border-sky-600 bg-sky-600 text-white'
+                      : 'border-slate-300 bg-slate-50 text-slate-800 hover:border-sky-400'
+                  }`}
+                >
+                  {t.t}
+                </button>
+              );
+            })}
           </div>
 
           {s08Assist && (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/75 p-3">
-              <p className="mb-2 text-xs font-extrabold text-amber-900 uppercase">
-                Cek dengan model area
-              </p>
+            <div className="rounded-xl border border-amber-200 bg-amber-50/75 p-2">
               {(['x1', 'x2'] as const).some((k) => s08Place[k]) ? (
-                <div className="flex flex-col gap-2.5">
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                   {(['x1', 'x2'] as const)
                     .filter((k) => s08Place[k])
                     .map((k) => {
@@ -1070,21 +1070,16 @@ export function E06M02Mission({
                       const tg = SLOTS8[k].target;
                       const same = approxEq(t.v, tg);
                       const petakLabel =
-                        t.v > 1
-                          ? 'lebih dari 1 keseluruhan (tidak muat di model)'
-                          : `${Math.round(t.v * 100)} dari 100 petak`;
+                        t.v > 1 ? '> 1 keseluruhan' : `${Math.round(t.v * 100)}/100 petak`;
                       return (
-                        <div key={k} className="flex items-center gap-3 rounded-xl bg-white p-2.5 text-xs">
-                          <AreaGridSvg n={Math.min(1, t.v) * 100} sizeClass="h-14 w-14 shrink-0" />
-                          <div>
-                            <p className="font-extrabold text-slate-900">
+                        <div key={k} className="flex items-center gap-2 rounded-lg bg-white p-1.5 text-[11px]">
+                          <AreaGridSvg n={Math.min(1, t.v) * 100} sizeClass="h-9 w-9 shrink-0" />
+                          <div className="min-w-0">
+                            <p className="truncate font-extrabold text-slate-900">
                               {t.t} = {petakLabel}
                             </p>
-                            <p className="text-slate-600">
-                              Model di baris ini: {Math.round(tg * 100)} dari 100 petak
-                            </p>
                             <p className={same ? 'font-extrabold text-emerald-700' : 'font-extrabold text-rose-700'}>
-                              {same ? 'Sama ✓' : 'Belum sama'}
+                              {same ? 'Sama' : `Target ${Math.round(tg * 100)} petak`}
                             </p>
                           </div>
                         </div>
@@ -1092,8 +1087,8 @@ export function E06M02Mission({
                     })}
                 </div>
               ) : (
-                <p className="text-xs font-medium text-amber-900">
-                  Pasang kartu pada kotak kosong, lalu bandingkan dengan model di barisnya.
+                <p className="text-[11px] font-medium text-amber-900">
+                  Pasang kartu pada kotak kosong untuk membandingkan dengan model area.
                 </p>
               )}
             </div>
@@ -1104,77 +1099,61 @@ export function E06M02Mission({
 
     if (scene.id === 'E6-S09') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/75 px-4 py-3 text-sm font-bold text-sky-950">
-            Gunakan lebih dari satu representasi untuk menjelaskan mengapa{' '}
-            <StackedFrac n={3} d={4} size="sm" /> lebih besar daripada 0,68.
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50/75 px-3 py-1.5 text-xs font-bold text-sky-950">
+            <span>
+              Buktikan <StackedFrac n={3} d={4} size="sm" /> &gt; 0,68 dengan minimal 2 representasi.
+            </span>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5">
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-              Papan bukti
-            </p>
+          <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-slate-50/80 p-2">
             {s09Picked.size === 0 ? (
-              <p className="py-4 text-center text-xs font-semibold text-slate-500">
-                Belum ada representasi di papan. Pasang minimal dua dari daftar di bawah.
+              <p className="py-2 text-center text-[11px] font-semibold text-slate-500">
+                Papan bukti kosong. Pilih minimal dua representasi di bawah.
               </p>
             ) : (
-              <div className="flex flex-col gap-3">
+              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                 {s09Picked.has('area') && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-3">
-                    <h4 className="mb-2 text-xs font-extrabold text-slate-700 uppercase">
-                      Model area
-                    </h4>
-                    <div className="flex flex-wrap items-center justify-around gap-4">
-                      <figure className="flex flex-col items-center gap-1 text-xs font-bold text-slate-700">
-                        <AreaGridSvg n={68} label="0,68" />
-                        <figcaption>0,68 · 68 petak</figcaption>
+                  <div className="rounded-xl border border-slate-200 bg-white p-2">
+                    <div className="flex items-center justify-around gap-2">
+                      <figure className="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-700">
+                        <AreaGridSvg n={68} label="0,68" sizeClass="h-12 w-12" />
+                        <figcaption>0,68 (68)</figcaption>
                       </figure>
-                      <figure className="flex flex-col items-center gap-1 text-xs font-bold text-slate-700">
-                        <AreaGridSvg n={75} label="3/4 = 0,75" />
-                        <figcaption>3/4 = 0,75 · 75 petak</figcaption>
+                      <figure className="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-700">
+                        <AreaGridSvg n={75} label="3/4 = 0,75" sizeClass="h-12 w-12" />
+                        <figcaption>3/4 (75)</figcaption>
                       </figure>
                     </div>
                   </div>
                 )}
                 {s09Picked.has('garis') && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-3">
-                    <h4 className="mb-2 text-xs font-extrabold text-slate-700 uppercase">
-                      Garis bilangan (diperbesar)
-                    </h4>
+                  <div className="rounded-xl border border-slate-200 bg-white p-2">
                     <NumberLineCompareSvg />
                   </div>
                 )}
                 {s09Picked.has('simbol') && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-3">
-                    <h4 className="mb-2 text-xs font-extrabold text-slate-700 uppercase">
-                      Simbol
-                    </h4>
-                    <div className="flex flex-wrap items-center justify-center gap-4 text-base font-extrabold text-slate-900">
-                      <span>
-                        <StackedFrac n={3} d={4} size="sm" /> = 0,75
-                      </span>
-                      <span>0,75 &gt; 0,68</span>
-                      <span>
-                        <StackedFrac n={3} d={4} size="sm" /> &gt; 0,68
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-around rounded-xl border border-slate-200 bg-white p-2 text-xs font-extrabold text-slate-900">
+                    <span>
+                      <StackedFrac n={3} d={4} size="sm" /> = 0,75
+                    </span>
+                    <span>0,75 &gt; 0,68</span>
+                    <span>
+                      <StackedFrac n={3} d={4} size="sm" /> &gt; 0,68
+                    </span>
                   </div>
                 )}
                 {s09Picked.has('angka') && (
-                  <div className="rounded-2xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900">
-                    <h4 className="font-extrabold uppercase">Angka saja</h4>
-                    <p className="mt-1">
-                      3 · 4 · 68: angka-angka ini dibandingkan satu per satu, padahal 68 berarti 68
-                      perseratus. Kartu ini belum menunjukkan besar nilai.
-                    </p>
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 p-2 text-[11px] text-rose-900">
+                    <span className="font-extrabold">Angka saja: </span>
+                    3, 4, 68 tidak menunjukkan nilai perseratusan.
                   </div>
                 )}
               </div>
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {REPS9.map((r) => {
               const on = s09Picked.has(r.id);
               return (
@@ -1193,7 +1172,7 @@ export function E06M02Mission({
                       return next;
                     });
                   }}
-                  className={`min-h-[44px] rounded-xl border-2 px-4 py-2 text-xs font-extrabold transition-all sm:text-sm ${
+                  className={`min-h-[32px] rounded-xl border-2 px-2 py-1 text-[11px] font-extrabold leading-tight transition-all ${
                     on
                       ? 'border-sky-600 bg-sky-600 text-white'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-sky-400'
@@ -1205,10 +1184,7 @@ export function E06M02Mission({
             })}
           </div>
 
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-              Kesimpulanmu
-            </p>
+          <div className="flex flex-col gap-1">
             {JUST.map((j) => (
               <button
                 key={j.id}
@@ -1219,7 +1195,7 @@ export function E06M02Mission({
                   setS09Just(j.id);
                   setFeedback(null);
                 }}
-                className={`min-h-[46px] rounded-2xl border-2 px-4 py-2.5 text-left text-xs font-bold transition-all sm:text-sm ${
+                className={`min-h-[32px] rounded-xl border-2 px-2.5 py-1 text-left text-[11px] font-bold leading-tight transition-all ${
                   s09Just === j.id
                     ? 'border-sky-500 bg-sky-50 text-sky-950'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
@@ -1235,80 +1211,83 @@ export function E06M02Mission({
 
     // E6-S10
     return (
-      <div className="flex flex-col gap-4">
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1.5 text-sm font-extrabold text-slate-900">1. {Q1.p}</legend>
-          {Q1.o.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              disabled={isLocked}
-              onClick={() => {
-                play('click');
-                setS10Q1(opt.id);
-                setFeedback(null);
-              }}
-              className={`min-h-[46px] rounded-2xl border-2 px-4 py-2.5 text-left text-xs font-bold transition-all sm:text-sm ${
-                s10Q1 === opt.id
-                  ? 'border-sky-500 bg-sky-50 text-sky-950'
-                  : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
-              }`}
-            >
-              {opt.t}
-            </button>
-          ))}
-        </fieldset>
-
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1.5 text-sm font-extrabold text-slate-900">2. {Q2.p}</legend>
-          {Q2.o.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              disabled={isLocked}
-              onClick={() => {
-                play('click');
-                setS10Q2(opt.id);
-                setFeedback(null);
-              }}
-              className={`min-h-[46px] rounded-2xl border-2 px-4 py-2.5 text-left text-xs font-bold transition-all sm:text-sm ${
-                s10Q2 === opt.id
-                  ? 'border-sky-500 bg-sky-50 text-sky-950'
-                  : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
-              }`}
-            >
-              {opt.t}
-            </button>
-          ))}
-        </fieldset>
-
-        <div className="flex flex-col gap-2">
-          <label htmlFor="e6-m2-q3" className="text-sm font-extrabold text-slate-900">
-            3. Bagaimana kamu memastikan bahwa nilai tidak berubah ketika berganti representasi?
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {[
-              'Aku mengecek lewat…',
-              'Nilainya tetap karena…',
-              'Aku membandingkan dengan…',
-            ].map((starter) => (
+      <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <fieldset className="flex flex-col gap-1">
+            <legend className="mb-1 text-[11px] font-extrabold text-slate-900">1. {Q1.p}</legend>
+            {Q1.o.map((opt) => (
               <button
-                key={starter}
+                key={opt.id}
                 type="button"
                 disabled={isLocked}
                 onClick={() => {
                   play('click');
-                  setS10Q3((prev) => (prev ? `${prev} ${starter}` : starter));
+                  setS10Q1(opt.id);
+                  setFeedback(null);
                 }}
-                className="min-h-[38px] rounded-xl border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-900 hover:bg-sky-100"
+                className={`min-h-[32px] rounded-xl border-2 px-2.5 py-1 text-left text-[11px] font-bold leading-tight transition-all ${
+                  s10Q1 === opt.id
+                    ? 'border-sky-500 bg-sky-50 text-sky-950'
+                    : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
+                }`}
               >
-                {starter}
+                {opt.t}
               </button>
             ))}
+          </fieldset>
+
+          <fieldset className="flex flex-col gap-1">
+            <legend className="mb-1 text-[11px] font-extrabold text-slate-900">2. {Q2.p}</legend>
+            {Q2.o.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                disabled={isLocked}
+                onClick={() => {
+                  play('click');
+                  setS10Q2(opt.id);
+                  setFeedback(null);
+                }}
+                className={`min-h-[32px] rounded-xl border-2 px-2.5 py-1 text-left text-[11px] font-bold leading-tight transition-all ${
+                  s10Q2 === opt.id
+                    ? 'border-sky-500 bg-sky-50 text-sky-950'
+                    : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
+                }`}
+              >
+                {opt.t}
+              </button>
+            ))}
+          </fieldset>
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <label htmlFor="e6-m2-q3" className="text-[11px] font-extrabold text-slate-900">
+              3. Bagaimana kamu memastikan nilai tidak berubah saat berganti representasi?
+            </label>
+            <div className="flex flex-wrap gap-1">
+              {[
+                'Aku mengecek lewat…',
+                'Nilainya tetap karena…',
+              ].map((starter) => (
+                <button
+                  key={starter}
+                  type="button"
+                  disabled={isLocked}
+                  onClick={() => {
+                    play('click');
+                    setS10Q3((prev) => (prev ? `${prev} ${starter}` : starter));
+                  }}
+                  className="rounded-lg border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-900 hover:bg-sky-100"
+                >
+                  {starter}
+                </button>
+              ))}
+            </div>
           </div>
-          <textarea
+          <input
             id="e6-m2-q3"
-            rows={4}
+            type="text"
             disabled={isLocked}
             value={s10Q3}
             onChange={(e) => {
@@ -1316,7 +1295,7 @@ export function E06M02Mission({
               setFeedback(null);
             }}
             placeholder="Tulis dengan kata-katamu sendiri"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
+            className="min-h-[36px] w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
           />
         </div>
       </div>
@@ -1325,18 +1304,15 @@ export function E06M02Mission({
 
   return (
     <MissionShell
-      missionBadge="EPISODE 6 · MISI 2 · DT 6.2 COORDINATE"
-      missionTitle="The Labyrinth of Representations · Labirin Representasi"
-      missionSubtitle="Memilih, menerjemahkan, dan menggabungkan representasi pecahan, desimal, area, garis bilangan, dan simbol."
-      stageLabel={scene.tag}
+      missionBadge="EPISODE 6 · MISI 2"
+      missionTitle="Labirin Representasi"
+      stageLabel={`${scene.tag} · Prisma ${litPrism}/5`}
       stageTip={scene.stageHint}
-      stageFooter={`Coordination Prism: ${litPrism} dari 5 keping menyala · Sentuh atau seret untuk berinteraksi`}
       sceneLabel={`ADEGAN ${scene.id}`}
-      progressLabel={`${sceneIndex + 1} dari ${SCENES.length} · Skor ${score}`}
+      progressLabel={`${sceneIndex + 1}/${SCENES.length} · Skor ${score}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
       kicker={scene.tag}
-      title={finished ? 'Misi 2 Selesai!' : scene.title}
+      title={finished ? 'Misi 2 Selesai' : scene.title}
       description={
         finished
           ? 'Kamu memilih, menerjemahkan, dan menggabungkan representasi dengan konsisten.'
@@ -1346,7 +1322,7 @@ export function E06M02Mission({
       actionLabel={
         finished
           ? onNextMission
-            ? 'Lanjut ke Misi 3: Bengkel Strategi'
+            ? 'Lanjut ke Misi 3'
             : 'Kembali ke peta misi'
           : mode === 'next'
             ? sceneIndex < SCENES.length - 1
@@ -1358,12 +1334,10 @@ export function E06M02Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa. Salah itu bagian dari proses."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           <NpcDialogCard
-            avatar={scene.avatar}
             speaker={scene.speaker}
             text={mode === 'next' || finished ? scene.sayDone : scene.say}
           />
@@ -1371,7 +1345,7 @@ export function E06M02Mission({
             <HintButtonPanel hintText={hintText} onAskHint={handleAskHint} />
           )}
           <DidacticalGatePanel
-            title="Didactical Gate – Representation Coordination Gate"
+            title="Representation Coordination Gate"
             items={GATE_ITEMS}
             passedIds={passed}
           />

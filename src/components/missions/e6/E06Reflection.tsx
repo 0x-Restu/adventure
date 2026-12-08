@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, Check, GripVertical, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, GripVertical, Sparkles, Star, X } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -17,130 +17,110 @@ const SCENES = [
     id: 'E6-S21',
     tag: 'OPENING',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '🧭',
     title: 'Selamat datang kembali',
     stageHint: 'Ingat kembali misi 1 sampai 4',
-    say: 'Kamu telah menyelesaikan seluruh misi Episode 6. Sekarang saatnya merefleksikan apa yang kamu pelajari dan bagaimana kamu berpikir.',
-    sayDone: 'Terima kasih sudah jujur. Mari kita periksa kembali cara berpikirmu, satu per satu.',
-    ins: 'Ketuk keempat kartu misi untuk mengingatnya, lalu pilih kesiapanmu dan seberapa yakin kamu di awal Episode 6.',
+    say: 'Kamu telah menuntaskan seluruh misi Episode 6. Saatnya merefleksikan cara berpikirmu.',
+    sayDone: 'Terima kasih sudah jujur. Mari kita periksa kembali cara berpikirmu.',
+    ins: 'Ketuk keempat kartu misi, lalu pilih kesiapan dan keyakinanmu di awal Episode 6.',
     gate: [] as string[],
   },
   {
     id: 'E6-S22',
     tag: 'CONNECT THE CONCEPTS',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '🕸️',
     title: 'Hubungkan konsep-konsepmu',
     stageHint: 'Pilih konsep yang relevan',
-    say: 'Konsep apa saja yang berhubungan dalam menyelesaikan masalah-masalah di Episode 6?',
+    say: 'Konsep apa saja yang berhubungan dalam menyelesaikan masalah di Episode 6?',
     sayDone: 'Konsep-konsep itu bukan pulau terpisah. Mereka bekerja bersama.',
-    ins: 'Pilih konsep yang kamu pakai di Episode 6, lalu pilih pernyataan yang paling menggambarkan hubungan antar konsep itu.',
+    ins: 'Pilih konsep yang terpakai di Episode 6 dan pernyataan tentang hubungannya.',
     gate: ['connect'],
   },
   {
     id: 'E6-S23',
     tag: 'REFLECT ON REPRESENTATION',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '🎭',
     title: 'Pilih representasi yang tepat',
     stageHint: 'Tujuan menentukan representasi',
     say: 'Bagaimana kamu menentukan representasi yang digunakan?',
     sayDone: 'Representasi yang tepat membuat hubungan terlihat jelas.',
-    ins: 'Untuk setiap tujuan, pilih representasi yang paling membantu. Lalu jelaskan mengapa kamu memilih representasi berbeda untuk tujuan berbeda.',
+    ins: 'Pilih representasi terbaik untuk tiap tujuan dan alasan memakainya.',
     gate: ['rep'],
   },
   {
     id: 'E6-S24',
     tag: 'REFLECT ON MODELING',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '🌉',
     title: 'Peran model dalam penyelesaian',
     stageHint: 'Tuliskan dengan kata-katamu',
     say: 'Apa peran model dalam menyelesaikan masalah kompleks?',
-    sayDone: 'Model adalah jembatan: dari cerita nyata ke matematika, lalu kembali ke cerita nyata.',
-    ins: 'Perhatikan bagan di atas. Tuliskan dengan kata-katamu: apa peran model dalam menyelesaikan masalah?',
+    sayDone: 'Model adalah jembatan dari cerita nyata ke matematika, lalu kembali ke konteks.',
+    ins: 'Perhatikan bagan di atas, lalu tulis peran model dengan kata-katamu.',
     gate: ['model'],
   },
   {
     id: 'E6-S25',
     tag: 'REFLECT ON REASONING',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '⚖️',
     title: 'Klaim, bukti, dan alasan',
     stageHint: 'Mengapa hasil perlu dibuktikan?',
     say: 'Mengapa hasil perhitungan perlu disertai alasan dan bukti?',
-    sayDone: 'Hasil tanpa bukti hanyalah tebakan yang rapi. Bukti membuatnya bisa dipercaya.',
-    ins: 'Pilih bukti dan alasan terbaik untuk klaim di atas, lalu pilih mengapa alasan dan bukti itu penting.',
+    sayDone: 'Hasil tanpa bukti hanyalah tebakan. Bukti membuatnya bisa dipercaya.',
+    ins: 'Pilih bukti dan alasan terbaik untuk klaim di atas serta pentingnya pembuktian.',
     gate: ['reason'],
   },
   {
     id: 'E6-S26',
     tag: 'REFLECT ON STRATEGY',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '🛠️',
     title: 'Bandingkan dua strategi',
     stageHint: 'Efektif, akurat, sesuai konteks',
     say: 'Mana strategi yang lebih efisien? Mengapa?',
-    sayDone: 'Strategi yang baik bukan hanya cepat. Ia juga tepat dan sesuai dengan soalnya.',
-    ins: 'Untuk setiap strategi, centang kriteria yang dipenuhinya. Lalu pilih strategi yang lebih baik untuk soal jus.',
+    sayDone: 'Strategi yang baik bukan hanya cepat, tetapi juga tepat dan sesuai konteks.',
+    ins: 'Centang kriteria untuk tiap strategi, lalu pilih strategi yang lebih baik.',
     gate: ['strategy'],
   },
   {
     id: 'E6-S27',
     tag: 'INTEGRATION MAP',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '🗺️',
     title: 'Susun peta berpikir terpadu',
     stageHint: 'Urutkan dari awal sampai keputusan',
     say: 'Susun kembali alur berpikir terpadu yang kamu gunakan.',
     sayDone: 'Itulah alur berpikir terpadumu: dari memahami sampai memutuskan.',
-    ins: 'Seret kartu atau pakai tombol panah untuk mengurutkan langkah berpikir dari awal sampai keputusan akhir.',
+    ins: 'Seret kartu atau pakai tombol panah untuk mengurutkan 8 langkah berpikir.',
     gate: ['integrate'],
   },
   {
     id: 'E6-S28',
     tag: 'CHALLENGE REFLECTION',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '🧗',
     title: 'Tantangan terbesarmu',
     stageHint: 'Bagian mana yang paling sulit?',
     say: 'Bagian mana yang paling menantang pada Episode 6?',
     sayDone: 'Mengenali bagian yang sulit adalah langkah awal untuk menguasainya.',
-    ins: 'Pilih satu bagian yang paling menantang, lalu tuliskan mengapa bagian itu terasa sulit atau kapan mulai terasa lebih mudah.',
+    ins: 'Pilih satu bagian yang paling menantang, lalu tulis alasannya.',
     gate: [] as string[],
   },
   {
     id: 'E6-S29',
     tag: 'AFFECTIVE REFLECTION',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '💛',
     title: 'Seberapa yakin kamu sekarang?',
     stageHint: 'Bandingkan awal dan akhir',
-    say: 'Seberapa yakin kamu sekarang menghadapi masalah matematika yang tidak langsung menunjukkan cara penyelesaiannya?',
-    sayDone: 'Apa pun angkanya, kamu sudah jujur menilai dirimu, dan itu bagian penting dari belajar.',
-    ins: 'Beri bintang untuk keyakinanmu sekarang, lalu pilih hal yang terasa berubah dibanding awal Episode 6.',
+    say: 'Seberapa yakin kamu sekarang menghadapi soal yang tidak langsung menunjukkan caranya?',
+    sayDone: 'Apa pun angkanya, kamu sudah jujur menilai dirimu sendiri.',
+    ins: 'Beri bintang keyakinanmu sekarang dan pilih perubahan yang terasa.',
     gate: [] as string[],
   },
   {
     id: 'E6-S30',
     tag: 'COMPLETION',
     speaker: 'Knowledge Sage',
-    avatar: '🦉',
-    icon: '👑',
     title: 'Selamat, Episode 6 selesai',
     stageHint: 'Rangkuman pencapaian',
-    say: 'Selamat! Kamu telah menyelesaikan perjalanan belajar dari Episode 1 sampai 6. Apa pesan utama yang kamu bawa pulang?',
-    sayDone: 'Pengetahuan yang terintegrasi adalah kekuatanmu. Sampai jumpa di petualangan berikutnya!',
-    ins: 'Lihat rangkuman capaianmu, lalu pilih pernyataan yang paling menggambarkan perasaanmu saat ini.',
+    say: 'Selamat! Kamu menuntaskan perjalanan Episode 1 sampai 6. Apa pesan utamamu?',
+    sayDone: 'Pengetahuan yang terintegrasi adalah kekuatanmu. Sampai jumpa lagi!',
+    ins: 'Lihat rangkuman capaianmu dan pilih pernyataan yang menggambarkan perasaanmu.',
     gate: [] as string[],
   },
 ] as const;
@@ -391,7 +371,7 @@ export function E06Reflection({
 
   // S24
   const [s24Text, setS24Text] = useState('');
-  const role24Ref = useRef<HTMLTextAreaElement | null>(null);
+  const role24Ref = useRef<HTMLInputElement | null>(null);
 
   // S25
   const [s25Bk, setS25Bk] = useState<string | null>(null);
@@ -416,7 +396,7 @@ export function E06Reflection({
   const [s28Ch, setS28Ch] = useState<string | null>(null);
   const [s28Other, setS28Other] = useState('');
   const [s28Why, setS28Why] = useState('');
-  const why28Ref = useRef<HTMLTextAreaElement | null>(null);
+  const why28Ref = useRef<HTMLInputElement | null>(null);
 
   // S29
   const [s29Post, setS29Post] = useState<number>(0);
@@ -563,11 +543,11 @@ export function E06Reflection({
         setFinished(true);
         const diff = s29Post - s21Pre;
         const ccText = s21Pre
-          ? `${s21Pre} → ${s29Post} bintang${diff > 0 ? ` (naik ${diff})` : diff === 0 ? ' (tetap)' : ` (turun ${-diff})`}`
+          ? `${s21Pre} ke ${s29Post} bintang${diff > 0 ? ` (naik ${diff})` : diff === 0 ? ' (tetap)' : ` (turun ${-diff})`}`
           : '-';
         onComplete(
           score,
-          `Refleksi Episode 6 selesai (${score}/100). Keyakinan diri: ${ccText} · Tantangan utama: ${challengeName}.`,
+          `Refleksi Episode 6 selesai (${score}/100). Keyakinan diri: ${ccText} | Tantangan utama: ${challengeName}.`,
           [
             'Menyadari keterkaitan antarkonsep dan memilih representasi sesuai tujuan',
             'Menilai peran model, kekuatan bukti, dan efektivitas strategi',
@@ -1029,54 +1009,57 @@ export function E06Reflection({
       const starCount = score >= 85 ? 3 : score >= 65 ? 2 : 1;
       const diff = s29Post - s21Pre;
       const cc = s21Pre
-        ? `${s21Pre} → ${s29Post} bintang${diff > 0 ? ` (naik ${diff})` : diff === 0 ? ' (tetap)' : ` (turun ${-diff})`}`
+        ? `${s21Pre} ke ${s29Post} bintang${diff > 0 ? ` (naik ${diff})` : diff === 0 ? ' (tetap)' : ` (turun ${-diff})`}`
         : '-';
       const gateScenes: Array<{ label: string; sceneId: string }> = [
-        { label: 'Menghubungkan konsep (S22)', sceneId: 'E6-S22' },
-        { label: 'Representasi strategis (S23)', sceneId: 'E6-S23' },
+        { label: 'Koneksi konsep (S22)', sceneId: 'E6-S22' },
+        { label: 'Representasi (S23)', sceneId: 'E6-S23' },
         { label: 'Peran model (S24)', sceneId: 'E6-S24' },
-        { label: 'Bukti dan alasan (S25)', sceneId: 'E6-S25' },
-        { label: 'Perbandingan strategi (S26)', sceneId: 'E6-S26' },
-        { label: 'Alur berpikir terpadu (S27)', sceneId: 'E6-S27' },
+        { label: 'Bukti & alasan (S25)', sceneId: 'E6-S25' },
+        { label: 'Strategi (S26)', sceneId: 'E6-S26' },
+        { label: 'Alur terpadu (S27)', sceneId: 'E6-S27' },
       ];
 
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-violet-50 p-6 text-center">
-          <CrownSvg lit={5} size={110} />
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-violet-50 p-3 text-center">
+          <CrownSvg lit={5} size={68} />
+          <h3 className="font-display text-lg font-extrabold text-slate-900">
             Integrated Thinking Crown Didapat!
           </h3>
-          <p className="text-lg tracking-wider text-amber-500" aria-label={`${starCount} dari 3 bintang`}>
-            {'★'.repeat(starCount)}
-            <span className="text-slate-300">{'★'.repeat(3 - starCount)}</span>
-          </p>
-          <p className="max-w-lg text-sm leading-relaxed text-slate-700">
-            Kamu menghubungkan konsep, memilih representasi, membangun model, menimbang strategi,
-            memberi bukti, dan menilai dirimu sendiri. Itulah berpikir matematis terpadu.
-          </p>
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-300 bg-white px-5 py-2.5 text-base font-extrabold text-amber-900 shadow-xs">
-            <Sparkles className="h-4 w-4 text-amber-600" aria-hidden="true" />
+          <div className="flex items-center gap-1" aria-label={`${starCount} dari 3 bintang`}>
+            {[0, 1, 2].map((i) => (
+              <Star
+                key={i}
+                className={`h-5 w-5 ${i < starCount ? 'fill-amber-400 text-amber-500' : 'text-slate-300'}`}
+                aria-hidden="true"
+              />
+            ))}
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-3.5 py-1 text-xs font-extrabold text-amber-900 shadow-xs">
+            <Sparkles className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
             <span>Skor refleksi: {score} / 100</span>
           </div>
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white/95 p-4 text-left text-xs font-semibold text-slate-700">
-            <p>
-              <strong>Keyakinan diri:</strong> {cc}
-            </p>
-            <p className="mt-1">
-              <strong>Tantangan utama:</strong> {challengeName}
-            </p>
-            <div className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+          <div className="w-full rounded-xl border border-slate-200 bg-white/95 p-2.5 text-left text-[11px] font-semibold text-slate-700">
+            <div className="flex flex-wrap justify-between gap-2">
+              <span>
+                <strong>Keyakinan:</strong> {cc}
+              </span>
+              <span>
+                <strong>Tantangan:</strong> {challengeName}
+              </span>
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-1 sm:grid-cols-3">
               {gateScenes.map((g) => {
                 const lv = sceneLevels[g.sceneId];
                 return (
                   <div
                     key={g.sceneId}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 px-2.5 py-1.5"
+                    className="flex items-center justify-between gap-1 rounded-lg border border-slate-100 bg-slate-50 px-2 py-1 text-[10px]"
                   >
-                    <span>{g.label}</span>
+                    <span className="truncate">{g.label}</span>
                     {lv != null && (
                       <span
-                        className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-extrabold ${
+                        className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-extrabold ${
                           lv === 2
                             ? 'bg-emerald-100 text-emerald-800'
                             : lv === 1
@@ -1098,97 +1081,102 @@ export function E06Reflection({
 
     if (scene.id === 'E6-S21') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/75 px-4 py-3 text-sm font-bold text-violet-950">
-            Ingat kembali misi 1 sampai 4. Apa yang telah kamu lakukan?
-          </div>
-
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {MISI.map((m) => {
-              const seen = s21Seen.includes(m.id);
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  disabled={mode === 'next'}
-                  aria-pressed={seen}
-                  onClick={() => {
-                    play('click');
-                    setFeedback(null);
-                    setS21Seen((prev) => (prev.includes(m.id) ? prev : [...prev, m.id]));
-                  }}
-                  className={`flex min-h-[76px] flex-col items-start justify-center gap-1 rounded-2xl border-2 p-3.5 text-left transition-all ${
-                    seen
-                      ? 'border-emerald-400 bg-emerald-50 text-emerald-950 shadow-xs'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300'
-                  }`}
-                >
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold">{m.n}</span>
-                    {seen && <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />}
-                  </div>
-                  <span className="text-xs font-semibold text-slate-600">
-                    {seen ? m.t : 'Ketuk untuk mengingat'}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-600">
-              Bagaimana kesiapanmu merefleksikan?
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="flex flex-col gap-1.5">
+            <p className="text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
+              Ketuk 4 misi untuk mengingatnya
             </p>
-            <div className="flex flex-col gap-2">
-              {READY.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  disabled={mode === 'next'}
-                  onClick={() => {
-                    play('click');
-                    setS21Ready(r.id);
-                    setFeedback(null);
-                  }}
-                  className={`min-h-[44px] rounded-xl border-2 px-3.5 py-2 text-left text-sm font-bold transition-all ${
-                    s21Ready === r.id
-                      ? 'border-violet-500 bg-violet-50 text-violet-950'
-                      : 'border-slate-200 bg-slate-50/60 text-slate-800 hover:border-violet-300'
-                  }`}
-                >
-                  {r.t}
-                </button>
-              ))}
+            <div className="grid grid-cols-2 gap-1.5">
+              {MISI.map((m) => {
+                const seen = s21Seen.includes(m.id);
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    disabled={mode === 'next'}
+                    aria-pressed={seen}
+                    onClick={() => {
+                      play('click');
+                      setFeedback(null);
+                      setS21Seen((prev) => (prev.includes(m.id) ? prev : [...prev, m.id]));
+                    }}
+                    className={`flex min-h-[58px] flex-col items-start justify-center gap-0.5 rounded-xl border p-2 text-left transition-all ${
+                      seen
+                        ? 'border-emerald-400 bg-emerald-50 text-emerald-950'
+                        : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300'
+                    }`}
+                  >
+                    <div className="flex w-full items-center justify-between gap-1">
+                      <span className="text-[10px] font-extrabold">{m.n}</span>
+                      {seen && <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />}
+                    </div>
+                    <span className="text-[10px] leading-tight font-semibold text-slate-600">
+                      {seen ? m.t : 'Ketuk untuk buka'}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-            <p className="mb-2 text-sm font-extrabold text-slate-800">
-              Di awal Episode 6, seberapa yakin kamu pada matematika?{' '}
-              <span className="text-xs font-semibold text-slate-500">(1 bintang sampai 5 bintang)</span>
-            </p>
-            <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Keyakinan di awal Episode 6">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  disabled={mode === 'next'}
-                  aria-checked={s21Pre === n}
-                  aria-label={`${n} dari 5 bintang`}
-                  onClick={() => {
-                    play('star');
-                    setS21Pre(n);
-                    setFeedback(null);
-                  }}
-                  className={`min-h-[48px] rounded-xl border-2 text-xl font-bold transition-all ${
-                    n <= s21Pre
-                      ? 'border-amber-400 bg-amber-50 text-amber-500 shadow-xs'
-                      : 'border-slate-200 bg-slate-50 text-slate-300 hover:border-amber-300'
-                  }`}
-                >
-                  ★
-                </button>
-              ))}
+          <div className="flex flex-col gap-2">
+            <div className="rounded-xl border border-slate-200 bg-white p-2">
+              <p className="mb-1 text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
+                Kesiapanmu merefleksikan
+              </p>
+              <div className="flex flex-col gap-1">
+                {READY.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    disabled={mode === 'next'}
+                    onClick={() => {
+                      play('click');
+                      setS21Ready(r.id);
+                      setFeedback(null);
+                    }}
+                    className={`min-h-[28px] rounded-lg border px-2.5 py-1 text-left text-xs font-bold transition-all ${
+                      s21Ready === r.id
+                        ? 'border-violet-500 bg-violet-50 text-violet-950'
+                        : 'border-slate-200 bg-slate-50/60 text-slate-800 hover:border-violet-300'
+                    }`}
+                  >
+                    {r.t}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-2">
+              <p className="mb-1.5 text-xs font-extrabold text-slate-800">
+                Keyakinan di awal Episode 6 (1-5 bintang)
+              </p>
+              <div className="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Keyakinan di awal Episode 6">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    disabled={mode === 'next'}
+                    aria-checked={s21Pre === n}
+                    aria-label={`${n} dari 5 bintang`}
+                    onClick={() => {
+                      play('star');
+                      setS21Pre(n);
+                      setFeedback(null);
+                    }}
+                    className={`flex min-h-[34px] items-center justify-center rounded-lg border transition-all ${
+                      n <= s21Pre
+                        ? 'border-amber-400 bg-amber-50 text-amber-500'
+                        : 'border-slate-200 bg-slate-50 text-slate-300 hover:border-amber-300'
+                    }`}
+                  >
+                    <Star
+                      className={`h-4 w-4 ${n <= s21Pre ? 'fill-amber-400 text-amber-500' : 'text-slate-300'}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1197,16 +1185,12 @@ export function E06Reflection({
 
     if (scene.id === 'E6-S22') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/75 px-4 py-3 text-sm font-bold text-violet-950">
-            Perhatikan: tidak semua kartu relevan untuk Episode 6.
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-600">
-              Konsep yang kamu pakai
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-white p-2">
+            <p className="mb-1.5 text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
+              Konsep yang dipakai (pilih yang relevan)
             </p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-1">
               {CONCEPTS.map((c) => {
                 const selected = s22Sel.includes(c.id);
                 return (
@@ -1221,25 +1205,25 @@ export function E06Reflection({
                         prev.includes(c.id) ? prev.filter((x) => x !== c.id) : [...prev, c.id],
                       );
                     }}
-                    className={`flex min-h-[46px] items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2 text-left text-sm font-bold transition-all ${
+                    className={`flex min-h-[32px] items-center justify-between gap-1 rounded-lg border px-2 py-1 text-left text-[11px] leading-tight font-bold transition-all ${
                       selected
                         ? 'border-violet-500 bg-violet-50 text-violet-950'
                         : 'border-slate-200 bg-slate-50/50 text-slate-800 hover:border-violet-300'
                     }`}
                   >
                     <span>{c.t}</span>
-                    {selected && <Check className="h-4 w-4 shrink-0 text-violet-700" aria-hidden="true" />}
+                    {selected && <Check className="h-3.5 w-3.5 shrink-0 text-violet-700" aria-hidden="true" />}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-600">
-              Bagaimana konsep-konsep itu saling terhubung?
+          <div className="rounded-xl border border-slate-200 bg-white p-2">
+            <p className="mb-1.5 text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
+              Bagaimana konsep-konsep itu terhubung?
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               {LINK.map((item) => (
                 <button
                   key={item.id}
@@ -1250,7 +1234,7 @@ export function E06Reflection({
                     setS22Link(item.id);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-xl border-2 px-3.5 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[34px] rounded-lg border px-2.5 py-1.5 text-left text-[11px] leading-snug font-bold transition-all ${
                     s22Link === item.id
                       ? 'border-violet-500 bg-violet-50 text-violet-950 shadow-xs'
                       : 'border-slate-200 bg-slate-50/50 text-slate-800 hover:border-violet-300'
@@ -1267,18 +1251,14 @@ export function E06Reflection({
 
     if (scene.id === 'E6-S23') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/75 px-4 py-3 text-sm font-bold text-violet-950">
-            Pecahan, desimal, visual, garis bilangan, dan simbol: masing-masing punya kekuatan.
-          </div>
-
-          <div className="flex flex-col gap-2.5">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="flex flex-col gap-1.5">
             {GOALS.map((g, i) => {
               const status = s23Res ? s23Res[g.id] : undefined;
               return (
                 <div
                   key={g.id}
-                  className={`rounded-2xl border-2 p-3.5 ${
+                  className={`rounded-xl border p-2 ${
                     status === true
                       ? 'border-emerald-400 bg-emerald-50/70'
                       : status === false
@@ -1286,15 +1266,29 @@ export function E06Reflection({
                         : 'border-slate-200 bg-white'
                   }`}
                 >
-                  <div className="mb-1 flex items-center justify-between text-xs font-extrabold text-slate-600">
+                  <div className="mb-0.5 flex items-center justify-between text-[10px] font-extrabold text-slate-600">
                     <span>Tujuan {i + 1}</span>
                     {status !== undefined && (
-                      <span className={status ? 'text-emerald-700' : 'text-rose-700'}>
-                        {status ? '✓ sesuai' : '✕ coba lagi'}
+                      <span
+                        className={`inline-flex items-center gap-0.5 ${
+                          status ? 'text-emerald-700' : 'text-rose-700'
+                        }`}
+                      >
+                        {status ? (
+                          <>
+                            <Check className="h-3 w-3" aria-hidden="true" />
+                            <span>Sesuai</span>
+                          </>
+                        ) : (
+                          <>
+                            <X className="h-3 w-3" aria-hidden="true" />
+                            <span>Coba lagi</span>
+                          </>
+                        )}
                       </span>
                     )}
                   </div>
-                  <p className="mb-2 text-sm font-bold text-slate-900">{g.t}</p>
+                  <p className="mb-1 text-[11px] leading-tight font-bold text-slate-900">{g.t}</p>
                   <select
                     aria-label={`Representasi untuk tujuan ${i + 1}`}
                     disabled={mode === 'next'}
@@ -1311,9 +1305,9 @@ export function E06Reflection({
                       });
                       setFeedback(null);
                     }}
-                    className="min-h-[44px] w-full rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-900 focus:border-violet-500 focus:outline-none"
+                    className="min-h-[28px] w-full rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-xs font-bold text-slate-900 focus:border-violet-500 focus:outline-none"
                   >
-                    <option value="">Pilih representasi…</option>
+                    <option value="">Pilih representasi...</option>
                     {REPS.map((r) => (
                       <option key={r.id} value={r.id}>
                         {r.t}
@@ -1325,11 +1319,11 @@ export function E06Reflection({
             })}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-600">
+          <div className="rounded-xl border border-slate-200 bg-white p-2">
+            <p className="mb-1.5 text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
               Mengapa tidak cukup satu representasi saja?
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               {WHYREP.map((item) => (
                 <button
                   key={item.id}
@@ -1340,7 +1334,7 @@ export function E06Reflection({
                     setS23Why(item.id);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-xl border-2 px-3.5 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[34px] rounded-lg border px-2.5 py-1.5 text-left text-[11px] leading-snug font-bold transition-all ${
                     s23Why === item.id
                       ? 'border-violet-500 bg-violet-50 text-violet-950 shadow-xs'
                       : 'border-slate-200 bg-slate-50/50 text-slate-800 hover:border-violet-300'
@@ -1357,53 +1351,53 @@ export function E06Reflection({
 
     if (scene.id === 'E6-S24') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-slate-200 bg-white p-2">
             <BridgeSvg />
           </div>
 
-          <div>
-            <p className="mb-2 text-xs font-extrabold text-slate-700">
-              Awalan kalimat <span className="font-semibold text-slate-500">· ketuk untuk memakai</span>
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {ROLE_START.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  disabled={mode === 'next'}
-                  onClick={() => {
-                    play('click');
-                    setS24Text((prev) => `${prev ? `${prev.trimEnd()} ` : ''}${s} `);
-                    setFeedback(null);
-                    window.requestAnimationFrame(() => role24Ref.current?.focus());
-                  }}
-                  className="min-h-[40px] rounded-xl border border-violet-300 bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-900 hover:bg-violet-100"
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-extrabold text-slate-700">Awalan:</span>
+            {ROLE_START.map((s) => (
+              <button
+                key={s}
+                type="button"
+                disabled={mode === 'next'}
+                onClick={() => {
+                  play('click');
+                  setS24Text((prev) => `${prev ? `${prev.trimEnd()} ` : ''}${s} `);
+                  setFeedback(null);
+                  window.requestAnimationFrame(() => role24Ref.current?.focus());
+                }}
+                className="min-h-[28px] rounded-lg border border-violet-300 bg-violet-50 px-2 py-0.5 text-[11px] font-bold text-violet-900 hover:bg-violet-100"
+              >
+                {s}
+              </button>
+            ))}
           </div>
 
           <div>
-            <label htmlFor="role24-input" className="mb-1.5 block text-xs font-extrabold text-slate-700">
-              Peran model menurutku
-            </label>
-            <textarea
+            <div className="mb-1 flex items-center justify-between">
+              <label htmlFor="role24-input" className="text-xs font-extrabold text-slate-700">
+                Peran model menurutku
+              </label>
+              <span className="text-[11px] font-semibold text-slate-500">
+                {countWords(s24Text)} kata
+              </span>
+            </div>
+            <input
               ref={role24Ref}
               id="role24-input"
-              rows={4}
+              type="text"
               disabled={mode === 'next'}
               value={s24Text}
               onChange={(e) => {
                 setS24Text(e.target.value);
                 setFeedback(null);
               }}
-              placeholder="Tuliskan 2 sampai 3 kalimat…"
-              className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
+              placeholder="Tuliskan 1-2 kalimat tentang peran model..."
+              className="min-h-[38px] w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
             />
-            <p className="mt-1 text-xs font-semibold text-slate-500">{countWords(s24Text)} kata</p>
           </div>
         </div>
       );
@@ -1411,78 +1405,79 @@ export function E06Reflection({
 
     if (scene.id === 'E6-S25') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm font-bold text-amber-950">
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-1.5 text-xs font-bold text-amber-950">
             <strong>Klaim:</strong> Wilayah A menerima 2,25 liter jus.
           </div>
 
-          {[
-            {
-              legend: 'Bukti (data atau perhitungan)',
-              items: BUKTI,
-              value: s25Bk,
-              setter: setS25Bk,
-            },
-            {
-              legend: 'Alasan (penjelasan)',
-              items: ALASAN,
-              value: s25Al,
-              setter: setS25Al,
-            },
-            {
-              legend: 'Mengapa hasil perlu disertai bukti dan alasan?',
-              items: KENAPA,
-              value: s25Kn,
-              setter: setS25Kn,
-            },
-          ].map((group) => (
-            <div key={group.legend} className="rounded-2xl border border-slate-200 bg-white p-3.5">
-              <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-600">
-                {group.legend}
-              </p>
-              <div className="flex flex-col gap-2">
-                {group.items.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    disabled={mode === 'next'}
-                    onClick={() => {
-                      play('click');
-                      group.setter(item.id);
-                      setFeedback(null);
-                    }}
-                    className={`min-h-[46px] rounded-xl border-2 px-3.5 py-2 text-left text-sm font-bold transition-all ${
-                      group.value === item.id
-                        ? 'border-violet-500 bg-violet-50 text-violet-950 shadow-xs'
-                        : 'border-slate-200 bg-slate-50/50 text-slate-800 hover:border-violet-300'
-                    }`}
-                  >
-                    {item.t}
-                  </button>
-                ))}
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {[
+              {
+                legend: '1. Bukti (perhitungan)',
+                items: BUKTI,
+                value: s25Bk,
+                setter: setS25Bk,
+              },
+              {
+                legend: '2. Alasan (penjelasan)',
+                items: ALASAN,
+                value: s25Al,
+                setter: setS25Al,
+              },
+              {
+                legend: '3. Pentingnya bukti',
+                items: KENAPA,
+                value: s25Kn,
+                setter: setS25Kn,
+              },
+            ].map((group) => (
+              <div key={group.legend} className="rounded-xl border border-slate-200 bg-white p-2">
+                <p className="mb-1 text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
+                  {group.legend}
+                </p>
+                <div className="flex flex-col gap-1">
+                  {group.items.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      disabled={mode === 'next'}
+                      onClick={() => {
+                        play('click');
+                        group.setter(item.id);
+                        setFeedback(null);
+                      }}
+                      className={`min-h-[32px] rounded-lg border px-2 py-1 text-left text-[10px] leading-tight font-bold transition-all ${
+                        group.value === item.id
+                          ? 'border-violet-500 bg-violet-50 text-violet-950 shadow-xs'
+                          : 'border-slate-200 bg-slate-50/50 text-slate-800 hover:border-violet-300'
+                      }`}
+                    >
+                      {item.t}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       );
     }
 
     if (scene.id === 'E6-S26') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/75 px-4 py-3 text-sm font-bold text-violet-950">
-            Soalnya: bagi 7,5 L jus. Sebanyak 2/5 dipakai bersama, sisanya dibagi ke tiga wilayah
-            dengan rasio 3 : 2 : 1.
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-violet-200 bg-violet-50/75 px-3 py-1.5 text-xs font-bold text-violet-950">
+            Soal: 7,5 L jus, 2/5 dipakai bersama, sisa dibagi rasio 3 : 2 : 1.
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {(['A', 'B'] as const).map((k) => (
-              <div key={k} className="rounded-2xl border border-slate-200 bg-white p-3.5">
-                <p className="text-sm font-extrabold text-slate-900">{STRATS[k].t}</p>
-                <p className="mt-1 mb-3 text-xs font-medium leading-relaxed text-slate-600">
+              <div key={k} className="rounded-xl border border-slate-200 bg-white p-2">
+                <p className="text-xs font-extrabold text-slate-900">{STRATS[k].t}</p>
+                <p className="mt-0.5 mb-1.5 text-[10px] leading-tight font-medium text-slate-600">
                   {STRATS[k].d}
                 </p>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1">
                   {STRAT_CRIT.map((c) => {
                     const checked = Boolean(s26Crit[k][c.id]);
                     const rowStatus = s26Checked
@@ -1506,7 +1501,7 @@ export function E06Reflection({
                             },
                           }));
                         }}
-                        className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
+                        className={`flex min-h-[28px] items-center justify-between gap-1.5 rounded-lg border px-2 py-1 text-left text-[11px] font-bold transition-all ${
                           rowStatus === true
                             ? 'border-emerald-400 bg-emerald-50 text-emerald-950'
                             : rowStatus === false
@@ -1518,13 +1513,13 @@ export function E06Reflection({
                       >
                         <span>{c.t}</span>
                         <span
-                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                             checked
                               ? 'border-violet-600 bg-violet-600 text-white'
                               : 'border-slate-300 bg-white'
                           }`}
                         >
-                          {checked && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                          {checked && <Check className="h-3 w-3" aria-hidden="true" />}
                         </span>
                       </button>
                     );
@@ -1534,11 +1529,11 @@ export function E06Reflection({
             ))}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-600">
-              Strategi mana yang lebih baik untuk soal ini?
-            </p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5">
+            <span className="text-[11px] font-extrabold text-slate-700">
+              Strategi yang lebih baik:
+            </span>
+            <div className="flex gap-1.5">
               {(['A', 'B'] as const).map((id) => (
                 <button
                   key={id}
@@ -1549,7 +1544,7 @@ export function E06Reflection({
                     setS26Pick(id);
                     setFeedback(null);
                   }}
-                  className={`min-h-[46px] rounded-xl border-2 px-4 py-2 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[30px] rounded-lg border px-3 py-1 text-xs font-bold transition-all ${
                     s26Pick === id
                       ? 'border-violet-500 bg-violet-50 text-violet-950 shadow-xs'
                       : 'border-slate-200 bg-slate-50/50 text-slate-800 hover:border-violet-300'
@@ -1566,12 +1561,12 @@ export function E06Reflection({
 
     if (scene.id === 'E6-S27') {
       return (
-        <div className="flex flex-col gap-3">
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/75 px-4 py-3 text-sm font-bold text-violet-950">
-            Delapan langkah berikut sedang acak. Susun menjadi alur yang runtut.
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-violet-200 bg-violet-50/75 px-3 py-1.5 text-xs font-bold text-violet-950">
+            Susun 8 langkah berikut menjadi alur berpikir terpadu dari 1 ke 8.
           </div>
 
-          <ol className="flex flex-col gap-2">
+          <ol className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {s27Order.map((id, i) => {
               const f = FLOW.find((x) => x.id === id)!;
               const isOk = s27Checked ? FLOW[i].id === id : null;
@@ -1582,7 +1577,7 @@ export function E06Reflection({
                 <li
                   key={id}
                   data-flow-index={i}
-                  className={`flex min-h-[52px] items-center justify-between gap-2 rounded-2xl border-2 px-3 py-2 transition-all ${
+                  className={`flex min-h-[36px] items-center justify-between gap-1.5 rounded-xl border px-2 py-1 transition-all ${
                     isDragging
                       ? 'scale-[0.99] border-violet-500 bg-violet-100 shadow-md'
                       : isHover
@@ -1599,15 +1594,15 @@ export function E06Reflection({
                     onPointerMove={handleFlowPointerMove}
                     onPointerUp={handleFlowPointerEnd}
                     onPointerCancel={handleFlowPointerEnd}
-                    className={`flex flex-1 select-none items-center gap-2.5 touch-none ${
+                    className={`flex flex-1 touch-none select-none items-center gap-1.5 ${
                       mode === 'next' ? 'cursor-default' : 'cursor-grab active:cursor-grabbing'
                     }`}
                   >
-                    <GripVertical className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-100 text-xs font-extrabold text-violet-800">
+                    <GripVertical className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-100 text-[10px] font-extrabold text-violet-800">
                       {i + 1}
                     </span>
-                    <span className="text-sm font-bold">{f.t}</span>
+                    <span className="text-xs font-bold">{f.t}</span>
                   </div>
 
                   <div className="flex items-center gap-1">
@@ -1616,18 +1611,18 @@ export function E06Reflection({
                       disabled={mode === 'next' || i === 0}
                       aria-label={`Naikkan ${f.t}`}
                       onClick={() => moveFlowItem(i, i - 1)}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-35"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-35"
                     >
-                      <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                      <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       disabled={mode === 'next' || i === s27Order.length - 1}
                       aria-label={`Turunkan ${f.t}`}
                       onClick={() => moveFlowItem(i, i + 1)}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-35"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-35"
                     >
-                      <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                      <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </li>
@@ -1640,16 +1635,12 @@ export function E06Reflection({
 
     if (scene.id === 'E6-S28') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/75 px-4 py-3 text-sm font-bold text-violet-950">
-            Memilih bagian yang sulit bukan tanda lemah. Itu tanda kamu mengenal dirimu.
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-600">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-white p-2">
+            <p className="mb-1.5 text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
               Pilih satu tantangan utama
             </p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-1">
               {TANT.map((t) => (
                 <button
                   key={t.id}
@@ -1660,7 +1651,7 @@ export function E06Reflection({
                     setS28Ch(t.id);
                     setFeedback(null);
                   }}
-                  className={`min-h-[44px] rounded-xl border-2 px-3.5 py-2 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[30px] rounded-lg border px-2 py-1 text-left text-[11px] font-bold transition-all ${
                     s28Ch === t.id
                       ? 'border-violet-500 bg-violet-50 text-violet-950'
                       : 'border-slate-200 bg-slate-50/50 text-slate-800 hover:border-violet-300'
@@ -1672,66 +1663,69 @@ export function E06Reflection({
             </div>
 
             {s28Ch === 't8' && (
-              <div className="mt-3">
-                <label htmlFor="oth28-input" className="mb-1 block text-xs font-extrabold text-slate-700">
-                  Tuliskan tantanganmu
-                </label>
-                <input
-                  id="oth28-input"
-                  type="text"
-                  disabled={mode === 'next'}
-                  value={s28Other}
-                  onChange={(e) => {
-                    setS28Other(e.target.value);
-                    setFeedback(null);
-                  }}
-                  placeholder="Tulis tantangan utama..."
-                  className="min-h-[44px] w-full rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-900 focus:border-violet-500 focus:outline-none"
-                />
-              </div>
+              <input
+                id="oth28-input"
+                type="text"
+                disabled={mode === 'next'}
+                value={s28Other}
+                onChange={(e) => {
+                  setS28Other(e.target.value);
+                  setFeedback(null);
+                }}
+                placeholder="Tulis tantangan utama..."
+                className="mt-1.5 min-h-[32px] w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-900 focus:border-violet-500 focus:outline-none"
+              />
             )}
           </div>
 
-          <div>
-            <p className="mb-2 text-xs font-extrabold text-slate-700">Awalan kalimat</p>
-            <div className="flex flex-wrap gap-2">
-              {WHY_START.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  disabled={mode === 'next'}
-                  onClick={() => {
-                    play('click');
-                    setS28Why((prev) => `${prev ? `${prev.trimEnd()} ` : ''}${s} `);
-                    setFeedback(null);
-                    window.requestAnimationFrame(() => why28Ref.current?.focus());
-                  }}
-                  className="min-h-[40px] rounded-xl border border-violet-300 bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-900 hover:bg-violet-100"
-                >
-                  {s}
-                </button>
-              ))}
+          <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-2">
+            <div>
+              <p className="mb-1 text-[10px] font-extrabold text-slate-600 uppercase">
+                Awalan kalimat
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {WHY_START.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    disabled={mode === 'next'}
+                    onClick={() => {
+                      play('click');
+                      setS28Why((prev) => `${prev ? `${prev.trimEnd()} ` : ''}${s} `);
+                      setFeedback(null);
+                      window.requestAnimationFrame(() => why28Ref.current?.focus());
+                    }}
+                    className="min-h-[28px] rounded-lg border border-violet-300 bg-violet-50 px-2 py-0.5 text-[11px] font-bold text-violet-900 hover:bg-violet-100"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div>
-            <label htmlFor="why28-input" className="mb-1.5 block text-xs font-extrabold text-slate-700">
-              Alasanku
-            </label>
-            <textarea
-              ref={why28Ref}
-              id="why28-input"
-              rows={3}
-              disabled={mode === 'next'}
-              value={s28Why}
-              onChange={(e) => {
-                setS28Why(e.target.value);
-                setFeedback(null);
-              }}
-              placeholder="Tuliskan alasanmu…"
-              className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
-            />
-            <p className="mt-1 text-xs font-semibold text-slate-500">{countWords(s28Why)} kata</p>
+            <div>
+              <div className="mb-1 flex items-center justify-between">
+                <label htmlFor="why28-input" className="text-xs font-extrabold text-slate-700">
+                  Alasanku
+                </label>
+                <span className="text-[11px] font-semibold text-slate-500">
+                  {countWords(s28Why)} kata
+                </span>
+              </div>
+              <input
+                ref={why28Ref}
+                id="why28-input"
+                type="text"
+                disabled={mode === 'next'}
+                value={s28Why}
+                onChange={(e) => {
+                  setS28Why(e.target.value);
+                  setFeedback(null);
+                }}
+                placeholder="Tuliskan alasanmu..."
+                className="min-h-[38px] w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:outline-none"
+              />
+            </div>
           </div>
         </div>
       );
@@ -1739,68 +1733,69 @@ export function E06Reflection({
 
     if (scene.id === 'E6-S29') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/75 px-4 py-3 text-sm font-bold text-violet-950">
-            Perasaanmu valid. Tidak ada angka yang salah.
-          </div>
+        <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="rounded-xl border border-slate-200 bg-white p-2">
+              <p className="mb-1.5 text-xs font-extrabold text-slate-800">Keyakinanku sekarang</p>
+              <div className="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Keyakinan sekarang">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    disabled={mode === 'next'}
+                    aria-checked={s29Post === n}
+                    aria-label={`${n} dari 5 bintang`}
+                    onClick={() => {
+                      play('star');
+                      setS29Post(n);
+                      setFeedback(null);
+                    }}
+                    className={`flex min-h-[34px] items-center justify-center rounded-lg border transition-all ${
+                      n <= s29Post
+                        ? 'border-amber-400 bg-amber-50 text-amber-500'
+                        : 'border-slate-200 bg-slate-50 text-slate-300 hover:border-amber-300'
+                    }`}
+                  >
+                    <Star
+                      className={`h-4 w-4 ${n <= s29Post ? 'fill-amber-400 text-amber-500' : 'text-slate-300'}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-            <p className="mb-2 text-sm font-extrabold text-slate-800">Keyakinanku sekarang</p>
-            <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Keyakinan sekarang">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  disabled={mode === 'next'}
-                  aria-checked={s29Post === n}
-                  aria-label={`${n} dari 5 bintang`}
-                  onClick={() => {
-                    play('star');
-                    setS29Post(n);
-                    setFeedback(null);
-                  }}
-                  className={`min-h-[48px] rounded-xl border-2 text-xl font-bold transition-all ${
-                    n <= s29Post
-                      ? 'border-amber-400 bg-amber-50 text-amber-500 shadow-xs'
-                      : 'border-slate-200 bg-slate-50 text-slate-300 hover:border-amber-300'
-                  }`}
-                >
-                  ★
-                </button>
+            <div
+              aria-label="Perbandingan keyakinan awal dan sekarang"
+              className="flex flex-col justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/80 p-2 text-[11px] font-bold text-slate-700"
+            >
+              {[
+                { label: 'Awal Eps 6', val: s21Pre },
+                { label: 'Sekarang', val: s29Post },
+              ].map((row) => (
+                <div key={row.label} className="flex items-center justify-between gap-2">
+                  <span className="w-20 shrink-0">{row.label}</span>
+                  <div className="flex flex-1 items-center gap-2">
+                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-amber-400 to-violet-500 transition-all"
+                        style={{ width: `${(row.val / 5) * 100}%` }}
+                      />
+                    </div>
+                    <span className="w-16 text-right">
+                      {row.val ? `${row.val} bint.` : '-'}
+                    </span>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
 
-          <div
-            aria-label="Perbandingan keyakinan awal dan sekarang"
-            className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs font-bold text-slate-700"
-          >
-            {[
-              { label: 'Awal Episode 6', val: s21Pre },
-              { label: 'Sekarang', val: s29Post },
-            ].map((row) => (
-              <div key={row.label} className="flex items-center justify-between gap-3">
-                <span className="w-28 shrink-0">{row.label}</span>
-                <div className="flex flex-1 items-center gap-2">
-                  <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-amber-400 to-violet-500 transition-all"
-                      style={{ width: `${(row.val / 5) * 100}%` }}
-                    />
-                  </div>
-                  <span className="w-20 text-right">
-                    {row.val ? `${row.val} bintang` : 'belum dinilai'}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-600">
+          <div className="rounded-xl border border-slate-200 bg-white p-2">
+            <p className="mb-1.5 text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
               Apa yang terasa lebih baik dibanding awal Episode 6?
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {BETTER.map((b) => {
                 const selected = s29Better.includes(b.id);
                 return (
@@ -1815,14 +1810,14 @@ export function E06Reflection({
                         prev.includes(b.id) ? prev.filter((x) => x !== b.id) : [...prev, b.id],
                       );
                     }}
-                    className={`flex min-h-[46px] items-center justify-between gap-2 rounded-xl border-2 px-3.5 py-2 text-left text-sm font-bold transition-all ${
+                    className={`flex min-h-[32px] items-center justify-between gap-2 rounded-lg border px-2.5 py-1 text-left text-xs font-bold transition-all ${
                       selected
                         ? 'border-violet-500 bg-violet-50 text-violet-950'
                         : 'border-slate-200 bg-slate-50/50 text-slate-800 hover:border-violet-300'
                     }`}
                   >
                     <span>{b.t}</span>
-                    {selected && <Check className="h-4 w-4 shrink-0 text-violet-700" aria-hidden="true" />}
+                    {selected && <Check className="h-3.5 w-3.5 shrink-0 text-violet-700" aria-hidden="true" />}
                   </button>
                 );
               })}
@@ -1834,41 +1829,36 @@ export function E06Reflection({
 
     // E6-S30
     const recapRows: Array<{ gate: string; title: string; sceneId: string }> = [
-      { gate: 'connect', title: 'Menghubungkan beberapa konsep', sceneId: 'E6-S22' },
-      { gate: 'rep', title: 'Menggunakan representasi secara strategis', sceneId: 'E6-S23' },
-      { gate: 'model', title: 'Membangun model sesuai konteks', sceneId: 'E6-S24' },
-      { gate: 'strategy', title: 'Memilih, melaksanakan, dan mengevaluasi strategi', sceneId: 'E6-S26' },
-      { gate: 'reason', title: 'Memberikan alasan, bukti, dan validasi', sceneId: 'E6-S25' },
-      { gate: 'integrate', title: 'Mengintegrasikan seluruh proses berpikir', sceneId: 'E6-S27' },
+      { gate: 'connect', title: 'Menghubungkan konsep', sceneId: 'E6-S22' },
+      { gate: 'rep', title: 'Representasi strategis', sceneId: 'E6-S23' },
+      { gate: 'model', title: 'Membangun model', sceneId: 'E6-S24' },
+      { gate: 'strategy', title: 'Mengevaluasi strategi', sceneId: 'E6-S26' },
+      { gate: 'reason', title: 'Alasan, bukti, validasi', sceneId: 'E6-S25' },
+      { gate: 'integrate', title: 'Integrasi proses berpikir', sceneId: 'E6-S27' },
     ];
 
     return (
-      <div className="flex flex-col gap-4">
-        <div className="rounded-2xl border border-violet-200 bg-violet-50/75 px-4 py-3 text-sm font-bold text-violet-950">
-          Rangkuman capaian Episode 6. Setiap butir menunjukkan seberapa kuat refleksimu pada adegan
-          terkait.
-        </div>
-
-        <ul className="flex flex-col gap-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <ul className="flex flex-col gap-1">
           {recapRows.map((row) => {
             const done = passed.has(row.gate);
             const lv = sceneLevels[row.sceneId];
             return (
               <li
                 key={row.gate}
-                className={`flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-sm font-bold ${
+                className={`flex items-center justify-between gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold ${
                   done
                     ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950'
                     : 'border-slate-200 bg-white text-slate-700'
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  {done && <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />}
+                <div className="flex items-center gap-1.5">
+                  {done && <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />}
                   <span>{row.title}</span>
                 </div>
                 {lv != null && (
                   <span
-                    className={`shrink-0 rounded-lg px-2 py-0.5 text-[11px] font-extrabold ${
+                    className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-extrabold ${
                       lv === 2
                         ? 'bg-emerald-100 text-emerald-800'
                         : lv === 1
@@ -1884,11 +1874,11 @@ export function E06Reflection({
           })}
         </ul>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-3.5">
-          <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-600">
+        <div className="rounded-xl border border-slate-200 bg-white p-2">
+          <p className="mb-1.5 text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
             Apa pesan utamamu dari Episode 6?
           </p>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {FEEL.map((item) => (
               <button
                 key={item.id}
@@ -1899,7 +1889,7 @@ export function E06Reflection({
                   setS30Feel(item.id);
                   setFeedback(null);
                 }}
-                className={`min-h-[48px] rounded-xl border-2 px-3.5 py-2.5 text-left text-sm font-bold transition-all ${
+                className={`min-h-[38px] rounded-lg border px-2.5 py-1.5 text-left text-xs font-bold transition-all ${
                   s30Feel === item.id
                     ? 'border-violet-500 bg-violet-50 text-violet-950 shadow-xs'
                     : 'border-slate-200 bg-slate-50/50 text-slate-800 hover:border-violet-300'
@@ -1919,18 +1909,15 @@ export function E06Reflection({
 
   return (
     <MissionShell
-      missionBadge="EPISODE 6 · REFLEKSI"
-      missionTitle="The Chamber of Integrated Wisdom · Ruang Kebijaksanaan Terpadu"
-      missionSubtitle="Merefleksikan keterpaduan konsep, representasi, model, strategi, penalaran, dan validasi serta perubahan keyakinan diri setelah menyelesaikan seluruh tantangan Episode 6."
+      missionBadge="EPISODE 6 | REFLEKSI"
+      missionTitle="The Chamber of Integrated Wisdom"
       stageLabel={finished ? 'REFLEKSI SELESAI' : scene.tag}
       stageTip={finished ? 'Integrated Thinking Crown didapat' : scene.stageHint}
-      stageFooter="Musik tenang mengiringi ruang refleksi · Tidak ada jawaban yang memalukan"
       sceneLabel={finished ? 'MAHKOTA' : `ADEGAN ${scene.id.replace('E6-', '')}`}
       progressLabel={
-        finished ? `Selesai · Skor ${score}` : `${sceneIndex + 1} dari ${SCENES.length} · Skor ${score}`
+        finished ? `Selesai | Skor ${score}` : `${sceneIndex + 1}/${SCENES.length} | Skor ${score}`
       }
       progressPercent={(completedCount / SCENES.length) * 100}
-      sceneIcon={scene.icon}
       kicker={finished ? 'REFLEKSI SELESAI' : scene.tag}
       title={finished ? 'Episode 6 Selesai!' : scene.title}
       description={
@@ -1954,16 +1941,14 @@ export function E06Reflection({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton
-      tinyNote="Refleksi boleh diperkuat satu kali. Tidak ada jawaban yang memalukan."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           <NpcDialogCard
-            avatar={scene.avatar}
             speaker={scene.speaker}
             text={
               finished
-                ? 'Kamu menghubungkan konsep, memilih representasi, membangun model, menimbang strategi, memberi bukti, dan menilai dirimu sendiri. Itulah berpikir matematis terpadu.'
+                ? 'Kamu menghubungkan konsep, memilih representasi, membangun model, menimbang strategi, memberi bukti, dan menilai dirimu sendiri.'
                 : mode === 'next'
                   ? scene.sayDone
                   : scene.say
@@ -1972,11 +1957,11 @@ export function E06Reflection({
           {!finished && mode === 'check' && (
             <HintButtonPanel hintText={hintText} onAskHint={handleHint} />
           )}
-          <div className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5">
-            <CrownSvg lit={litGems} size={54} />
-            <div className="text-xs font-bold text-amber-950">
+          <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-2.5 py-1.5">
+            <CrownSvg lit={litGems} size={34} />
+            <div className="text-[11px] font-bold text-amber-950">
               <p className="font-extrabold">Integrated Thinking Crown</p>
-              <p className="text-amber-800">{completedCount} dari 10 adegan refleksi</p>
+              <p className="text-amber-800">{completedCount}/10 adegan refleksi</p>
             </div>
           </div>
           <DidacticalGatePanel

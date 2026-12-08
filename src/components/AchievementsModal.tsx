@@ -42,7 +42,7 @@ export function AchievementsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/55 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-xs sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="achievements-modal-title"
@@ -53,26 +53,32 @@ export function AchievementsModal({
         }
       }}
     >
-      <div className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl safe-pb">
-        <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-slate-200 sm:hidden" />
-
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold tracking-wider text-amber-700 uppercase">
-              Capaian Petualangan
-            </p>
+      <div className="w-full max-w-3xl rounded-3xl bg-white p-4 shadow-2xl sm:p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
             <h2
               id="achievements-modal-title"
-              className="font-display mt-1 text-2xl font-extrabold text-slate-900"
+              className="font-display truncate text-lg font-extrabold text-slate-900 sm:text-xl"
             >
-              Ringkasan Progres Belajar
+              Capaian Petualangan
             </h2>
-            <p className="mt-0.5 text-sm text-slate-600">
-              Peserta:{' '}
+            <p className="truncate text-xs text-slate-600">
               <span className="font-semibold text-slate-900">
-                {profile?.name || 'Pengguna (belum diisi)'}
+                {profile?.name || 'Pengguna'}
               </span>
               {profile?.className ? ` · Kelas ${profile.className}` : ''}
+              <span aria-hidden="true"> · </span>
+              <span className="tabular-nums font-bold text-emerald-700">
+                {totalCompletedMissions}/24 Misi
+              </span>
+              <span aria-hidden="true"> · </span>
+              <span className="tabular-nums font-bold text-violet-700">
+                {totalCompletedReflections}/6 Refleksi
+              </span>
+              <span aria-hidden="true"> · </span>
+              <span className="tabular-nums font-bold text-amber-700">
+                {totalWrongAttempts} Salah
+              </span>
             </p>
           </div>
 
@@ -83,80 +89,51 @@ export function AchievementsModal({
               onClose();
             }}
             aria-label="Tutup capaian petualangan"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Summary Metrics */}
-        <div className="mt-5 grid grid-cols-3 gap-3">
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-center">
-            <p className="tabular-nums font-display text-2xl font-extrabold text-emerald-800">
-              {totalCompletedMissions}/24
-            </p>
-            <p className="mt-0.5 text-xs font-semibold text-emerald-900">Misi Selesai</p>
-          </div>
-
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/70 p-3.5 text-center">
-            <p className="tabular-nums font-display text-2xl font-extrabold text-violet-800">
-              {totalCompletedReflections}/6
-            </p>
-            <p className="mt-0.5 text-xs font-semibold text-violet-900">Refleksi</p>
-          </div>
-
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 text-center">
-            <p className="tabular-nums font-display text-2xl font-extrabold text-amber-800">
-              {totalWrongAttempts}
-            </p>
-            <p className="mt-0.5 text-xs font-semibold text-amber-900">Catatan Salah</p>
-          </div>
-        </div>
-
-        {/* Per-Episode Rows */}
-        <div className="mt-5 divide-y divide-slate-200/80 rounded-2xl border border-slate-200">
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {EPISODES.map((ep) => {
             const status = getMissionUnlockStatus(ep.id, results);
             const doneCount = (['M1', 'M2', 'M3', 'M4'] as const).filter(
               (m) => status[m].completed,
             ).length;
             const refDone = status.Reflection.completed;
-            const epWrongCount = results
-              .filter((r) => r.episode === ep.id)
-              .reduce((sum, r) => sum + (r.wrongAnswers?.length ?? 0), 0);
 
             return (
               <div
                 key={ep.id}
-                className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
+                className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 px-3 py-2"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <Trophy
-                      className="h-4 w-4 shrink-0"
+                      className="h-3.5 w-3.5 shrink-0"
                       style={{ color: ep.accentColor }}
                       aria-hidden="true"
                     />
-                    <span className="font-display text-sm font-bold text-slate-900 truncate">
+                    <span className="font-display truncate text-xs font-bold text-slate-900 sm:text-sm">
                       {ep.code}: {ep.shortTitle}
                     </span>
                   </div>
-                  <p className="tabular-nums mt-1 text-xs text-slate-600">
-                    {doneCount}/4 Misi · {refDone ? 'Refleksi Selesai' : 'Refleksi Belum'} ·{' '}
-                    {epWrongCount} percobaan salah
+                  <p className="tabular-nums mt-0.5 text-[11px] text-slate-600">
+                    {doneCount}/4 Misi · {refDone ? 'Refleksi Selesai' : 'Refleksi Belum'}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={() => {
                       play('click');
                       onOpenEpisode(ep.id);
                     }}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap"
+                    className="inline-flex min-h-[34px] items-center justify-center rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 whitespace-nowrap"
                   >
-                    Peta Misi
+                    Peta
                   </button>
 
                   <button
@@ -165,10 +142,11 @@ export function AchievementsModal({
                       play('click');
                       onDownloadReport(ep.id);
                     }}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-xs font-bold text-emerald-800 hover:bg-emerald-100 whitespace-nowrap"
+                    aria-label={`Unduh PDF ${ep.code}`}
+                    className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100 whitespace-nowrap"
                   >
-                    <FileDown className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Unduh PDF</span>
+                    <FileDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>PDF</span>
                   </button>
                 </div>
               </div>

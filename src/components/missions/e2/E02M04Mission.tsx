@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, RotateCcw } from 'lucide-react';
+import { Package, PackageOpen, Plus, RotateCcw } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -14,55 +14,46 @@ interface E02M04MissionProps {
 const STEPS = [
   {
     id: 'S16',
-    label: 'EXPLORING THE EXPEDITION PROBLEM',
-    kicker: 'MISI 4 · EXPLORING THE EXPEDITION PROBLEM',
-    icon: '🔎',
+    label: 'MASALAH EKSPEDISI',
+    kicker: 'MISI 4 · MASALAH EKSPEDISI',
     title: 'Menjelajahi masalah ekspedisi',
-    description:
-      'Baca masalah persediaan beras. Tandai jumlah beras, ukuran satu paket, dan hal yang ditanyakan.',
+    description: 'Tandai jumlah beras, ukuran satu paket, dan hal yang ditanyakan.',
     action: 'Periksa informasi',
     total: 3,
   },
   {
     id: 'S17',
-    label: 'IDENTIFYING THE MEASUREMENT STRUCTURE',
-    kicker: 'MISI 4 · IDENTIFYING THE MEASUREMENT STRUCTURE',
-    icon: '⚖️',
+    label: 'STRUKTUR PENGUKURAN',
+    kicker: 'MISI 4 · STRUKTUR PENGUKURAN',
     title: 'Mengenali struktur pengukuran',
-    description: 'Pisahkan kuantitas total, ukuran setiap paket, dan banyak paket yang dicari.',
+    description: 'Pisahkan kuantitas total, ukuran paket, dan banyak paket yang dicari.',
     action: 'Periksa struktur',
     total: 3,
   },
   {
     id: 'S18',
-    label: 'BUILDING THE MODEL',
-    kicker: 'MISI 4 · BUILDING THE MODEL',
-    icon: '📐',
+    label: 'MEMBANGUN MODEL',
+    kicker: 'MISI 4 · MEMBANGUN MODEL',
     title: 'Membangun model',
-    description:
-      'Pilih representasi yang dapat menunjukkan banyak unit 1/2 kg di dalam 3 1/2 kg, lalu tempatkan unitnya.',
+    description: 'Pilih representasi, lalu tempatkan 7 unit 1/2 kg.',
     action: 'Periksa model',
     total: 2,
   },
   {
     id: 'S19',
-    label: 'SOLVING AND ALLOCATING',
-    kicker: 'MISI 4 · SOLVING AND ALLOCATING',
-    icon: '🧮',
-    title: 'Menyelesaikan dan mengalokasikan',
-    description:
-      'Hitung jumlah paket dan hubungkan hasil perhitungan dengan paket bantuan yang dapat dibuat.',
+    label: 'MENYELESAIKAN',
+    kicker: 'MISI 4 · MENYELESAIKAN',
+    title: 'Menyelesaikan & mengalokasikan',
+    description: 'Hitung jumlah paket bantuan yang dapat dibuat.',
     action: 'Periksa perhitungan',
     total: 3,
   },
   {
     id: 'S20',
-    label: 'EXPLAINING THE EXPEDITION DECISION',
-    kicker: 'MISI 4 · EXPLAINING THE EXPEDITION DECISION',
-    icon: '💬',
+    label: 'MENJELASKAN KEPUTUSAN',
+    kicker: 'MISI 4 · MENJELASKAN',
     title: 'Menjelaskan keputusan',
-    description:
-      'Jelaskan mengapa masalah ini merupakan pembagian pecahan dan apa arti hasilnya dalam konteks ekspedisi.',
+    description: 'Jelaskan mengapa masalah ini pembagian pecahan dan arti hasilnya.',
     action: 'Selesaikan misi',
     total: 2,
   },
@@ -430,16 +421,18 @@ export function E02M04Mission({
                   return (
                     <div
                       key={idx}
-                      className={`flex min-h-[68px] flex-col items-center justify-center rounded-xl border-2 p-2 transition-all ${
+                      className={`flex min-h-[56px] flex-col items-center justify-center rounded-xl border-2 p-1.5 transition-all ${
                         active
                           ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
                           : 'border-dashed border-slate-300 bg-slate-50 text-slate-400'
                       }`}
                     >
-                      <span className="text-lg" aria-hidden="true">
-                        {active ? '🛍️' : '▫️'}
-                      </span>
-                      <span className="font-display text-xs font-extrabold">1/2 kg</span>
+                      {active ? (
+                        <Package className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                      ) : (
+                        <PackageOpen className="h-4 w-4 opacity-50" aria-hidden="true" />
+                      )}
+                      <span className="mt-0.5 font-display text-[11px] font-extrabold">1/2 kg</span>
                     </div>
                   );
                 })}
@@ -507,8 +500,9 @@ export function E02M04Mission({
           )}
 
           {modelLocked && (
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-900">
-              🛍️ 7 paket bantuan, masing-masing berisi 1/2 kg beras.
+            <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900">
+              <Package className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+              <span>7 paket bantuan, masing-masing berisi 1/2 kg beras.</span>
             </div>
           )}
         </div>
@@ -548,12 +542,8 @@ export function E02M04Mission({
   const renderPanelExtras = () => {
     if (stepIndex === 0) {
       return (
-        <div className="flex flex-col gap-3">
-          <p className="text-xs font-semibold text-slate-600">
-            Pilih informasi pada soal yang menjadi bagian dari masalah pengukuran.
-          </p>
-
-          <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
+        <div className="flex flex-col gap-1.5">
+          <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
             <span>Kuantitas total yang dibagi</span>
             <select
               disabled={locked}
@@ -563,17 +553,17 @@ export function E02M04Mission({
                 setTotalAmount(e.target.value);
                 setFeedback(null);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
             >
-              <option value="">Pilih informasi…</option>
+              <option value="">Pilih informasi...</option>
               <option value="total">3 1/2 kg beras</option>
               <option value="unit">1/2 kg beras</option>
               <option value="unknown">Banyak paket</option>
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
-            <span>Ukuran satu paket (unit pengukuran)</span>
+          <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
+            <span>Ukuran satu paket (unit)</span>
             <select
               disabled={locked}
               value={unitSize}
@@ -582,16 +572,16 @@ export function E02M04Mission({
                 setUnitSize(e.target.value);
                 setFeedback(null);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
             >
-              <option value="">Pilih informasi…</option>
+              <option value="">Pilih informasi...</option>
               <option value="total">3 1/2 kg beras</option>
               <option value="unit">1/2 kg beras</option>
               <option value="unknown">Banyak paket</option>
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
+          <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
             <span>Yang ditanyakan</span>
             <select
               disabled={locked}
@@ -601,12 +591,12 @@ export function E02M04Mission({
                 setUnknownValue(e.target.value);
                 setFeedback(null);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
             >
-              <option value="">Pilih informasi…</option>
+              <option value="">Pilih informasi...</option>
               <option value="total">Jumlah seluruh beras</option>
               <option value="unit">Isi setiap paket</option>
-              <option value="unknown">Banyak paket yang dapat dibuat</option>
+              <option value="unknown">Banyak paket yang dibuat</option>
             </select>
           </label>
         </div>
@@ -615,13 +605,9 @@ export function E02M04Mission({
 
     if (stepIndex === 1) {
       return (
-        <div className="flex flex-col gap-3">
-          <p className="text-xs font-semibold text-slate-600">
-            Lengkapi tiga bagian struktur masalah dengan informasi yang tepat.
-          </p>
-
-          <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
-            <span>Total beras (kuantitas yang dibagi)</span>
+        <div className="flex flex-col gap-1.5">
+          <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
+            <span>Total beras (kuantitas dibagi)</span>
             <select
               disabled={locked}
               value={structureTotal}
@@ -630,17 +616,17 @@ export function E02M04Mission({
                 setStructureTotal(e.target.value);
                 setFeedback(null);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
             >
-              <option value="">Pilih…</option>
+              <option value="">Pilih...</option>
               <option value="3.5">3 1/2 kg</option>
               <option value="0.5">1/2 kg</option>
               <option value="7">7 paket</option>
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
-            <span>Isi tiap paket (unit pengukuran)</span>
+          <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
+            <span>Isi tiap paket (unit)</span>
             <select
               disabled={locked}
               value={structureUnit}
@@ -649,16 +635,16 @@ export function E02M04Mission({
                 setStructureUnit(e.target.value);
                 setFeedback(null);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
             >
-              <option value="">Pilih…</option>
+              <option value="">Pilih...</option>
               <option value="3.5">3 1/2 kg</option>
               <option value="0.5">1/2 kg</option>
               <option value="7">7 paket</option>
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
+          <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
             <span>Yang dicari (banyak unit)</span>
             <select
               disabled={locked}
@@ -668,9 +654,9 @@ export function E02M04Mission({
                 setStructureAsked(e.target.value);
                 setFeedback(null);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
             >
-              <option value="">Pilih…</option>
+              <option value="">Pilih...</option>
               <option value="3.5">3 1/2 kg</option>
               <option value="0.5">1/2 kg</option>
               <option value="7">Banyak paket</option>
@@ -682,29 +668,16 @@ export function E02M04Mission({
 
     if (stepIndex === 2) {
       return (
-        <div className="flex flex-col gap-3">
-          <p className="text-xs font-semibold text-slate-600">
-            Ketiga jenis model dapat menunjukkan kuantitas yang sama. Pilih satu, lalu hitung setiap unit 1/2 kg.
-          </p>
-
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1">
             {[
-              {
-                value: 'area' as const,
-                label: 'Model area: bagi strip 3 1/2 kg menjadi bagian-bagian 1/2 kg.',
-              },
-              {
-                value: 'numberline' as const,
-                label: 'Garis bilangan: hitung lompatan 1/2 kg sampai 3 1/2 kg.',
-              },
-              {
-                value: 'groups' as const,
-                label: 'Model kelompok: hitung kelompok berisi 1/2 kg.',
-              },
+              { value: 'area' as const, label: 'Model area: strip 3 1/2 kg per 1/2 kg' },
+              { value: 'numberline' as const, label: 'Garis bilangan: lompatan 1/2 kg' },
+              { value: 'groups' as const, label: 'Model kelompok: paket 1/2 kg' },
             ].map((choice) => (
               <label
                 key={choice.value}
-                className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-2.5 text-xs font-semibold transition-colors ${
+                className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                   selectedModel === choice.value
                     ? 'border-sky-500 bg-sky-50 text-sky-950'
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-white'
@@ -721,14 +694,14 @@ export function E02M04Mission({
                     setSelectedModel(choice.value);
                     setFeedback(null);
                   }}
-                  className="mt-0.5 h-4 w-4 accent-sky-600"
+                  className="h-3.5 w-3.5 accent-sky-600"
                 />
                 <span>{choice.label}</span>
               </label>
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               disabled={!selectedModel || unitCount >= 7 || modelLocked}
@@ -737,10 +710,10 @@ export function E02M04Mission({
                 setUnitCount((prev) => Math.min(7, prev + 1));
                 setFeedback(null);
               }}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-sky-600 px-3 text-xs font-bold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+              className="inline-flex min-h-[34px] flex-1 items-center justify-center gap-1 rounded-xl bg-sky-600 px-2.5 text-xs font-bold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
             >
-              <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Tambahkan 1 unit</span>
+              <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Tambah 1 unit ({unitCount}/7)</span>
             </button>
 
             <button
@@ -751,29 +724,21 @@ export function E02M04Mission({
                 setUnitCount(0);
                 setFeedback(null);
               }}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[34px] items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Ulangi hitungan</span>
+              <RotateCcw className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>Reset</span>
             </button>
           </div>
-
-          <p className="tabular-nums text-xs font-bold text-slate-600">
-            {unitCount} dari 7 unit 1/2 kg
-          </p>
         </div>
       );
     }
 
     if (stepIndex === 3) {
       return (
-        <div className="flex flex-col gap-3">
-          <p className="text-xs font-semibold text-slate-600">
-            Pilih hasil setiap langkah. Hubungkan perhitungan dengan tujuh paket berisi 1/2 kg.
-          </p>
-
-          <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
-            <span>1 · Ubah 3 1/2 menjadi pecahan biasa</span>
+        <div className="flex flex-col gap-1.5">
+          <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
+            <span>1 · Ubah 3 1/2 ke pecahan biasa</span>
             <select
               disabled={locked}
               value={convertMixed}
@@ -782,67 +747,65 @@ export function E02M04Mission({
                 setConvertMixed(e.target.value);
                 setFeedback(null);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
             >
-              <option value="">Pilih…</option>
+              <option value="">Pilih...</option>
               <option value="5/2">5/2</option>
               <option value="7/2">7/2</option>
               <option value="7/3">7/3</option>
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
-            <span>2 · Hitung 7/2 ÷ 1/2</span>
-            <select
-              disabled={locked}
-              value={divideFractions}
-              onChange={(e) => {
-                play('click');
-                setDivideFractions(e.target.value);
-                setFeedback(null);
-              }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
-            >
-              <option value="">Pilih…</option>
-              <option value="7/4">7/4</option>
-              <option value="7">7</option>
-              <option value="14">14</option>
-            </select>
-          </label>
+          <div className="grid grid-cols-2 gap-1.5">
+            <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
+              <span>2 · 7/2 ÷ 1/2</span>
+              <select
+                disabled={locked}
+                value={divideFractions}
+                onChange={(e) => {
+                  play('click');
+                  setDivideFractions(e.target.value);
+                  setFeedback(null);
+                }}
+                className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              >
+                <option value="">Pilih...</option>
+                <option value="7/4">7/4</option>
+                <option value="7">7</option>
+                <option value="14">14</option>
+              </select>
+            </label>
 
-          <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
-            <span>3 · Banyak paket bantuan</span>
-            <select
-              disabled={locked}
-              value={packageAnswer}
-              onChange={(e) => {
-                play('click');
-                setPackageAnswer(e.target.value);
-                setFeedback(null);
-              }}
-              className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
-            >
-              <option value="">Pilih…</option>
-              <option value="3">3 paket</option>
-              <option value="7">7 paket</option>
-              <option value="14">14 paket</option>
-            </select>
-          </label>
+            <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
+              <span>3 · Banyak paket</span>
+              <select
+                disabled={locked}
+                value={packageAnswer}
+                onChange={(e) => {
+                  play('click');
+                  setPackageAnswer(e.target.value);
+                  setFeedback(null);
+                }}
+                className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+              >
+                <option value="">Pilih...</option>
+                <option value="3">3 paket</option>
+                <option value="7">7 paket</option>
+                <option value="14">14 paket</option>
+              </select>
+            </label>
+          </div>
         </div>
       );
     }
 
     // S20
     return (
-      <div className="flex flex-col gap-3">
-        <p className="text-xs font-semibold text-slate-600">
-          Tuliskan alasanmu dengan runtut. Jelaskan hubungan cerita, operasi, dan makna jawaban.
-        </p>
-
-        <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
-          <span>Mengapa masalah ini merupakan pembagian pecahan?</span>
-          <textarea
-            rows={3}
+      <div className="flex flex-col gap-1.5">
+        <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
+          <span>Mengapa masalah ini pembagian pecahan?</span>
+          <input
+            type="text"
             maxLength={500}
             disabled={locked}
             value={explainDivision}
@@ -850,15 +813,15 @@ export function E02M04Mission({
               setExplainDivision(e.target.value);
               setFeedback(null);
             }}
-            placeholder="Apa yang dibagi? Seberapa besar tiap paket? Apa yang dicari?"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+            placeholder="Apa yang dibagi dan berapa ukuran tiap paket?"
+            className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
           />
         </label>
 
-        <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
-          <span>Apa arti hasil 7 dalam konteks masalah?</span>
-          <textarea
-            rows={3}
+        <label className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700">
+          <span>Arti hasil 7 dalam masalah ini?</span>
+          <input
+            type="text"
             maxLength={500}
             disabled={locked}
             value={explainResult}
@@ -866,8 +829,8 @@ export function E02M04Mission({
               setExplainResult(e.target.value);
               setFeedback(null);
             }}
-            placeholder="Jelaskan arti 7 paket dan isi tiap paket."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+            placeholder="Jelaskan arti 7 paket dan isinya..."
+            className="min-h-[34px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
           />
         </label>
       </div>
@@ -885,16 +848,13 @@ export function E02M04Mission({
 
   return (
     <MissionShell
-      missionBadge="EPISODE 2 • MISI 4"
+      missionBadge="EPISODE 2 · MISI 4"
       missionTitle="The Kingdom Supply Expedition"
-      missionSubtitle="Gunakan pembagian sebagai pengukuran untuk menyiapkan paket bantuan kerajaan."
       stageLabel="THE KINGDOM SUPPLY EXPEDITION"
       stageTip={locked ? 'Tahap selesai' : step.description}
-      stageFooter="⚖️ Ketahui jumlah keseluruhan, ukuran setiap unit, dan banyak unit yang termuat."
       sceneLabel={`${step.id} · ${step.label}`}
       progressLabel={`${stepIndex + 1} dari ${STEPS.length}`}
       progressPercent={((stepIndex + 1) / STEPS.length) * 100}
-      sceneIcon={step.icon}
       kicker={step.kicker}
       title={step.title}
       description={step.description}
@@ -904,34 +864,16 @@ export function E02M04Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton={finished || (locked && stepIndex === STEPS.length - 1)}
-      tinyNote={
-        locked
-          ? 'Tahap ini selesai. Kamu dapat melanjutkan atau mengunjungi tahap sebelumnya.'
-          : 'Kamu bisa mengubah pilihan sebelum memeriksa jawaban.'
-      }
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-1.5">
           {renderPanelExtras()}
           {stepIndex < 4 && (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-                <span>Informasi ditandai</span>
-                <span className="tabular-nums text-sky-700">
-                  {progressCount} / {step.total}
-                </span>
-              </div>
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
-                <div
-                  className="h-full rounded-full bg-sky-500 transition-all duration-300"
-                  style={{ width: `${Math.min(100, (progressCount / step.total) * 100)}%` }}
-                />
-              </div>
-              <p className="mt-2 text-xs text-slate-600">
-                {stepIndex === 2
-                  ? 'Pilih model dan hitung semua unit berukuran 1/2 kg.'
-                  : `Lengkapi ${step.total} informasi sebelum melanjutkan.`}
-              </p>
+            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50/90 px-2.5 py-1 text-[11px] font-bold text-slate-600">
+              <span>Terisi</span>
+              <span className="tabular-nums text-sky-700">
+                {progressCount} / {step.total}
+              </span>
             </div>
           )}
         </div>

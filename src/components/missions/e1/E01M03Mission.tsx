@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Landmark } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from './MissionShell';
@@ -343,9 +344,9 @@ export function E01M03Mission({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-6 text-center">
-          <span className="text-4xl" aria-hidden="true">🏛️</span>
-          <h4 className="font-display mt-2 text-xl font-extrabold text-slate-900">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-5 text-center">
+          <Landmark className="h-9 w-9 text-amber-600" aria-hidden="true" />
+          <h4 className="font-display mt-2 text-lg font-extrabold text-slate-900">
             Aturan Kuno Terpecahkan!
           </h4>
           <p className="tabular-nums mt-1 text-sm font-bold text-emerald-700">
@@ -357,8 +358,8 @@ export function E01M03Mission({
 
     if (scene.id === 'S11' && scene.variant === 'A') {
       return (
-        <div className="flex flex-col gap-3">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <PatternGrid cols={3} rows={2} activeCols={1} activeRows={1} title="Pola A" formula="1/3 × 1/2 = 1/6" />
             <PatternGrid cols={4} rows={3} activeCols={3} activeRows={2} title="Pola B" formula="3/4 × 2/3 = 6/12" />
             <PatternGrid cols={5} rows={2} activeCols={3} activeRows={1} title="Pola C" formula="3/5 × 1/2 = 3/10" />
@@ -520,20 +521,20 @@ export function E01M03Mission({
 
     if (scene.id === 'S15' && scene.variant === 'A') {
       return (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2">
           {scene.fields.map((field) => (
-            <div key={field.key} className="rounded-2xl border border-violet-200 bg-violet-50/60 p-3.5">
-              <label htmlFor={`m3-${field.key}`} className="block text-xs font-extrabold text-violet-900">
+            <div key={field.key} className="rounded-xl border border-violet-200 bg-violet-50/60 p-2.5">
+              <label htmlFor={`m3-${field.key}`} className="block text-[11px] font-extrabold text-violet-900">
                 {field.label}
               </label>
               <textarea
                 id={`m3-${field.key}`}
-                rows={4}
+                rows={2}
                 maxLength={280}
                 disabled={locked}
                 value={answers[field.key] || ''}
                 onChange={(e) => setField(field.key, e.target.value)}
-                className="mt-2 w-full rounded-xl border border-violet-200 bg-white p-2.5 text-sm text-slate-900 outline-none focus:border-violet-500"
+                className="mt-1.5 w-full rounded-lg border border-violet-200 bg-white p-2 text-xs text-slate-900 outline-none focus:border-violet-500"
               />
             </div>
           ))}
@@ -543,10 +544,10 @@ export function E01M03Mission({
 
     // S15 B Jurnal Pemahaman
     return (
-      <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+      <div className="grid grid-cols-1 gap-2 rounded-2xl border border-amber-200 bg-amber-50/70 p-3 sm:grid-cols-2">
         {scene.fields.map((field) => (
           <div key={field.key}>
-            <label htmlFor={`m3-${field.key}`} className="block text-xs font-extrabold text-amber-950">
+            <label htmlFor={`m3-${field.key}`} className="block text-[11px] font-extrabold text-amber-950">
               {field.label}
             </label>
             {field.singleLine ? (
@@ -557,17 +558,17 @@ export function E01M03Mission({
                 disabled={locked}
                 value={answers[field.key] || ''}
                 onChange={(e) => setField(field.key, e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-amber-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-sky-500"
+                className="mt-1 min-h-[34px] w-full rounded-lg border border-amber-300 bg-white px-2.5 text-xs text-slate-900 outline-none focus:border-sky-500"
               />
             ) : (
-              <textarea
+              <input
                 id={`m3-${field.key}`}
-                rows={3}
+                type="text"
                 maxLength={280}
                 disabled={locked}
                 value={answers[field.key] || ''}
                 onChange={(e) => setField(field.key, e.target.value)}
-                className="mt-1 w-full rounded-xl border border-amber-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-sky-500"
+                className="mt-1 min-h-[34px] w-full rounded-lg border border-amber-300 bg-white px-2.5 text-xs text-slate-900 outline-none focus:border-sky-500"
               />
             )}
           </div>
@@ -597,26 +598,17 @@ export function E01M03Mission({
       )}
 
       {scene.type !== 'observe' && scene.type !== 'verify' && !finished && (
-        <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs">
           <div className="flex items-center justify-between font-bold text-slate-700">
-            <span>{scene.type === 'choice' ? 'Dugaanmu' : 'Jawaban tersimpan'}</span>
+            <span>{scene.type === 'choice' ? 'Dugaanmu' : 'Status'}</span>
             <span>
               {scene.type === 'choice'
                 ? scene.choices.find((c) => c.value === selectedChoice)?.label || 'Belum dipilih'
                 : locked
-                  ? '✓'
-                  : ''}
+                  ? 'Tersimpan'
+                  : 'Menunggu'}
             </span>
           </div>
-          <p className="mt-1 text-slate-600">
-            {locked
-              ? 'Jawaban tersimpan. Lanjutkan ke tahap berikutnya.'
-              : scene.type === 'choice'
-                ? 'Pilih satu dugaan pada gambar.'
-                : scene.type === 'answer'
-                  ? 'Masukkan hasil sebagai pecahan, misalnya 3/8.'
-                  : 'Isi bagian yang diminta pada layar.'}
-          </p>
         </div>
       )}
     </div>
@@ -641,14 +633,11 @@ export function E01M03Mission({
     <MissionShell
       missionBadge="EPISODE 1 · MISI 3"
       missionTitle="Hall of Ancient Patterns"
-      missionSubtitle="Temukan aturan perkalian pecahan lewat pola, hipotesis, dan pembuktian visual."
       stageLabel="HALL OF ANCIENT PATTERNS"
-      stageTip={finished ? 'Misi berhasil diselesaikan' : scene.prompt}
-      stageFooter="Model visual dan irisan pecahan"
+      stageTip={finished ? 'Selesai' : scene.prompt}
       sceneLabel={`${scene.id} · ${scene.label}`}
       progressLabel={finished ? 'Selesai' : `${sceneIndex + 1} dari ${SCENES.length}`}
       progressPercent={finished ? 100 : ((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={finished ? '🏆' : scene.id === 'S11' ? '🔎' : scene.id === 'S15' ? '🌟' : '🧩'}
       kicker={finished ? 'MISI SELESAI' : `MISI 3 · ${scene.id} ${scene.variant}`}
       title={finished ? 'Penjaga pola pecahan!' : scene.title}
       description={
@@ -663,15 +652,6 @@ export function E01M03Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton={finished}
-      tinyNote={
-        finished
-          ? 'Kembali ke peta untuk memilih misi lainnya.'
-          : locked
-            ? 'Periksa jawaban dan lanjutkan jika sudah siap.'
-            : scene.type === 'observe' || scene.type === 'verify'
-              ? 'Lanjutkan saat kamu siap.'
-              : 'Jawaban bisa diperbaiki jika belum tepat.'
-      }
       stageContent={renderStage()}
       panelExtras={panelExtras}
     />

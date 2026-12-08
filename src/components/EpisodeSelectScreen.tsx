@@ -155,24 +155,24 @@ export function EpisodeSelectScreen({
       {/* Modal Pengaturan (Profil, Musik, Efek Suara) */}
       {settingsOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-xs"
           onClick={() => setSettingsOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="episode-settings-title"
-            className="w-full max-w-sm rounded-3xl border-2 border-amber-300 bg-white p-5 shadow-2xl"
+            className="w-full max-w-lg rounded-3xl border-2 border-amber-300 bg-white p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-4 flex items-center justify-between gap-2">
+            <div className="mb-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-100 text-violet-700">
-                  <Settings className="h-5 w-5" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-100 text-violet-700">
+                  <Settings className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <h2
                   id="episode-settings-title"
-                  className="font-display text-lg font-extrabold text-slate-900"
+                  className="font-display text-base font-extrabold text-slate-900 sm:text-lg"
                 >
                   Pengaturan
                 </h2>
@@ -185,26 +185,28 @@ export function EpisodeSelectScreen({
                   setSettingsOpen(false);
                 }}
                 aria-label="Tutup pengaturan"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 active:scale-95"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 active:scale-95"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {/* Info Peserta & Tombol Ubah Profil */}
-              <div className="rounded-2xl border border-violet-200 bg-violet-50/80 p-3.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-violet-700">
-                  Profil Peserta
-                </p>
-                <p className="mt-1 truncate text-sm font-extrabold text-slate-900">
-                  {profile?.name || 'Pengguna'}
-                </p>
-                {profile?.className && (
-                  <p className="text-xs font-semibold text-slate-600">
-                    Kelas {profile.className}
+              <div className="flex flex-col justify-between rounded-2xl border border-violet-200 bg-violet-50/80 p-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-violet-700">
+                    Profil Peserta
                   </p>
-                )}
+                  <p className="mt-0.5 truncate text-sm font-extrabold text-slate-900">
+                    {profile?.name || 'Pengguna'}
+                  </p>
+                  {profile?.className && (
+                    <p className="text-xs font-semibold text-slate-600">
+                      Kelas {profile.className}
+                    </p>
+                  )}
+                </div>
 
                 <button
                   type="button"
@@ -213,74 +215,76 @@ export function EpisodeSelectScreen({
                     setSettingsOpen(false);
                     onEditProfile();
                   }}
-                  className="mt-3 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-bold text-white shadow-xs transition-all hover:bg-violet-800 active:scale-95"
+                  className="mt-2.5 inline-flex min-h-[38px] w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-3 text-xs font-bold text-white shadow-xs transition-all hover:bg-violet-800 active:scale-95 sm:text-sm"
                 >
                   <UserCog className="h-4 w-4 text-amber-200" aria-hidden="true" />
                   <span>Ubah Profil</span>
                 </button>
               </div>
 
-              {/* Musik Latar */}
-              <button
-                type="button"
-                onClick={() => toggleMusic()}
-                className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 active:scale-[0.99]"
-              >
-                <span className="flex items-center gap-2.5 text-sm font-bold text-slate-800">
+              <div className="flex flex-col gap-2">
+                {/* Musik Latar */}
+                <button
+                  type="button"
+                  onClick={() => toggleMusic()}
+                  className="flex min-h-[44px] w-full flex-1 items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-left transition-colors hover:bg-slate-100 active:scale-[0.99]"
+                >
+                  <span className="flex items-center gap-2 text-xs font-bold text-slate-800 sm:text-sm">
+                    <span
+                      className={`flex h-7 w-7 items-center justify-center rounded-full ${
+                        musicOn
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : 'bg-slate-200 text-slate-500'
+                      }`}
+                    >
+                      <Music className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    Musik Latar
+                  </span>
                   <span
-                    className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
                       musicOn
-                        ? 'bg-emerald-100 text-emerald-700'
-                        : 'bg-slate-200 text-slate-500'
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-slate-300 text-slate-700'
                     }`}
                   >
-                    <Music className="h-4 w-4" aria-hidden="true" />
+                    {musicOn ? 'Aktif' : 'Nonaktif'}
                   </span>
-                  Musik Latar
-                </span>
-                <span
-                  className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
-                    musicOn
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-slate-300 text-slate-700'
-                  }`}
-                >
-                  {musicOn ? 'Aktif' : 'Nonaktif'}
-                </span>
-              </button>
+                </button>
 
-              {/* Efek Suara */}
-              <button
-                type="button"
-                onClick={() => toggleSfx()}
-                className="flex min-h-[48px] w-full items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 active:scale-[0.99]"
-              >
-                <span className="flex items-center gap-2.5 text-sm font-bold text-slate-800">
+                {/* Efek Suara */}
+                <button
+                  type="button"
+                  onClick={() => toggleSfx()}
+                  className="flex min-h-[44px] w-full flex-1 items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-left transition-colors hover:bg-slate-100 active:scale-[0.99]"
+                >
+                  <span className="flex items-center gap-2 text-xs font-bold text-slate-800 sm:text-sm">
+                    <span
+                      className={`flex h-7 w-7 items-center justify-center rounded-full ${
+                        sfxOn
+                          ? 'bg-sky-100 text-sky-700'
+                          : 'bg-slate-200 text-slate-500'
+                      }`}
+                    >
+                      {sfxOn ? (
+                        <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                    </span>
+                    Efek Suara
+                  </span>
                   <span
-                    className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
                       sfxOn
-                        ? 'bg-sky-100 text-sky-700'
-                        : 'bg-slate-200 text-slate-500'
+                        ? 'bg-sky-600 text-white'
+                        : 'bg-slate-300 text-slate-700'
                     }`}
                   >
-                    {sfxOn ? (
-                      <Volume2 className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <VolumeX className="h-4 w-4" aria-hidden="true" />
-                    )}
+                    {sfxOn ? 'Aktif' : 'Nonaktif'}
                   </span>
-                  Efek Suara
-                </span>
-                <span
-                  className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
-                    sfxOn
-                      ? 'bg-sky-600 text-white'
-                      : 'bg-slate-300 text-slate-700'
-                  }`}
-                >
-                  {sfxOn ? 'Aktif' : 'Nonaktif'}
-                </span>
-              </button>
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Gem, Sparkles, Telescope } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -17,10 +17,8 @@ const SCENES = [
     id: 'E5-S01',
     tag: 'OBSERVE',
     speaker: 'Penjaga Dugaan',
-    avatar: '🔭',
-    icon: '🔍',
     title: 'Amati polanya',
-    say: 'Perhatikan beberapa hasil perkalian pecahan berikut! Pola apa yang kamu temukan?',
+    say: 'Perhatikan hasil perkalian pecahan berikut! Pola apa yang kamu temukan?',
     ins: 'Amati tabel, pilih pola, lalu tulis kesimpulan awalmu.',
     hint: 'Amati tabel',
   },
@@ -28,10 +26,8 @@ const SCENES = [
     id: 'E5-S02',
     tag: 'CONJECTURE',
     speaker: 'Penjaga Dugaan',
-    avatar: '🔭',
-    icon: '💭',
     title: 'Susun dugaan',
-    say: 'Tuliskan dugaan (conjecture) berdasarkan pola yang kamu temukan. Gunakan kata bantu bila perlu!',
+    say: 'Tuliskan dugaan berdasarkan pola yang kamu temukan.',
     ins: 'Pilih kalimat dugaan, lalu tulis dengan kata-katamu.',
     hint: 'Pilih & tulis dugaan',
   },
@@ -39,8 +35,6 @@ const SCENES = [
     id: 'E5-S03',
     tag: 'TEST',
     speaker: 'Penjaga Dugaan',
-    avatar: '🔭',
-    icon: '🧪',
     title: 'Uji dugaanmu',
     say: 'Ujilah dugaanmu! Pilih beberapa kasus yang akan kamu gunakan.',
     ins: 'Pilih minimal dua kasus, termasuk satu yang menantang dugaanmu.',
@@ -50,10 +44,8 @@ const SCENES = [
     id: 'E5-S04',
     tag: 'REVISE',
     speaker: 'Penjaga Dugaan',
-    avatar: '🔭',
-    icon: '🛠️',
     title: 'Revisi dugaan',
-    say: 'Apakah dugaanmu masih berlaku untuk semua kasus? Jika tidak, perbaiki dugaanmu!',
+    say: 'Apakah dugaanmu berlaku untuk semua kasus? Jika tidak, perbaiki dugaanmu!',
     ins: 'Pilih dugaan revisi dan alasannya.',
     hint: 'Revisi dugaan',
   },
@@ -61,8 +53,6 @@ const SCENES = [
     id: 'E5-S05',
     tag: 'REFLECT',
     speaker: 'Sage Penalaran',
-    avatar: '🧙',
-    icon: '✨',
     title: 'Refleksi misi 1',
     say: 'Mari refleksikan penyelidikanmu di Misi 1!',
     ins: 'Tulis jawabanmu dengan kata-katamu sendiri.',
@@ -349,24 +339,25 @@ export function E05M01Mission({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50 p-6 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-3xl shadow-xs">
-            🔭
+        <div className="flex flex-col items-center gap-2.5 rounded-2xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50 p-4 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700 shadow-xs">
+            <Telescope className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">Misi 1 Selesai!</h3>
-          <p className="max-w-lg text-sm leading-relaxed text-slate-700">
+          <h3 className="font-display text-xl font-extrabold text-slate-900">Misi 1 Selesai</h3>
+          <p className="max-w-lg text-xs leading-relaxed text-slate-700">
             Kamu mengamati pola, menyusun dugaan, mengujinya dengan beberapa kasus, dan merevisinya
             berdasarkan bukti.
           </p>
-          <p className="text-sm font-extrabold text-orange-800">
-            💎 Conjecture Crystal diperoleh!
+          <p className="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-800">
+            <Gem className="h-4 w-4 text-orange-600" aria-hidden="true" />
+            <span>Conjecture Crystal diperoleh</span>
           </p>
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-orange-300 bg-white px-5 py-2.5 text-base font-extrabold text-orange-800 shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-orange-300 bg-white px-4 py-1.5 text-sm font-extrabold text-orange-800 shadow-xs">
             <Sparkles className="h-4 w-4 text-orange-600" aria-hidden="true" />
             <span>Skor: {score} / 100</span>
           </div>
           {revisedConj && (
-            <p className="max-w-lg rounded-2xl border border-slate-200 bg-white/90 px-4 py-2.5 text-xs font-semibold text-slate-700">
+            <p className="max-w-lg rounded-xl border border-slate-200 bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-slate-700">
               <strong>Dugaan revisimu:</strong> {revisedConj}
             </p>
           )}
@@ -381,26 +372,22 @@ export function E05M01Mission({
         [[3, 4], [1, 8], [3, 32]],
       ];
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/75 px-4 py-3 text-sm font-bold text-orange-950">
-            Perhatikan hasil perkalian pecahan berikut!
-          </div>
-
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-            <table className="w-full border-collapse text-center text-sm">
+        <div className="flex flex-col gap-2">
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <table className="w-full border-collapse text-center text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-                  <th className="px-3 py-2.5">Faktor 1</th>
-                  <th className="px-3 py-2.5">Faktor 2</th>
-                  <th className="px-3 py-2.5">Hasil</th>
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-extrabold tracking-wide text-slate-600 uppercase">
+                  <th className="px-2 py-1.5">Faktor 1</th>
+                  <th className="px-2 py-1.5">Faktor 2</th>
+                  <th className="px-2 py-1.5">Hasil</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((row, rIdx) => (
                   <tr key={rIdx} className="border-b border-slate-100 last:border-b-0">
                     {row.map(([n, d], cIdx) => (
-                      <td key={cIdx} className="px-3 py-2.5 text-slate-900">
-                        <StackedFrac n={n} d={d} size="md" />
+                      <td key={cIdx} className="px-2 py-1 text-slate-900">
+                        <StackedFrac n={n} d={d} size="sm" />
                       </td>
                     ))}
                   </tr>
@@ -409,7 +396,7 @@ export function E05M01Mission({
             </table>
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {[
               { k: 'a', label: 'A. Hasilnya lebih kecil daripada kedua faktornya.' },
               { k: 'b', label: 'B. Hasilnya lebih besar daripada kedua faktornya.' },
@@ -426,7 +413,7 @@ export function E05M01Mission({
                     setS01Q(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[36px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -438,8 +425,8 @@ export function E05M01Mission({
             })}
           </div>
 
-          <textarea
-            rows={2}
+          <input
+            type="text"
             disabled={mode === 'next'}
             value={s01Text}
             onChange={(e) => {
@@ -447,7 +434,7 @@ export function E05M01Mission({
               setFeedback(null);
             }}
             placeholder="Pola yang kulihat: …"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
+            className="h-9 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
           />
         </div>
       );
@@ -455,12 +442,12 @@ export function E05M01Mission({
 
     if (scene.id === 'E5-S02') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/75 px-4 py-3 text-sm font-bold text-orange-950">
+        <div className="flex flex-col gap-2.5">
+          <div className="rounded-xl border border-orange-200 bg-orange-50/75 px-3 py-2 text-xs font-bold text-orange-950">
             Saya menduga bahwa …
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {(['a', 'b', 'c'] as const).map((k) => {
               const selected = s02J === k;
               return (
@@ -473,7 +460,7 @@ export function E05M01Mission({
                     setS02J(k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -486,7 +473,7 @@ export function E05M01Mission({
           </div>
 
           <textarea
-            rows={3}
+            rows={2}
             disabled={mode === 'next'}
             value={s02Text}
             onChange={(e) => {
@@ -494,7 +481,7 @@ export function E05M01Mission({
               setFeedback(null);
             }}
             placeholder="Dalam kata-kataku, dugaanku adalah …"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
+            className="w-full rounded-xl border-2 border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
           />
         </div>
       );
@@ -502,12 +489,12 @@ export function E05M01Mission({
 
     if (scene.id === 'E5-S03') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/75 px-4 py-3 text-sm font-bold text-orange-950">
+        <div className="flex flex-col gap-2.5">
+          <div className="rounded-xl border border-orange-200 bg-orange-50/75 px-3 py-2 text-xs font-bold text-orange-950">
             Ujilah dugaanmu dengan beberapa kasus!
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {TEST_CASES.map((item) => {
               const selected = s03Sel.has(item.k);
               return (
@@ -525,7 +512,7 @@ export function E05M01Mission({
                       return next;
                     });
                   }}
-                  className={`min-h-[54px] rounded-2xl border-2 px-4 py-3 text-center text-base font-extrabold transition-all ${
+                  className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-center text-sm font-extrabold transition-all ${
                     selected
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -542,12 +529,12 @@ export function E05M01Mission({
 
     if (scene.id === 'E5-S04') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/75 p-4 text-sm text-slate-800">
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-orange-200 bg-orange-50/75 px-3 py-2 text-xs text-slate-800">
             <strong>Dugaan awal:</strong> {initialConj || CONJECTURES.a}
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {[
               { k: 'a', label: `A. ${CONJECTURES.a}` },
               { k: 'b', label: `B. ${CONJECTURES.b}` },
@@ -567,7 +554,7 @@ export function E05M01Mission({
                     setS04Rev(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[36px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -579,8 +566,8 @@ export function E05M01Mission({
             })}
           </div>
 
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">Alasan</p>
+          <div className="flex flex-col gap-1.5">
+            <p className="text-[11px] font-extrabold tracking-wide text-slate-600 uppercase">Alasan</p>
             {[
               {
                 k: 'a',
@@ -600,7 +587,7 @@ export function E05M01Mission({
                     setS04Why(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[36px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -616,13 +603,9 @@ export function E05M01Mission({
     }
 
     return (
-      <div className="flex flex-col gap-3">
-        <div className="rounded-2xl border border-orange-200 bg-orange-50/75 px-4 py-3 text-sm font-bold text-orange-950">
-          Mari refleksikan penyelidikanmu!
-        </div>
-
-        <textarea
-          rows={2}
+      <div className="flex flex-col gap-2">
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r1}
           onChange={(e) => {
@@ -630,10 +613,10 @@ export function E05M01Mission({
             setFeedback(null);
           }}
           placeholder="1. Apa bedanya pengamatan dan dugaan?"
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
         />
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r2}
           onChange={(e) => {
@@ -641,10 +624,10 @@ export function E05M01Mission({
             setFeedback(null);
           }}
           placeholder="2. Mengapa dugaan perlu diuji dengan beberapa kasus?"
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
         />
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r3}
           onChange={(e) => {
@@ -652,7 +635,7 @@ export function E05M01Mission({
             setFeedback(null);
           }}
           placeholder="3. Apa yang kamu pelajari dari proses merevisi dugaan?"
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
         />
       </div>
     );
@@ -661,18 +644,15 @@ export function E05M01Mission({
   return (
     <MissionShell
       missionBadge="EPISODE 5 · MISI 1 · OBSERVE & CONJECTURE"
-      missionTitle="The Chamber of Conjectures · Ruang Dugaan"
-      missionSubtitle="Mengamati pola, menyusun dugaan matematis, menguji dengan beberapa kasus, serta merevisi dugaan berdasarkan bukti."
+      missionTitle="Ruang Dugaan"
       stageLabel={scene.tag}
       stageTip={scene.hint}
-      stageFooter="Gunakan sentuhan layar atau tetikus · Dugaan diuji dengan bukti"
       sceneLabel={`ADEGAN ${scene.id}`}
       progressLabel={`${sceneIndex + 1} dari ${SCENES.length} · Skor ${score}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
       kicker={scene.tag}
-      title={finished ? 'Misi 1 Selesai!' : scene.title}
-      description={finished ? 'Luar biasa! Dugaanmu kini berdasar bukti.' : scene.ins}
+      title={finished ? 'Misi 1 Selesai' : scene.title}
+      description={finished ? 'Dugaanmu kini berdasar bukti.' : scene.ins}
       feedback={feedback}
       actionLabel={
         finished
@@ -689,11 +669,10 @@ export function E05M01Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
-          <NpcDialogCard avatar={scene.avatar} speaker={scene.speaker} text={scene.say} />
+        <div className="flex flex-col gap-2">
+          <NpcDialogCard speaker={scene.speaker} text={scene.say} />
           <DidacticalGatePanel
             title="Didactical Gate – Conjecture Gate"
             items={GATE_ITEMS}

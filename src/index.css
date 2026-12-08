@@ -101,3 +101,44 @@
   transform: scale(1.04);
   filter: drop-shadow(0 0 12px rgba(255, 220, 100, 0.8));
 }
+
+/* Compact auto-fit rules for mobile landscape gameplay (no scroll required) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .mission-stage-fit {
+    font-size: 0.78rem;
+  }
+
+  .mission-stage-fit > div {
+    gap: 0.45rem !important;
+  }
+
+  .mission-stage-fit textarea {
+    min-height: 44px !important;
+    max-height: 66px !important;
+    padding: 0.4rem 0.6rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  .mission-stage-fit table th,
+  .mission-stage-fit table td {
+    padding: 0.3rem 0.4rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  .mission-stage-fit table select,
+  .mission-stage-fit table input,
+  .mission-stage-fit table button {
+    min-height: 32px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .mission-stage-fit svg.h-36 {
+    height: 5.5rem !important;
+    width: auto !important;
+  }
+
+  .mission-stage-fit svg.h-14 {
+    height: 2.3rem !important;
+  }
+}
+

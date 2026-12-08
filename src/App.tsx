@@ -294,21 +294,19 @@ function FractionAdventureShell() {
 
   const isMapworldFixed =
     screen === 'MISSION_MAP' && isMapworldEpisode(activeEpisode.id);
+  const isMissionPlay = screen === 'MISSION_PLAY';
   const isFixedScreen =
     screen === 'TITLE' || screen === 'EPISODE_SELECT' || isMapworldFixed;
 
   return (
-    <div
-      className={`relative flex flex-col text-slate-900 ${
-        isFixedScreen ? 'h-dvh overflow-hidden' : 'min-h-dvh'
-      }`}
-    >
+    <div className="relative flex h-dvh flex-col overflow-hidden text-slate-900">
       <AdventureBackdrop screen={screen} episodeId={activeEpisode.id} />
 
       {screen !== 'EPISODE_SELECT' && !isMapworldFixed && (
         <TopBar
           title={headerTitle}
           transparent={isFixedScreen}
+          compact={isMissionPlay}
           onBack={handleBack}
           backLabel={backLabel}
           profile={profile}
@@ -318,7 +316,7 @@ function FractionAdventureShell() {
 
       <main
         className={`relative z-10 flex-1 ${
-          isFixedScreen ? 'min-h-0 overflow-hidden' : 'safe-pb'
+          isFixedScreen || isMissionPlay ? 'min-h-0 overflow-hidden' : 'safe-pb'
         }`}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -392,6 +390,7 @@ function FractionAdventureShell() {
           {screen === 'MISSION_PLAY' && activeEpisode.id === 1 && (
             <motion.div
               key={`screen-mission-play-1-${activeMissionId}`}
+              className="h-full"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -463,6 +462,7 @@ function FractionAdventureShell() {
           {screen === 'MISSION_PLAY' && activeEpisode.id === 2 && (
             <motion.div
               key={`screen-mission-play-2-${activeMissionId}`}
+              className="h-full"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -535,6 +535,7 @@ function FractionAdventureShell() {
           {screen === 'MISSION_PLAY' && activeEpisode.id === 3 && (
             <motion.div
               key={`screen-mission-play-3-${activeMissionId}`}
+              className="h-full"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -610,6 +611,7 @@ function FractionAdventureShell() {
           {screen === 'MISSION_PLAY' && activeEpisode.id === 4 && (
             <motion.div
               key={`screen-mission-play-4-${activeMissionId}`}
+              className="h-full"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -685,6 +687,7 @@ function FractionAdventureShell() {
           {screen === 'MISSION_PLAY' && activeEpisode.id === 5 && (
             <motion.div
               key={`screen-mission-play-5-${activeMissionId}`}
+              className="h-full"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -760,6 +763,7 @@ function FractionAdventureShell() {
           {screen === 'MISSION_PLAY' && activeEpisode.id === 6 && (
             <motion.div
               key={`screen-mission-play-6-${activeMissionId}`}
+              className="h-full"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Check, GripHorizontal } from 'lucide-react';
+import { Check, Gem, GripHorizontal } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from './MissionShell';
@@ -21,26 +21,24 @@ const STEPS = [
   {
     id: 'S06',
     label: 'MENGAMATI REPRESENTASI',
-    kicker: 'MISI 2 · MENGAMATI REPRESENTASI',
-    icon: '🔎',
+    kicker: 'MISI 2 · MENGAMATI',
     title: 'Amati tiga representasi pecahan',
     description:
-      'Perhatikan kartu visual, simbolik, dan verbal pada mosaik. Belum perlu memasangkan—kenali dahulu pola dan hubungan yang ditunjukkan.',
-    prompt: 'Amati gambar, lalu tandai pengamatanmu di panel misi.',
+      'Kenali kartu visual, simbolik, dan verbal pada mosaik.',
+    prompt: 'Amati tiga representasi pada gambar.',
     type: 'observe' as const,
     options: [] as StepOption[],
     success:
-      'Pengamatan selesai. Kamu sudah melihat representasi visual, simbolik, dan verbal. Sekarang lanjutkan ke pencocokan.',
+      'Pengamatan selesai. Lanjutkan ke tahap pencocokan.',
   },
   {
     id: 'S07',
     label: 'MENCOCOKKAN VISUAL DAN SIMBOL',
-    kicker: 'MISI 2 · MENCOCOKKAN REPRESENTASI',
-    icon: '🧩',
+    kicker: 'MISI 2 · MENCOCOKKAN',
     title: 'Temukan simbol yang cocok',
     description:
-      'Cocokkan mosaik yang menunjukkan setengah bagian dengan simbol pecahan yang sesuai.',
-    prompt: 'Seret kartu pecahan yang cocok ke area kosong.',
+      'Cocokkan mosaik setengah bagian dengan simbol pecahan yang sesuai.',
+    prompt: 'Seret atau ketuk kartu ke kotak tujuan.',
     type: 'drag-drop' as const,
     options: [
       { label: '1/2', imageLabel: '1/2', value: '1/2', correct: true },
@@ -52,11 +50,10 @@ const STEPS = [
   {
     id: 'S08',
     label: 'MENJELASKAN KECOCOKAN',
-    kicker: 'MISI 2 · JELASKAN HUBUNGANNYA',
-    icon: '💬',
+    kicker: 'MISI 2 · HUBUNGAN',
     title: 'Mengapa model ini cocok?',
-    description: 'Hubungkan irisan pada mosaik dengan perkalian pecahan 1/2 × 2/3.',
-    prompt: 'Pilih penjelasan yang paling sesuai pada gambar.',
+    description: 'Hubungkan irisan pada mosaik dengan 1/2 × 2/3.',
+    prompt: 'Pilih penjelasan yang paling sesuai.',
     type: 'single' as const,
     options: [
       {
@@ -76,16 +73,15 @@ const STEPS = [
         value: 'count',
       },
     ],
-    success: 'Tepat. Irisan adalah 2 dari 6 bagian sama besar, setara dengan 1/3.',
+    success: 'Tepat. Irisan adalah 2 dari 6 bagian sama besar (1/3).',
   },
   {
     id: 'S09',
     label: 'TANTANGAN REPRESENTASI',
-    kicker: 'MISI 2 · BEBERAPA REPRESENTASI',
-    icon: '🔷',
+    kicker: 'MISI 2 · REPRESENTASI SETARA',
     title: 'Pilih semua bentuk yang setara',
-    description: 'Pilih dua model atau simbol yang sama nilainya dengan hasil perkalian.',
-    prompt: 'Pilih dua kartu pada gambar.',
+    description: 'Pilih dua bentuk yang sama nilainya dengan hasil perkalian.',
+    prompt: 'Pilih dua kartu.',
     type: 'multiple' as const,
     options: [
       {
@@ -98,21 +94,19 @@ const STEPS = [
       { label: 'Pecahan 2/3', imageLabel: '2/3', value: '2/3' },
       { label: 'Pecahan 1/2', imageLabel: '1/2', value: '1/2' },
     ],
-    success: 'Tepat! Model 2/6 dan simbol 1/3 sama-sama mewakili hasil perkalian tersebut.',
+    success: 'Tepat! Model 2/6 dan simbol 1/3 setara nilainya.',
   },
   {
     id: 'S10',
     label: 'REFLEKSI MISI 2',
     kicker: 'MISI 2 · REFLEKSI',
-    icon: '🌟',
     title: 'Strategi apa yang membantumu?',
     description:
-      'Ceritakan hubungan antara bagian kristal yang terlihat dan simbol perkaliannya.',
-    prompt: 'Tuliskan refleksimu langsung pada buku di gambar.',
+      'Tuliskan hubungan antara bagian kristal dan simbol perkaliannya.',
+    prompt: 'Tuliskan refleksimu.',
     type: 'reflection' as const,
     options: [] as StepOption[],
-    success:
-      'Refleksimu tersimpan. Kamu berhasil menghubungkan model visual, simbolik, dan penjelasan pecahan!',
+    success: 'Refleksimu tersimpan.',
   },
 ];
 
@@ -318,12 +312,12 @@ export function E01M02Mission({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 via-sky-50 to-amber-50 p-6 text-center">
-          <span className="text-4xl" aria-hidden="true">💎</span>
-          <h4 className="font-display mt-2 text-xl font-extrabold text-slate-900">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 via-sky-50 to-amber-50 p-5 text-center">
+          <Gem className="h-9 w-9 text-violet-600" aria-hidden="true" />
+          <h4 className="font-display mt-2 text-lg font-extrabold text-slate-900">
             Mosaik Kristal Tersusun Sempurna!
           </h4>
-          <p className="mt-1 text-sm text-slate-700">
+          <p className="mt-1 text-xs text-slate-700 sm:text-sm">
             1/2 × 2/3 = 2/6 = 1/3 dalam bentuk visual, simbolik, dan verbal.
           </p>
         </div>
@@ -332,7 +326,7 @@ export function E01M02Mission({
 
     if (step.id === 'S06') {
       return (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2">
           {/* Visual Card */}
           <div className={`rounded-2xl border-2 p-4 text-center transition-all ${locked ? 'border-emerald-400 bg-emerald-50/70' : 'border-violet-200 bg-violet-50/60'}`}>
             <p className="text-xs font-extrabold text-violet-800 uppercase">Representasi Visual</p>
@@ -378,16 +372,16 @@ export function E01M02Mission({
     if (step.id === 'S07') {
       const placedValue = [...selected][0];
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50/80 to-sky-50/60 p-4 sm:p-5">
-          <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50/80 to-sky-50/60 p-3">
+          <div className="grid grid-cols-2 items-center gap-3">
             {/* Mosaic Visual showing 1/2 */}
-            <div className="flex flex-col items-center rounded-2xl border border-violet-200 bg-white p-4">
-              <p className="text-xs font-bold text-slate-500">Mosaik Kristal</p>
-              <div className="mt-2 grid w-36 grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-2">
+            <div className="flex flex-col items-center rounded-xl border border-violet-200 bg-white p-2.5">
+              <p className="text-[11px] font-bold text-slate-500">Mosaik Kristal</p>
+              <div className="mt-1.5 grid w-28 grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1.5">
                 {[0, 1, 2, 3, 4, 5].map((i) => (
                   <div
                     key={i}
-                    className={`h-9 rounded-lg border-2 ${
+                    className={`h-6 rounded border-2 ${
                       i < 3
                         ? 'border-violet-600 bg-violet-500'
                         : 'border-slate-300 bg-slate-200/70'
@@ -395,20 +389,20 @@ export function E01M02Mission({
                   />
                 ))}
               </div>
-              <p className="mt-2 text-xs font-semibold text-violet-800">
-                3 dari 6 bagian ungu (setengah mosaik)
+              <p className="mt-1.5 text-[11px] font-semibold text-violet-800">
+                3 dari 6 bagian ungu
               </p>
             </div>
 
             {/* Drop Zone */}
             <div className="flex flex-col items-center">
-              <p className="mb-2 text-xs font-bold text-slate-600">
-                {locked ? 'Simbol Pecahan Tepat' : 'Letakkan Kartu Simbol di Sini'}
+              <p className="mb-1 text-[11px] font-bold text-slate-600">
+                {locked ? 'Simbol Tepat' : 'Letakkan Simbol'}
               </p>
               {locked && placedValue ? (
-                <div className="flex h-28 w-28 flex-col items-center justify-center rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-display text-3xl font-extrabold text-emerald-800 shadow-sm">
+                <div className="flex h-20 w-24 flex-col items-center justify-center rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-display text-2xl font-extrabold text-emerald-800 shadow-sm">
                   <span>{placedValue.split('/')[0]}</span>
-                  <span className="my-0.5 h-1 w-10 rounded-full bg-emerald-700" />
+                  <span className="my-0.5 h-1 w-8 rounded-full bg-emerald-700" />
                   <span>{placedValue.split('/')[1]}</span>
                 </div>
               ) : (
@@ -433,7 +427,7 @@ export function E01M02Mission({
                       ? `Kartu diletakkan: ${placedValue}. Klik untuk mengganti kartu.`
                       : 'Area lepas kartu simbol'
                   }
-                  className={`flex h-28 w-36 flex-col items-center justify-center rounded-2xl border-2 border-dashed text-center transition-all ${
+                  className={`flex h-20 w-32 flex-col items-center justify-center rounded-2xl border-2 border-dashed text-center transition-all ${
                     dragState?.overDrop
                       ? 'scale-105 border-emerald-500 bg-emerald-50 text-emerald-800'
                       : placedValue
@@ -444,12 +438,12 @@ export function E01M02Mission({
                   }`}
                 >
                   {placedValue ? (
-                    <span className="tabular-nums font-display text-2xl font-extrabold">
+                    <span className="tabular-nums font-display text-xl font-extrabold">
                       {placedValue}
                     </span>
                   ) : (
-                    <span className="px-2 text-xs font-semibold">
-                      {pendingDrop ? `Ketuk untuk pasang ${pendingDrop}` : 'Area Garis Putus-Putus'}
+                    <span className="px-2 text-[11px] font-semibold">
+                      {pendingDrop ? `Ketuk pasang ${pendingDrop}` : 'Area Tujuan'}
                     </span>
                   )}
                 </button>
@@ -458,40 +452,35 @@ export function E01M02Mission({
           </div>
 
           {!locked && (
-            <div className="flex flex-col items-center gap-2 border-t border-violet-200/70 pt-3">
-              <p className="text-xs font-semibold text-slate-600">
-                Seret kartu (atau ketuk lalu ketuk kotak tujuan):
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                {step.options.map((option) => {
-                  const isDraggingThis = dragState?.value === option.value;
-                  const isArmed = pendingDrop === option.value;
-                  const isPlaced = placedValue === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onPointerDown={(e) => handlePointerDownCard(e, option)}
-                      onPointerMove={handlePointerMoveCard}
-                      onPointerUp={(e) => handlePointerUpCard(e, option)}
-                      onPointerCancel={handlePointerCancelCard}
-                      aria-label={option.label}
-                      className={`touch-none select-none inline-flex min-h-[54px] min-w-[84px] cursor-grab items-center justify-center gap-1.5 rounded-2xl border-2 px-4 font-display text-xl font-extrabold shadow-sm transition-all active:cursor-grabbing ${
-                        isDraggingThis
-                          ? 'opacity-40 scale-95 border-sky-400 bg-sky-100'
-                          : isArmed
-                            ? 'border-amber-500 bg-amber-100 text-amber-950 ring-2 ring-amber-300'
-                            : isPlaced
-                              ? 'border-sky-500 bg-sky-600 text-white'
-                              : 'border-violet-300 bg-white text-violet-900 hover:border-violet-500'
-                      }`}
-                    >
-                      <GripHorizontal className="h-4 w-4 opacity-50" aria-hidden="true" />
-                      <span className="tabular-nums">{option.imageLabel}</span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="flex items-center justify-center gap-2 border-t border-violet-200/70 pt-2">
+              {step.options.map((option) => {
+                const isDraggingThis = dragState?.value === option.value;
+                const isArmed = pendingDrop === option.value;
+                const isPlaced = placedValue === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onPointerDown={(e) => handlePointerDownCard(e, option)}
+                    onPointerMove={handlePointerMoveCard}
+                    onPointerUp={(e) => handlePointerUpCard(e, option)}
+                    onPointerCancel={handlePointerCancelCard}
+                    aria-label={option.label}
+                    className={`touch-none select-none inline-flex min-h-[42px] min-w-[74px] cursor-grab items-center justify-center gap-1 rounded-xl border-2 px-3 font-display text-base font-extrabold shadow-sm transition-all active:cursor-grabbing ${
+                      isDraggingThis
+                        ? 'opacity-40 scale-95 border-sky-400 bg-sky-100'
+                        : isArmed
+                          ? 'border-amber-500 bg-amber-100 text-amber-950 ring-2 ring-amber-300'
+                          : isPlaced
+                            ? 'border-sky-500 bg-sky-600 text-white'
+                            : 'border-violet-300 bg-white text-violet-900 hover:border-violet-500'
+                    }`}
+                  >
+                    <GripHorizontal className="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
+                    <span className="tabular-nums">{option.imageLabel}</span>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
@@ -658,19 +647,16 @@ export function E01M02Mission({
       <MissionShell
         missionBadge="EPISODE 1 · MISI 2"
         missionTitle="Crystal Mosaic"
-        missionSubtitle="Amati mosaik kristal dan hubungkan model visual, simbol pecahan, serta penjelasanmu."
         stageLabel="CRYSTAL MOSAIC"
-        stageTip={finished ? 'Misi berhasil diselesaikan' : step.prompt}
-        stageFooter="Model visual dan simbolik pecahan"
+        stageTip={finished ? 'Selesai' : step.prompt}
         sceneLabel={`${step.id} · ${step.label}`}
         progressLabel={finished ? 'Selesai' : `${sceneIndex + 1} dari ${STEPS.length}`}
         progressPercent={finished ? 100 : ((sceneIndex + 1) / STEPS.length) * 100}
-        sceneIcon={finished ? '🏆' : step.icon}
         kicker={finished ? 'MISI SELESAI' : step.kicker}
         title={finished ? 'Penjelajah mosaik kristal!' : step.title}
         description={
           finished
-            ? 'Kamu telah menyelesaikan seluruh tahapan Misi 2 dan menghubungkan model visual dengan simbol pecahan.'
+            ? 'Kamu telah menghubungkan model visual, simbol pecahan, dan penjelasannya.'
             : step.description
         }
         feedback={feedback}
@@ -680,30 +666,14 @@ export function E01M02Mission({
         onRestart={handleRestart}
         onBackToMap={onBackToMap}
         showBackToMapButton={finished}
-        tinyNote={
-          finished
-            ? 'Kembali ke peta untuk memilih misi lainnya.'
-            : 'Kamu bisa mengubah pilihan sebelum memeriksa jawaban.'
-        }
         stageContent={renderStage()}
         panelExtras={
           step.type !== 'observe' && step.type !== 'reflection' && !finished ? (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5">
+            <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2">
               <div className="flex items-center justify-between text-xs font-bold text-slate-700">
                 <span>Jawaban terpilih</span>
                 <span className="tabular-nums">{selectionSummary}</span>
               </div>
-              <p className="mt-1 text-xs text-slate-600">
-                {locked
-                  ? 'Jawaban benar. Lanjut ke tahap berikutnya.'
-                  : step.type === 'drag-drop'
-                    ? selected.size
-                      ? 'Kartu sudah diletakkan. Periksa kecocokannya.'
-                      : 'Seret kartu simbol ke area garis putus-putus pada gambar.'
-                    : step.type === 'multiple'
-                      ? 'Pilih dua representasi langsung pada gambar.'
-                      : 'Pilih jawaban langsung pada gambar.'}
-              </p>
             </div>
           ) : null
         }

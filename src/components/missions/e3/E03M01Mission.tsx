@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Check, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Gem } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -21,46 +21,41 @@ const SCENES = [
   {
     id: 'S01',
     tag: 'EXPLORE',
-    icon: '💎',
     title: 'Melihat kuantitas yang sama',
-    npc: 'Coba amati bagian yang diarsir! Representasi mana yang menunjukkan jumlah yang sama dengan gambar?',
+    npc: 'Amati bagian yang diarsir! Representasi mana yang menunjukkan jumlah yang sama?',
     ins: 'Pilih semua representasi yang sesuai dengan model, lalu periksa.',
     hint: 'Ketuk kartu untuk memilih',
   },
   {
     id: 'S02',
     tag: 'MATCH',
-    icon: '🪞',
     title: 'Pasangan cermin',
-    npc: 'Danau kristal dapat menyala jika kamu memasangkan pecahan dengan desimal yang memiliki nilai sama.',
+    npc: 'Pasangkan pecahan dengan desimal yang memiliki nilai sama.',
     ins: 'Ketuk satu pecahan, lalu ketuk desimal pasangannya.',
     hint: 'Ketuk untuk memasangkan',
   },
   {
     id: 'S03',
     tag: 'LOCATE',
-    icon: '📏',
     title: 'Letakkan pada garis bilangan',
-    npc: 'Letakkan ³⁄₅ dan 0,6 pada garis bilangan! Apakah keduanya berada pada posisi yang sama?',
+    npc: 'Letakkan ³⁄₅ dan 0,6 pada garis bilangan! Apakah posisinya sama?',
     ins: 'Geser kedua penanda sampai tepat pada angkanya.',
     hint: 'Geser penanda atau slider',
   },
   {
     id: 'S04',
     tag: 'TRANSFORM',
-    icon: '🔄',
     title: 'Mengubah bentuk, nilai tetap',
-    npc: 'Perhatikan! Satu kuantitas yang sama ditampilkan dalam berbagai bentuk. Menurutmu, apa yang berubah dan apa yang tetap?',
+    npc: 'Satu kuantitas ditampilkan dalam berbagai bentuk. Apa yang berubah dan apa yang tetap?',
     ins: 'Pilih jawaban untuk kedua pertanyaan.',
     hint: 'Pilih dari menu',
   },
   {
     id: 'S05',
     tag: 'REFLECT',
-    icon: '✨',
     title: 'Refleksi misi 1',
-    npc: 'Sekarang, refleksikan apa yang kamu pelajari dari Misi 1 ini!',
-    ins: 'Tuliskan jawabanmu dengan kata-katamu sendiri (minimal beberapa kata).',
+    npc: 'Refleksikan apa yang kamu pelajari dari Misi 1 ini!',
+    ins: 'Tuliskan jawabanmu secara singkat dengan kata-katamu sendiri.',
     hint: 'Ketik jawabanmu',
   },
 ] as const;
@@ -329,15 +324,15 @@ export function E03M01Mission({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-teal-200 bg-gradient-to-b from-teal-50 via-cyan-50 to-white p-6 text-center shadow-xs">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-500 text-3xl text-white shadow-md">
-            🎉
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-teal-200 bg-gradient-to-b from-teal-50 via-cyan-50 to-white p-4 text-center shadow-xs">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-500 text-white shadow-md">
+            <Gem className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">Misi 1 Selesai!</h3>
-          <p className="max-w-md text-sm text-slate-700">
-            Kamu menemukan bahwa pecahan, desimal, dan model visual dapat menunjukkan kuantitas yang sama.
+          <h3 className="font-display text-xl font-extrabold text-slate-900">Misi 1 Selesai!</h3>
+          <p className="max-w-md text-xs text-slate-700 sm:text-sm">
+            Pecahan, desimal, dan model visual dapat menunjukkan kuantitas yang sama.
           </p>
-          <div className="rounded-2xl border border-teal-200 bg-white px-5 py-2.5 font-display text-lg font-extrabold text-teal-800">
+          <div className="rounded-xl border border-teal-200 bg-white px-4 py-1.5 font-display text-base font-extrabold text-teal-800">
             Skor: {score} / 100
           </div>
         </div>
@@ -347,23 +342,23 @@ export function E03M01Mission({
     if (sceneIndex === 0) {
       const options = [
         { key: 'a', content: <StackedFrac n={1} d={2} /> },
-        { key: 'b', content: <span className="font-display text-2xl font-extrabold">0,5</span> },
-        { key: 'c', content: <span className="font-display text-2xl font-extrabold">0,2</span> },
+        { key: 'b', content: <span className="font-display text-xl font-extrabold">0,5</span> },
+        { key: 'c', content: <span className="font-display text-xl font-extrabold">0,2</span> },
         { key: 'd', content: <StackedFrac n={2} d={3} /> },
       ];
       return (
         <div
-          className={`flex flex-col items-center gap-4 rounded-2xl border p-4 transition-all sm:p-6 ${
+          className={`flex flex-col items-center gap-3 rounded-2xl border p-3 transition-all sm:p-4 ${
             mode === 'next'
               ? 'border-emerald-300 bg-emerald-50/70 shadow-sm'
               : 'border-cyan-200 bg-gradient-to-b from-cyan-50/80 to-teal-50/60'
           }`}
         >
-          <p className="font-display text-sm font-extrabold text-slate-800 sm:text-base">
+          <p className="font-display text-xs font-extrabold text-slate-800 sm:text-sm">
             Perhatikan gambar berikut!
           </p>
           <VisualBarModel n={1} d={2} />
-          <div className="grid w-full max-w-md grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid w-full max-w-md grid-cols-4 gap-2 sm:gap-3">
             {options.map((opt) => {
               const picked = s01Sel.has(opt.key);
               return (
@@ -380,7 +375,7 @@ export function E03M01Mission({
                     setS01Sel(next);
                     setFeedback(null);
                   }}
-                  className={`flex min-h-[76px] items-center justify-center rounded-2xl border-2 p-3 transition-all ${
+                  className={`flex min-h-[58px] items-center justify-center rounded-xl border-2 p-2 transition-all ${
                     picked
                       ? 'border-teal-600 bg-teal-50 text-teal-900 ring-2 ring-teal-200 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-teal-300'
@@ -423,18 +418,18 @@ export function E03M01Mission({
 
       return (
         <div
-          className={`flex flex-col gap-4 rounded-2xl border p-4 sm:p-6 ${
+          className={`flex flex-col gap-2.5 rounded-2xl border p-3 sm:p-4 ${
             mode === 'next'
               ? 'border-emerald-300 bg-emerald-50/70'
               : 'border-cyan-200 bg-gradient-to-b from-cyan-50/80 to-teal-50/60'
           }`}
         >
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
+          <p className="text-center font-display text-xs font-extrabold text-slate-800 sm:text-sm">
             Pasangkan pecahan dan desimal yang ekuivalen!
           </p>
-          <div className="grid grid-cols-2 gap-3 sm:gap-5">
-            <div className="flex flex-col gap-2.5">
-              <p className="text-center text-xs font-extrabold text-teal-800 uppercase">Pecahan</p>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-center text-[11px] font-extrabold text-teal-800 uppercase">Pecahan</p>
               {fracs.map((f) => {
                 const [n, d] = f.split('/');
                 const matched = s02Done.has(f);
@@ -449,7 +444,7 @@ export function E03M01Mission({
                       setS02CurrentFrac(f);
                       setFeedback(null);
                     }}
-                    className={`flex min-h-[68px] items-center justify-center gap-2 rounded-2xl border-2 px-3 py-2 transition-all ${
+                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 px-2.5 py-1.5 transition-all ${
                       matched
                         ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
                         : selected
@@ -458,14 +453,14 @@ export function E03M01Mission({
                     }`}
                   >
                     <StackedFrac n={n} d={d} size="sm" />
-                    {matched && <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />}
+                    {matched && <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />}
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex flex-col gap-2.5">
-              <p className="text-center text-xs font-extrabold text-sky-800 uppercase">Desimal</p>
+            <div className="flex flex-col gap-1.5">
+              <p className="text-center text-[11px] font-extrabold text-sky-800 uppercase">Desimal</p>
               {decs.map((dec) => {
                 const matched = Array.from(s02Done).some((f) => S02_PAIRS[f] === dec);
                 return (
@@ -474,7 +469,7 @@ export function E03M01Mission({
                     type="button"
                     disabled={matched || mode === 'next'}
                     onClick={() => handlePickDec(dec)}
-                    className={`flex min-h-[68px] items-center justify-center gap-2 rounded-2xl border-2 px-3 py-2 font-display text-xl font-extrabold transition-all ${
+                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 px-2.5 py-1.5 font-display text-lg font-extrabold transition-all ${
                       matched
                         ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
                         : s02CurrentFrac
@@ -483,7 +478,7 @@ export function E03M01Mission({
                     }`}
                   >
                     <span>{dec}</span>
-                    {matched && <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />}
+                    {matched && <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />}
                   </button>
                 );
               })}
@@ -496,19 +491,18 @@ export function E03M01Mission({
     if (sceneIndex === 2) {
       return (
         <div
-          className={`flex flex-col gap-5 rounded-2xl border p-4 sm:p-6 ${
+          className={`flex flex-col gap-3 rounded-2xl border p-3 sm:p-4 ${
             mode === 'next'
               ? 'border-emerald-300 bg-emerald-50/70'
               : 'border-cyan-200 bg-gradient-to-b from-cyan-50/80 to-teal-50/60'
           }`}
         >
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
+          <p className="text-center font-display text-xs font-extrabold text-slate-800 sm:text-sm">
             Tempatkan ³⁄₅ dan 0,6 pada garis bilangan!
           </p>
 
-          {/* Interactive Number Line */}
-          <div className="rounded-2xl border border-teal-200 bg-white px-5 py-8 shadow-xs">
-            <div ref={trackRef} className="relative h-14 w-full touch-none select-none">
+          <div className="rounded-xl border border-teal-200 bg-white px-4 py-6 shadow-xs">
+            <div ref={trackRef} className="relative h-11 w-full touch-none select-none">
               <div className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-slate-300" />
               {Array.from({ length: 11 }, (_, k) => (
                 <div
@@ -516,14 +510,13 @@ export function E03M01Mission({
                   className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2"
                   style={{ left: `${k * 10}%` }}
                 >
-                  <div className="mx-auto h-3.5 w-0.5 bg-slate-500" />
-                  <span className="mt-2 block text-[10px] font-bold text-slate-600">
+                  <div className="mx-auto h-3 w-0.5 bg-slate-500" />
+                  <span className="mt-1.5 block text-[10px] font-bold text-slate-600">
                     {(k / 10).toString().replace('.', ',')}
                   </span>
                 </div>
               ))}
 
-              {/* Marker 3/5 */}
               <button
                 type="button"
                 disabled={mode === 'next'}
@@ -533,12 +526,11 @@ export function E03M01Mission({
                 onPointerCancel={handleMarkerPointerUp}
                 style={{ left: `${posFrac * 10}%`, touchAction: 'none' }}
                 aria-label="Penanda 3/5 pada garis bilangan"
-                className="touch-none select-none absolute -top-4 -translate-x-1/2 cursor-grab rounded-xl border-2 border-violet-600 bg-violet-600 px-3 py-1.5 font-display text-xs font-extrabold text-white shadow-md active:cursor-grabbing"
+                className="touch-none select-none absolute -top-4 -translate-x-1/2 cursor-grab rounded-lg border-2 border-violet-600 bg-violet-600 px-2.5 py-1 font-display text-[11px] font-extrabold text-white shadow-md active:cursor-grabbing"
               >
                 ³⁄₅
               </button>
 
-              {/* Marker 0,6 */}
               <button
                 type="button"
                 disabled={mode === 'next'}
@@ -548,16 +540,15 @@ export function E03M01Mission({
                 onPointerCancel={handleMarkerPointerUp}
                 style={{ left: `${posDec * 10}%`, touchAction: 'none' }}
                 aria-label="Penanda 0,6 pada garis bilangan"
-                className="touch-none select-none absolute -bottom-4 -translate-x-1/2 cursor-grab rounded-xl border-2 border-teal-600 bg-teal-600 px-3 py-1.5 font-display text-xs font-extrabold text-white shadow-md active:cursor-grabbing"
+                className="touch-none select-none absolute -bottom-4 -translate-x-1/2 cursor-grab rounded-lg border-2 border-teal-600 bg-teal-600 px-2.5 py-1 font-display text-[11px] font-extrabold text-white shadow-md active:cursor-grabbing"
               >
                 0,6
               </button>
             </div>
           </div>
 
-          {/* Sliders */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="flex flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-3 text-xs font-extrabold text-violet-900">
+          <div className="grid grid-cols-2 gap-2.5">
+            <label className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2 text-xs font-extrabold text-violet-900">
               <div className="flex items-center justify-between">
                 <span>Posisi ³⁄₅</span>
                 <span className="tabular-nums">
@@ -578,7 +569,7 @@ export function E03M01Mission({
               />
             </label>
 
-            <label className="flex flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-3 text-xs font-extrabold text-teal-900">
+            <label className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2 text-xs font-extrabold text-teal-900">
               <div className="flex items-center justify-between">
                 <span>Posisi 0,6</span>
                 <span className="tabular-nums">
@@ -606,39 +597,39 @@ export function E03M01Mission({
     if (sceneIndex === 3) {
       return (
         <div
-          className={`flex flex-col gap-4 rounded-2xl border p-4 sm:p-6 ${
+          className={`flex flex-col gap-3 rounded-2xl border p-3 sm:p-4 ${
             mode === 'next'
               ? 'border-emerald-300 bg-emerald-50/70'
               : 'border-cyan-200 bg-gradient-to-b from-cyan-50/80 to-teal-50/60'
           }`}
         >
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
+          <p className="text-center font-display text-xs font-extrabold text-slate-800 sm:text-sm">
             Amati perubahan representasi berikut!
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-teal-200 bg-white p-4 shadow-xs">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-xl border border-teal-200 bg-white p-3 shadow-xs">
             <div className="grid grid-cols-2 gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
               {[1, 1, 1, 0].map((filled, idx) => (
                 <span
                   key={idx}
-                  className={`h-6 w-6 rounded ${
+                  className={`h-5 w-5 rounded ${
                     filled ? 'bg-teal-500' : 'bg-slate-200'
                   }`}
                 />
               ))}
             </div>
-            <span className="font-bold text-slate-400">→</span>
-            <StackedFrac n={3} d={4} />
-            <span className="font-bold text-slate-400">→</span>
-            <span className="font-display text-2xl font-extrabold text-slate-900">0,75</span>
-            <span className="font-bold text-slate-400">→</span>
-            <div className="w-36">
+            <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            <StackedFrac n={3} d={4} size="sm" />
+            <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            <span className="font-display text-xl font-extrabold text-slate-900">0,75</span>
+            <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            <div className="w-28">
               <VisualBarModel n={3} d={4} />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="flex flex-col gap-1.5 text-xs font-bold text-slate-700">
+          <div className="grid grid-cols-2 gap-2.5">
+            <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
               <span>Apa yang berubah?</span>
               <select
                 disabled={mode === 'next'}
@@ -648,7 +639,7 @@ export function E03M01Mission({
                   setQ1(e.target.value);
                   setFeedback(null);
                 }}
-                className="min-h-[46px] rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-900 focus:border-teal-500 focus:outline-none"
+                className="min-h-[40px] rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-900 focus:border-teal-500 focus:outline-none sm:text-sm"
               >
                 <option value="">– pilih –</option>
                 <option value="bentuk">Bentuk / cara menulis</option>
@@ -656,7 +647,7 @@ export function E03M01Mission({
               </select>
             </label>
 
-            <label className="flex flex-col gap-1.5 text-xs font-bold text-slate-700">
+            <label className="flex flex-col gap-1 text-xs font-bold text-slate-700">
               <span>Apa yang tetap?</span>
               <select
                 disabled={mode === 'next'}
@@ -666,7 +657,7 @@ export function E03M01Mission({
                   setQ2(e.target.value);
                   setFeedback(null);
                 }}
-                className="min-h-[46px] rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-900 focus:border-teal-500 focus:outline-none"
+                className="min-h-[40px] rounded-xl border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-900 focus:border-teal-500 focus:outline-none sm:text-sm"
               >
                 <option value="">– pilih –</option>
                 <option value="bentuk">Bentuk / cara menulis</option>
@@ -681,17 +672,17 @@ export function E03M01Mission({
     // S05
     return (
       <div
-        className={`flex flex-col gap-3 rounded-2xl border p-4 sm:p-6 ${
+        className={`flex flex-col gap-2.5 rounded-2xl border p-3 sm:p-4 ${
           mode === 'next'
             ? 'border-emerald-300 bg-emerald-50/70'
             : 'border-cyan-200 bg-gradient-to-b from-cyan-50/80 to-teal-50/60'
         }`}
       >
-        <p className="font-display text-sm font-extrabold text-slate-800 sm:text-base">
+        <p className="font-display text-xs font-extrabold text-slate-800 sm:text-sm">
           Mari refleksikan pengalamanmu!
         </p>
         <textarea
-          rows={3}
+          rows={2}
           disabled={mode === 'next'}
           value={r1}
           onChange={(e) => {
@@ -699,10 +690,10 @@ export function E03M01Mission({
             setFeedback(null);
           }}
           placeholder="1. Bagaimana dua bentuk bilangan yang berbeda bisa menunjukkan nilai yang sama?"
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none sm:text-sm"
         />
         <textarea
-          rows={3}
+          rows={2}
           disabled={mode === 'next'}
           value={r2}
           onChange={(e) => {
@@ -710,7 +701,7 @@ export function E03M01Mission({
             setFeedback(null);
           }}
           placeholder="2. Representasi mana yang paling membantumu memahami kuantitas? Mengapa?"
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-500 focus:outline-none"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-teal-500 focus:outline-none sm:text-sm"
         />
       </div>
     );
@@ -720,15 +711,12 @@ export function E03M01Mission({
     <MissionShell
       missionBadge="EPISODE 3 • MISI 1"
       missionTitle="Danau Cermin Kristal"
-      missionSubtitle="Mengenali bahwa pecahan, desimal, dan model visual dapat merepresentasikan kuantitas yang sama."
       stageLabel={scene.tag}
       stageTip={scene.hint}
-      stageFooter="💎 Kristal menyala saat jawabanmu benar · Gunakan sentuh layar"
       sceneLabel={`ADEGAN ${scene.id}`}
       progressLabel={`${sceneIndex + 1} dari ${SCENES.length}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
-      kicker={`SKOR SAAT INI: ${score} / 100`}
+      kicker={`SKOR: ${score} / 100`}
       title={finished ? 'Misi 1 Selesai!' : scene.title}
       description={
         finished
@@ -751,20 +739,12 @@ export function E03M01Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton={finished}
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {!finished && (
-            <NpcDialogCard avatar="💎" speaker="Penjaga Danau" text={scene.npc} />
+            <NpcDialogCard speaker="Penjaga Danau" text={scene.npc} />
           )}
-          <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-extrabold text-amber-900">
-            <span className="inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-              Skor Misi
-            </span>
-            <span className="tabular-nums">{score} / 100</span>
-          </div>
           <DidacticalGatePanel
             title="Didactical Gate – Representation Equivalence"
             items={GATE_ITEMS}

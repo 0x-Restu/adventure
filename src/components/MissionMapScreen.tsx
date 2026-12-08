@@ -302,7 +302,7 @@ export function MissionMapScreen({
 
       {activeMission && activeState && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-3 backdrop-blur-xs sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="mission-preview-title"
@@ -313,9 +313,7 @@ export function MissionMapScreen({
             }
           }}
         >
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-6 shadow-xl sm:rounded-3xl safe-pb">
-            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-slate-200 sm:hidden" />
-
+          <div className="w-full max-w-lg rounded-3xl bg-white p-4 shadow-xl sm:p-5">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold tracking-wider text-sky-700 uppercase">
@@ -323,7 +321,7 @@ export function MissionMapScreen({
                 </p>
                 <h3
                   id="mission-preview-title"
-                  className="font-display mt-1 text-xl font-extrabold text-slate-900"
+                  className="font-display mt-0.5 text-lg font-extrabold text-slate-900"
                 >
                   {activeMission.title}
                 </h3>
@@ -336,61 +334,43 @@ export function MissionMapScreen({
                   setActiveMission(null);
                 }}
                 aria-label="Tutup pratinjau misi"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <p className="mt-3 text-sm leading-relaxed text-slate-700">
+            <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
               {activeMission.focus}
             </p>
 
-            <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-950">
-              <p className="font-semibold">
-                {activeMission.isReflection
-                  ? 'Ruang Refleksi · Mode Audio Tenang Aktif'
-                  : `${episode.code} · ${activeMission.label}`}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-amber-900/90">
-                {activeMission.isReflection
-                  ? 'Saat membuka Ruang Refleksi, musik latar otomatis beralih ke tema tenang (calm) tanpa terputus.'
-                  : 'Selesaikan setiap langkah tantangan pada misi ini untuk membuka tahapan berikutnya.'}
-              </p>
-            </div>
+            <div className="mt-4 flex flex-col gap-2 border-t border-slate-200 pt-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => {
+                  play('wrong');
+                  onSimulateWrongAttempt(episode.id, activeMission.id);
+                }}
+                className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 text-xs font-bold text-rose-800 transition-colors hover:bg-rose-100 active:scale-[0.98]"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Catat Salah</span>
+              </button>
 
-            <div className="mt-5 border-t border-slate-200 pt-4">
-              <p className="text-xs font-semibold text-slate-500">
-                Pencatatan Progres &amp; Pembukaan Peta:
-              </p>
-              <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={() => {
-                    play('wrong');
-                    onSimulateWrongAttempt(episode.id, activeMission.id);
-                  }}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 text-xs font-bold text-rose-800 transition-colors hover:bg-rose-100 active:scale-[0.98]"
-                >
-                  <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Catat Percobaan Salah</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    play('complete');
-                    onSimulateComplete(episode.id, activeMission.id);
-                    setActiveMission(null);
-                  }}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white transition-colors hover:bg-emerald-700 active:scale-[0.98]"
-                >
-                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>
-                    {activeState.completed ? 'Perbarui Selesai (100)' : 'Tandai Selesai (Skor 100)'}
-                  </span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  play('complete');
+                  onSimulateComplete(episode.id, activeMission.id);
+                  setActiveMission(null);
+                }}
+                className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white transition-colors hover:bg-emerald-700 active:scale-[0.98]"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {activeState.completed ? 'Perbarui Selesai (100)' : 'Tandai Selesai (100)'}
+                </span>
+              </button>
             </div>
           </div>
         </div>

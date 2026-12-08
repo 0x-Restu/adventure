@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check } from 'lucide-react';
+import { CakeSlice, Check, ShoppingBasket, Wheat } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from './MissionShell';
@@ -274,13 +274,13 @@ export function E01M04Mission({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-6 text-center">
-          <span className="text-4xl" aria-hidden="true">🌾</span>
-          <h4 className="font-display mt-2 text-xl font-extrabold text-slate-900">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-5 text-center">
+          <Wheat className="h-9 w-9 text-amber-600" aria-hidden="true" />
+          <h4 className="font-display mt-2 text-lg font-extrabold text-slate-900">
             Kue Festival Panen Siap Dibuat!
           </h4>
           <p className="tabular-nums mt-1 text-sm font-bold text-emerald-800">
-            3/5 × 120 kg = 72 kg → 2/3 × 72 kg = 48 kg
+            3/5 × 120 kg = 72 kg, lalu 2/3 × 72 kg = 48 kg
           </p>
         </div>
       );
@@ -288,25 +288,25 @@ export function E01M04Mission({
 
     if (scene.id === 'S17' && scene.variant === 'A') {
       return (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-center">
-            <span className="text-2xl" aria-hidden="true">🌾</span>
-            <p className="mt-1 text-xs font-bold text-amber-800 uppercase">Seluruh Beras</p>
-            <p className="tabular-nums font-display mt-1 text-2xl font-extrabold text-slate-900">
+        <div className="grid grid-cols-3 gap-2">
+          <div className="flex flex-col items-center rounded-2xl border border-amber-200 bg-amber-50/70 p-3 text-center">
+            <Wheat className="h-6 w-6 text-amber-700" aria-hidden="true" />
+            <p className="mt-1 text-[11px] font-bold text-amber-800 uppercase">Seluruh Beras</p>
+            <p className="tabular-nums font-display mt-1 text-lg font-extrabold text-slate-900 sm:text-xl">
               120 kg
             </p>
           </div>
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-center">
-            <span className="text-2xl" aria-hidden="true">🧺</span>
-            <p className="mt-1 text-xs font-bold text-sky-800 uppercase">Tahap Pertama</p>
-            <p className="tabular-nums font-display mt-1 text-xl font-extrabold text-slate-900">
+          <div className="flex flex-col items-center rounded-2xl border border-sky-200 bg-sky-50/70 p-3 text-center">
+            <ShoppingBasket className="h-6 w-6 text-sky-700" aria-hidden="true" />
+            <p className="mt-1 text-[11px] font-bold text-sky-800 uppercase">Tahap Pertama</p>
+            <p className="tabular-nums font-display mt-1 text-base font-extrabold text-slate-900 sm:text-lg">
               3/5 dari 120 kg
             </p>
           </div>
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/70 p-4 text-center">
-            <span className="text-2xl" aria-hidden="true">🍰</span>
-            <p className="mt-1 text-xs font-bold text-violet-800 uppercase">Untuk Kue</p>
-            <p className="tabular-nums font-display mt-1 text-xl font-extrabold text-slate-900">
+          <div className="flex flex-col items-center rounded-2xl border border-violet-200 bg-violet-50/70 p-3 text-center">
+            <CakeSlice className="h-6 w-6 text-violet-700" aria-hidden="true" />
+            <p className="mt-1 text-[11px] font-bold text-violet-800 uppercase">Untuk Kue</p>
+            <p className="tabular-nums font-display mt-1 text-base font-extrabold text-slate-900 sm:text-lg">
               2/3 dari tahap 1
             </p>
           </div>
@@ -391,7 +391,7 @@ export function E01M04Mission({
                   onClick={() => toggleGridCell(index)}
                   aria-label={`Petak baris ${row + 1}, kolom ${col + 1}`}
                   aria-pressed={isPicked}
-                  className={`flex min-h-[48px] items-center justify-center rounded-xl border-2 font-bold transition-all ${
+                  className={`flex min-h-[38px] items-center justify-center rounded-xl border-2 font-bold transition-all sm:min-h-[46px] ${
                     locked && isTargetGuide
                       ? 'border-emerald-600 bg-emerald-500 text-white'
                       : isPicked
@@ -513,13 +513,13 @@ export function E01M04Mission({
         </label>
         <textarea
           id={`m4-${scene.fieldKey}`}
-          rows={4}
+          rows={2}
           maxLength={500}
           disabled={locked}
           value={answers[scene.fieldKey] || ''}
           onChange={(e) => setAnswers((prev) => ({ ...prev, [scene.fieldKey]: e.target.value }))}
-          placeholder="Tuliskan penjelasan dan langkah perhitunganmu di sini…"
-          className="w-full rounded-xl border border-amber-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+          placeholder="Tuliskan penjelasan dan langkah perhitunganmu di sini..."
+          className="w-full rounded-xl border border-amber-300 bg-white p-2.5 text-xs text-slate-900 outline-none focus:border-sky-500 sm:text-sm"
         />
 
         {scene.type === 'reflection' && (
@@ -578,14 +578,11 @@ export function E01M04Mission({
     <MissionShell
       missionBadge="EPISODE 1 · MISI 4"
       missionTitle="Village Harvest Festival"
-      missionSubtitle="Gunakan pecahan untuk membantu warga menentukan jumlah beras untuk kue festival."
       stageLabel="VILLAGE HARVEST FESTIVAL"
-      stageTip={finished ? 'Misi berhasil diselesaikan' : scene.prompt}
-      stageFooter="Model visual dan jumlah beras"
+      stageTip={finished ? 'Selesai' : scene.prompt}
       sceneLabel={`${scene.id} · ${scene.label}`}
       progressLabel={finished ? 'Selesai' : `${sceneIndex + 1} dari ${SCENES.length}`}
       progressPercent={finished ? 100 : ((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={finished ? '🏆' : scene.id === 'S20' ? '🌟' : scene.id === 'S17' ? '🔎' : '🧩'}
       kicker={finished ? 'MISI SELESAI' : `MISI 4 · ${scene.id} ${scene.variant}`}
       title={finished ? 'Pahlawan panen desa!' : scene.title}
       description={
@@ -600,38 +597,22 @@ export function E01M04Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton={finished}
-      tinyNote={
-        finished
-          ? 'Kembali ke peta untuk memilih misi lainnya.'
-          : locked
-            ? 'Jawaban tersimpan. Lanjutkan jika sudah siap.'
-            : 'Kamu bisa mencoba kembali jika jawaban belum tepat.'
-      }
       stageContent={renderStage()}
       panelExtras={
         scene.type !== 'observe' && !finished ? (
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-xs">
             <div className="flex items-center justify-between font-bold text-slate-700">
-              <span>{scene.type === 'grid' ? 'Petak irisan dipilih' : 'Jawaban'}</span>
+              <span>{scene.type === 'grid' ? 'Petak dipilih' : 'Status'}</span>
               <span className="tabular-nums">
                 {scene.type === 'grid'
                   ? `${selectedCells.size} / ${GRID_CORRECT.length}`
                   : scene.type === 'choice'
                     ? scene.choices.find((c) => c.value === selectedChoice)?.label || 'Belum dipilih'
                     : locked
-                      ? '✓'
-                      : ''}
+                      ? 'Tersimpan'
+                      : 'Menunggu'}
               </span>
             </div>
-            <p className="mt-1 text-slate-600">
-              {locked
-                ? 'Jawaban tepat. Lanjutkan ke tahap berikutnya.'
-                : scene.type === 'choice'
-                  ? 'Pilih jawaban pada gambar.'
-                  : scene.type === 'grid'
-                    ? 'Pilih enam petak yang merupakan irisan kedua pecahan.'
-                    : 'Tuliskan jawaban singkat pada kolom di atas.'}
-            </p>
           </div>
         ) : null
       }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Award, Scale, Sparkles } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -17,10 +17,8 @@ const SCENES = [
     id: 'E5-S06',
     tag: 'JUDGE',
     speaker: 'Penjaga Penalaran',
-    avatar: '⚖️',
-    icon: '🔍',
     title: 'Apakah satu contoh cukup?',
-    say: 'Perhatikan pernyataan berikut! Apakah satu contoh sudah cukup untuk menjelaskan bahwa pernyataan tersebut berlaku?',
+    say: 'Apakah satu contoh cukup untuk menjelaskan bahwa pernyataan tersebut berlaku?',
     ins: 'Nilai kecukupan contoh, lalu pilih alasannya.',
     hint: 'Nilai & beri alasan',
   },
@@ -28,21 +26,17 @@ const SCENES = [
     id: 'E5-S07',
     tag: 'BUILD',
     speaker: 'Penjaga Penalaran',
-    avatar: '⚖️',
-    icon: '🧱',
     title: 'Bangun buktinya',
-    say: 'Susunlah alasanmu yang lengkap dengan melengkapi Claim — Evidence — Reason.',
-    ins: 'Pilih satu klaim, satu bukti, dan satu alasan, serta jenis representasinya.',
+    say: 'Susun alasanmu yang lengkap dengan melengkapi Claim — Evidence — Reason.',
+    ins: 'Pilih satu klaim, bukti, alasan, dan jenis representasinya.',
     hint: 'Claim · Evidence · Reason',
   },
   {
     id: 'E5-S08',
     tag: 'COMPARE',
     speaker: 'Penjaga Penalaran',
-    avatar: '⚖️',
-    icon: '🏅',
     title: 'Pilih alasan terkuat',
-    say: 'Di bawah ini ada tiga alasan untuk pernyataan yang sama. Manakah yang paling kuat? Jelaskan alasannya!',
+    say: 'Ada tiga alasan untuk pernyataan yang sama. Manakah yang paling kuat?',
     ins: 'Pilih satu alasan terkuat dan jelaskan pilihanmu.',
     hint: 'Pilih alasan terkuat',
   },
@@ -50,10 +44,8 @@ const SCENES = [
     id: 'E5-S09',
     tag: 'DEFEND',
     speaker: 'Dewan Penalaran',
-    avatar: '🏛️',
-    icon: '🛡️',
     title: 'Pertahankan alasanmu',
-    say: 'Sekarang, yakinkan Dewan Penalaran! Jelaskan mengapa alasanmu berlaku juga jika angkanya berbeda, misalnya a/b × ½.',
+    say: 'Jelaskan mengapa alasanmu berlaku juga jika angkanya berbeda, misalnya a/b × ½.',
     ins: 'Lengkapi bentuk umum, lalu pilih semua alasan yang berlaku umum.',
     hint: 'Bentuk umum',
   },
@@ -61,8 +53,6 @@ const SCENES = [
     id: 'E5-S10',
     tag: 'REFLECT',
     speaker: 'Sage Penalaran',
-    avatar: '🧙',
-    icon: '✨',
     title: 'Refleksi misi 2',
     say: 'Mari refleksikan pembelajaranmu di Misi 2!',
     ins: 'Tulis jawabanmu dengan kata-katamu sendiri.',
@@ -366,17 +356,20 @@ export function E05M02Mission({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50 p-6 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-3xl shadow-xs">
-            ⚖️
+        <div className="flex flex-col items-center gap-2.5 rounded-2xl border border-orange-200 bg-gradient-to-br from-orange-50 via-white to-amber-50 p-4 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700 shadow-xs">
+            <Scale className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">Misi 2 Selesai!</h3>
-          <p className="max-w-lg text-sm leading-relaxed text-slate-700">
+          <h3 className="font-display text-xl font-extrabold text-slate-900">Misi 2 Selesai</h3>
+          <p className="max-w-lg text-xs leading-relaxed text-slate-700">
             Kamu membedakan contoh dan bukti, menyusun klaim–bukti–alasan, memilih alasan terkuat,
             dan mempertahankannya untuk kasus umum.
           </p>
-          <p className="text-sm font-extrabold text-orange-800">🏅 Evidence Seal diperoleh!</p>
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-orange-300 bg-white px-5 py-2.5 text-base font-extrabold text-orange-800 shadow-xs">
+          <p className="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-800">
+            <Award className="h-4 w-4 text-orange-600" aria-hidden="true" />
+            <span>Evidence Seal diperoleh</span>
+          </p>
+          <div className="inline-flex items-center gap-2 rounded-xl border border-orange-300 bg-white px-4 py-1.5 text-sm font-extrabold text-orange-800 shadow-xs">
             <Sparkles className="h-4 w-4 text-orange-600" aria-hidden="true" />
             <span>Skor: {score} / 100</span>
           </div>
@@ -386,17 +379,17 @@ export function E05M02Mission({
 
     if (scene.id === 'E5-S06') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/75 p-4 text-sm text-slate-800">
+        <div className="flex flex-col gap-2.5">
+          <div className="rounded-xl border border-orange-200 bg-orange-50/75 px-3 py-2 text-xs text-slate-800">
             <p>
               <strong>Pernyataan:</strong> “Hasil perkalian ¾ × ½ lebih kecil daripada ¾.”
             </p>
-            <p className="mt-1">
+            <p className="mt-0.5">
               <strong>Contoh:</strong> ¾ × ½ = 3/8
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-2">
             {[
               { k: 'a', label: 'Tidak cukup' },
               { k: 'b', label: 'Cukup' },
@@ -413,7 +406,7 @@ export function E05M02Mission({
                     setS06D(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-sm font-extrabold transition-all ${
+                  className={`min-h-[38px] rounded-xl border-2 px-2 py-1.5 text-xs font-extrabold transition-all ${
                     selected
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -425,8 +418,8 @@ export function E05M02Mission({
             })}
           </div>
 
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">Alasan</p>
+          <div className="flex flex-col gap-1.5">
+            <p className="text-[11px] font-extrabold tracking-wide text-slate-600 uppercase">Alasan</p>
             {[
               {
                 k: 'a',
@@ -446,7 +439,7 @@ export function E05M02Mission({
                     setS06W(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -463,12 +456,12 @@ export function E05M02Mission({
 
     if (scene.id === 'E5-S07') {
       return (
-        <div className="flex flex-col gap-3.5">
+        <div className="flex flex-col gap-2">
           <div>
-            <p className="mb-1.5 text-xs font-extrabold tracking-wide text-slate-700 uppercase">
+            <p className="mb-1 text-[11px] font-extrabold tracking-wide text-slate-700 uppercase">
               Claim (klaim)
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-2 gap-1.5">
               {[
                 { k: 'a', label: 'Hasil ¾ × ½ lebih kecil dari ¾.' },
                 { k: 'b', label: 'Hasil ¾ × ½ lebih besar dari ¾.' },
@@ -482,7 +475,7 @@ export function E05M02Mission({
                     setS07C(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[46px] rounded-2xl border-2 px-4 py-2 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[34px] rounded-xl border-2 px-2.5 py-1 text-left text-[11px] font-bold transition-all ${
                     s07C === item.k
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -495,12 +488,12 @@ export function E05M02Mission({
           </div>
 
           <div>
-            <p className="mb-1.5 text-xs font-extrabold tracking-wide text-slate-700 uppercase">
+            <p className="mb-1 text-[11px] font-extrabold tracking-wide text-slate-700 uppercase">
               Evidence (bukti)
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-2 gap-1.5">
               {[
-                { k: 'a', label: 'Model area: ½ dari ¾ adalah 3/8, dan 3/8 < 6/8 (= ¾).' },
+                { k: 'a', label: 'Model area: ½ dari ¾ adalah 3/8 < 6/8 (= ¾).' },
                 { k: 'b', label: 'Saya merasa hasilnya lebih kecil.' },
               ].map((item) => (
                 <button
@@ -512,7 +505,7 @@ export function E05M02Mission({
                     setS07E(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[46px] rounded-2xl border-2 px-4 py-2 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[34px] rounded-xl border-2 px-2.5 py-1 text-left text-[11px] font-bold transition-all ${
                     s07E === item.k
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -525,15 +518,14 @@ export function E05M02Mission({
           </div>
 
           <div>
-            <p className="mb-1.5 text-xs font-extrabold tracking-wide text-slate-700 uppercase">
+            <p className="mb-1 text-[11px] font-extrabold tracking-wide text-slate-700 uppercase">
               Reason (alasan)
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-2 gap-1.5">
               {[
                 {
                   k: 'a',
-                  label:
-                    'Karena ½ berarti mengambil setengah dari ¾, jadi hasilnya pasti lebih kecil dari ¾.',
+                  label: '½ berarti mengambil setengah ¾, jadi lebih kecil dari ¾.',
                 },
                 { k: 'b', label: 'Karena angkanya lebih kecil.' },
               ].map((item) => (
@@ -546,7 +538,7 @@ export function E05M02Mission({
                     setS07R(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[46px] rounded-2xl border-2 px-4 py-2 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[34px] rounded-xl border-2 px-2.5 py-1 text-left text-[11px] font-bold transition-all ${
                     s07R === item.k
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -559,10 +551,10 @@ export function E05M02Mission({
           </div>
 
           <div>
-            <p className="mb-1.5 text-xs font-extrabold tracking-wide text-slate-700 uppercase">
+            <p className="mb-1 text-[11px] font-extrabold tracking-wide text-slate-700 uppercase">
               Representasi bukti
             </p>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-1.5">
               {[
                 { k: 'a', label: 'Model area' },
                 { k: 'b', label: 'Garis bilangan' },
@@ -577,7 +569,7 @@ export function E05M02Mission({
                     setS07M(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[46px] rounded-2xl border-2 px-3 py-2 text-xs font-extrabold transition-all sm:text-sm ${
+                  className={`min-h-[34px] rounded-xl border-2 px-2 py-1 text-[11px] font-extrabold transition-all ${
                     s07M === item.k
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -594,12 +586,8 @@ export function E05M02Mission({
 
     if (scene.id === 'E5-S08') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/75 px-4 py-3 text-sm font-bold text-orange-950">
-            Tiga alasan untuk pernyataan yang sama:
-          </div>
-
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {[
               {
                 k: 'a',
@@ -624,7 +612,7 @@ export function E05M02Mission({
                   setS08J(item.k);
                   setFeedback(null);
                 }}
-                className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                className={`min-h-[36px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                   s08J === item.k
                     ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -635,34 +623,36 @@ export function E05M02Mission({
             ))}
           </div>
 
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">Alasan memilih</p>
-            {[
-              {
-                k: 'a',
-                label: 'Karena menjelaskan mengapa hasilnya lebih kecil, bukan hanya cara menghitung.',
-              },
-              { k: 'b', label: 'Karena paling pendek.' },
-              { k: 'c', label: 'Karena memuat angka paling banyak.' },
-            ].map((item) => (
-              <button
-                key={item.k}
-                type="button"
-                disabled={mode === 'next'}
-                onClick={() => {
-                  play('click');
-                  setS08W(item.k);
-                  setFeedback(null);
-                }}
-                className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
-                  s08W === item.k
-                    ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
-                    : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="flex flex-col gap-1.5">
+            <p className="text-[11px] font-extrabold tracking-wide text-slate-600 uppercase">Alasan memilih</p>
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+              {[
+                {
+                  k: 'a',
+                  label: 'Menjelaskan mengapa lebih kecil, bukan hanya cara hitung.',
+                },
+                { k: 'b', label: 'Karena paling pendek.' },
+                { k: 'c', label: 'Karena angka paling banyak.' },
+              ].map((item) => (
+                <button
+                  key={item.k}
+                  type="button"
+                  disabled={mode === 'next'}
+                  onClick={() => {
+                    play('click');
+                    setS08W(item.k);
+                    setFeedback(null);
+                  }}
+                  className={`min-h-[36px] rounded-xl border-2 px-2.5 py-1.5 text-left text-[11px] font-bold transition-all ${
+                    s08W === item.k
+                      ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
+                      : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       );
@@ -670,21 +660,17 @@ export function E05M02Mission({
 
     if (scene.id === 'E5-S09') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-orange-200 bg-orange-50/75 px-4 py-3 text-sm font-bold text-orange-950">
-            Yakinkan Dewan Penalaran!
-          </div>
+        <div className="flex flex-col gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50/90 p-2.5">
+            <StackedFrac n="a" d="b" size="md" />
+            <span className="font-display text-xl font-extrabold">×</span>
+            <StackedFrac n={1} d={2} size="md" />
+            <span className="font-display text-xl font-extrabold text-slate-500">=</span>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/90 p-4">
-            <StackedFrac n="a" d="b" size="lg" />
-            <span className="font-display text-2xl font-extrabold">×</span>
-            <StackedFrac n={1} d={2} size="lg" />
-            <span className="font-display text-2xl font-extrabold text-slate-500">=</span>
-
-            <div className="inline-flex flex-col items-center gap-1">
-              <span className="font-display text-xl font-extrabold text-slate-900">a</span>
-              <span className="h-0.5 w-24 bg-slate-800" />
-              <div className="flex items-center gap-1.5">
+            <div className="inline-flex flex-col items-center gap-0.5">
+              <span className="font-display text-base font-extrabold text-slate-900">a</span>
+              <span className="h-0.5 w-20 bg-slate-800" />
+              <div className="flex items-center gap-1">
                 <input
                   type="text"
                   inputMode="decimal"
@@ -696,16 +682,16 @@ export function E05M02Mission({
                     setS09K(e.target.value);
                     setFeedback(null);
                   }}
-                  className="h-10 w-12 rounded-xl border-2 border-slate-300 bg-white text-center text-base font-extrabold text-slate-900 focus:border-orange-500 focus:outline-none"
+                  className="h-8 w-10 rounded-lg border-2 border-slate-300 bg-white text-center text-sm font-extrabold text-slate-900 focus:border-orange-500 focus:outline-none"
                 />
-                <span className="font-display text-lg font-extrabold text-slate-900">× b</span>
+                <span className="font-display text-sm font-extrabold text-slate-900">× b</span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {[
-              { k: 'a', label: 'Mengambil setengah dari bagian apa pun menghasilkan bagian yang lebih kecil.' },
+              { k: 'a', label: 'Mengambil setengah bagian selalu menghasilkan nilai lebih kecil.' },
               { k: 'b', label: 'Penyebut menjadi dua kali lebih besar, sehingga nilainya lebih kecil.' },
               { k: 'c', label: 'Hanya berlaku untuk ¾ × ½.' },
               { k: 'd', label: 'Berlaku untuk semua bilangan tanpa syarat.' },
@@ -726,7 +712,7 @@ export function E05M02Mission({
                       return next;
                     });
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[40px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-orange-500 bg-orange-50 text-orange-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-orange-300'
@@ -742,13 +728,9 @@ export function E05M02Mission({
     }
 
     return (
-      <div className="flex flex-col gap-3">
-        <div className="rounded-2xl border border-orange-200 bg-orange-50/75 px-4 py-3 text-sm font-bold text-orange-950">
-          Mari refleksikan pembelajaranmu!
-        </div>
-
-        <textarea
-          rows={2}
+      <div className="flex flex-col gap-2">
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r1}
           onChange={(e) => {
@@ -756,10 +738,10 @@ export function E05M02Mission({
             setFeedback(null);
           }}
           placeholder="1. Apa yang membuat suatu alasan matematika dikatakan kuat?"
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
         />
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r2}
           onChange={(e) => {
@@ -767,10 +749,10 @@ export function E05M02Mission({
             setFeedback(null);
           }}
           placeholder="2. Apa perbedaan antara contoh dan bukti?"
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
         />
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r3}
           onChange={(e) => {
@@ -778,7 +760,7 @@ export function E05M02Mission({
             setFeedback(null);
           }}
           placeholder="3. Bagaimana kamu menjelaskan alasanmu agar lebih jelas?"
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none"
         />
       </div>
     );
@@ -787,18 +769,15 @@ export function E05M02Mission({
   return (
     <MissionShell
       missionBadge="EPISODE 5 · MISI 2 · JUSTIFY"
-      missionTitle="The Hall of Mathematical Evidence · Aula Bukti Matematis"
-      missionSubtitle="Memberikan justifikasi matematis, membedakan contoh dan bukti, serta mengevaluasi kekuatan suatu alasan."
+      missionTitle="Aula Bukti Matematis"
       stageLabel={scene.tag}
       stageTip={scene.hint}
-      stageFooter="Gunakan sentuhan layar atau tetikus · Klaim perlu didukung bukti dan alasan"
       sceneLabel={`ADEGAN ${scene.id}`}
       progressLabel={`${sceneIndex + 1} dari ${SCENES.length} · Skor ${score}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
       kicker={scene.tag}
-      title={finished ? 'Misi 2 Selesai!' : scene.title}
-      description={finished ? 'Luar biasa! Dewan menerima alasanmu.' : scene.ins}
+      title={finished ? 'Misi 2 Selesai' : scene.title}
+      description={finished ? 'Dewan menerima alasanmu.' : scene.ins}
       feedback={feedback}
       actionLabel={
         finished
@@ -815,11 +794,10 @@ export function E05M02Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
-          <NpcDialogCard avatar={scene.avatar} speaker={scene.speaker} text={scene.say} />
+        <div className="flex flex-col gap-2">
+          <NpcDialogCard speaker={scene.speaker} text={scene.say} />
           <DidacticalGatePanel
             title="Didactical Gate – Justification Gate"
             items={GATE_ITEMS}

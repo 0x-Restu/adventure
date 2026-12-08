@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Square, SquareCheck, Sparkles, Star, X } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -18,12 +18,10 @@ const SCENES = [
     id: 'E6-S11',
     tag: 'OPTIONS',
     speaker: 'Pandai Besi Strategi',
-    avatar: '⚒️',
-    icon: '🧭',
     title: 'Satu tujuan, banyak strategi',
     say: 'Selamat datang di Bengkel Strategi! Satu masalah bisa ditempa dengan lebih dari satu cara. Lihat dua strategi ini.',
     sayDone: 'Dua jalan, satu tujuan. Memilih dengan alasan adalah tanda perencana yang baik.',
-    ins: 'Baca masalahnya, jelajahi Strategi A dan B dengan mengetuk kartunya, lalu pilih strategi awalmu beserta alasannya.',
+    ins: 'Jelajahi Strategi A dan B, lalu pilih strategi awal beserta alasannya.',
     stageHint: 'Jelajahi dua strategi',
     gates: [] as string[],
   },
@@ -31,38 +29,32 @@ const SCENES = [
     id: 'E6-S12',
     tag: 'PLAN',
     speaker: 'Pandai Besi Strategi',
-    avatar: '⚒️',
-    icon: '📋',
     title: 'Susun rencana strategi',
     say: 'Sebelum menghitung, susun rencana penyelesaianmu! Pandai besi yang baik merancang dulu sebelum memukul.',
     sayDone: 'Rencana yang rapi memudahkan setiap langkah. Sekarang kita tempa rencanamu.',
-    ins: 'Isi kelima bagian rencana untuk strategi yang kamu pilih di S11. Rencana ini akan dipakai di adegan berikutnya.',
-    stageHint: 'Isi formulir Rencana Strategiku',
+    ins: 'Lengkapi kelima bagian rencana sesuai strategi pilihanmu.',
+    stageHint: 'Isi Rencana Strategiku',
     gates: ['plan'],
   },
   {
     id: 'E6-S13',
     tag: 'EXECUTE',
     speaker: 'Pandai Besi Strategi',
-    avatar: '⚒️',
-    icon: '🔍',
     title: 'Laksanakan dan pantau',
     say: 'Laksanakan rencanamu dan pantau setiap langkahnya! Apakah hasil sementara masih masuk akal?',
     sayDone: 'Setiap hasil kamu periksa sebelum melangkah lagi. Begitulah strategi dijaga tetap di jalurnya.',
-    ins: 'Hitung tahap demi tahap sesuai rencanamu. Setelah tiap hitungan benar, jawab pertanyaan pemantauan sebelum lanjut.',
-    stageHint: 'Hitung, lalu periksa kewajaran',
+    ins: 'Hitung tahap demi tahap, lalu periksa kewajaran setiap hasil.',
+    stageHint: 'Hitung dan pantau',
     gates: ['execute', 'monitor'],
   },
   {
     id: 'E6-S14',
     tag: 'COMPARE',
     speaker: 'Pandai Besi Strategi',
-    avatar: '⚒️',
-    icon: '⚖️',
     title: 'Bandingkan dan tingkatkan',
     say: 'Bandingkan Strategi A dan Strategi B. Manakah yang lebih efektif untuk masalah ini? Berikan alasanmu!',
     sayDone: 'Membandingkan dengan beberapa kriteria membuat pilihanmu bisa dipertanggungjawabkan.',
-    ins: 'Isi tabel perbandingan untuk kedua strategi, lalu pilih strategi yang paling efektif dan jelaskan alasannya.',
+    ins: 'Isi tabel perbandingan, lalu pilih strategi terbaik dan alasannya.',
     stageHint: 'Isi tabel lalu pilih strategi',
     gates: ['choose'],
   },
@@ -70,12 +62,10 @@ const SCENES = [
     id: 'E6-S15',
     tag: 'REFLECT',
     speaker: 'Pandai Besi Strategi',
-    avatar: '⚒️',
-    icon: '🏅',
     title: 'Refleksi Misi 3',
     say: 'Mari refleksikan pengalamanmu di Misi 3! Tidak ada jawaban yang menghakimi.',
     sayDone: 'Terima kasih sudah merefleksikannya. Strategy Forge Emblem kini milikmu.',
-    ins: 'Jawab pertanyaan refleksi berikut dengan kata-katamu sendiri.',
+    ins: 'Jawab ketiga pertanyaan refleksi berikut sesuai pemikiranmu.',
     stageHint: 'Jawab tiga pertanyaan refleksi',
     gates: [] as string[],
   },
@@ -1076,23 +1066,27 @@ export function E06M03Mission({
     if (finished) {
       const stars = score >= 85 ? 3 : score >= 65 ? 2 : 1;
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-6 text-center">
-          <EmblemSvg lit={5} size={110} />
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">
-            Misi 3 Tuntas · Strategy Forge Emblem Didapat!
+        <div className="flex flex-col items-center gap-2.5 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-4 text-center">
+          <EmblemSvg lit={5} size={82} />
+          <h3 className="font-display text-lg font-extrabold text-slate-900 sm:text-xl">
+            Misi 3 Tuntas: Strategy Forge Emblem Didapat
           </h3>
-          <div className="text-2xl tracking-wider text-amber-500" aria-label={`${stars} dari 3 bintang`}>
-            {'★'.repeat(stars)}
-            <span className="text-slate-300">{'★'.repeat(3 - stars)}</span>
+          <div className="flex items-center gap-1" aria-label={`${stars} dari 3 bintang`}>
+            {Array.from({ length: 3 }, (_, idx) => (
+              <Star
+                key={idx}
+                className={`h-5 w-5 ${idx < stars ? 'fill-amber-400 text-amber-500' : 'text-slate-300'}`}
+                aria-hidden="true"
+              />
+            ))}
           </div>
-          <p className="max-w-lg text-sm leading-relaxed text-slate-700">
-            Kamu merencanakan, melaksanakan, memantau, dan membandingkan strategi. Itu inti
-            berpikir strategis.
+          <p className="max-w-md text-xs leading-snug text-slate-700 sm:text-sm">
+            Kamu merencanakan, melaksanakan, memantau, dan membandingkan strategi.
           </p>
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-300 bg-white px-5 py-2.5 text-base font-extrabold text-amber-900 shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-4 py-1.5 text-xs font-extrabold text-amber-900 shadow-xs sm:text-sm">
             <Sparkles className="h-4 w-4 text-amber-600" aria-hidden="true" />
             <span>
-              Skor: {score} / 100 · Strategi awal: {s11Start || 'A'} · Refleksi: {reflLevelLabel}
+              Skor: {score} / 100 · Awal: {s11Start || 'A'} · Refleksi: {reflLevelLabel}
             </span>
           </div>
         </div>
@@ -1101,149 +1095,138 @@ export function E06M03Mission({
 
     if (scene.id === 'E6-S11') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/75 p-4">
-            <p className="text-sm font-bold leading-relaxed text-slate-800">
-              Sebuah pita panjangnya 2,4 meter. Sebanyak <StackedFrac n={3} d={4} size="sm" />{' '}
-              bagian pita akan dibuat hiasan A. Sisa pita dipotong menjadi potongan 0,3 meter.
-              Berapa potongan yang diperoleh?
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5 rounded-xl border border-amber-200 bg-amber-50/75 p-2">
+            <p className="text-[11px] font-bold leading-snug text-slate-800 sm:text-xs">
+              Pita 2,4 m: <StackedFrac n={3} d={4} size="sm" /> bagian dibuat hiasan A, sisanya dipotong
+              menjadi potongan 0,3 m. Berapa potongan yang diperoleh?
             </p>
             <RibbonSvg stage={0} />
           </div>
 
-          <div>
-            <p className="mb-2 text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-              Dua strategi kemungkinan · ketuk untuk menjelajah
-            </p>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {(['A', 'B'] as const).map((k) => {
-                const s = STRAT_DATA[k];
-                const isOpen = s11Open[k];
-                return (
+          <div className="grid grid-cols-2 gap-2">
+            <div className="flex flex-col gap-1.5">
+              <div className="grid grid-cols-2 gap-1.5">
+                {(['A', 'B'] as const).map((k) => {
+                  const s = STRAT_DATA[k];
+                  const isOpen = s11Open[k];
+                  return (
+                    <button
+                      key={k}
+                      type="button"
+                      disabled={isLocked}
+                      aria-expanded={isOpen}
+                      onClick={() => {
+                        play('click');
+                        setS11Open((prev) => ({ ...prev, [k]: !prev[k] }));
+                      }}
+                      className={`flex flex-col gap-1 rounded-xl border-2 p-2 text-left transition-all ${
+                        isOpen
+                          ? 'border-amber-500 bg-amber-50/80 shadow-xs'
+                          : 'border-slate-200 bg-white hover:border-amber-300'
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <span className="flex h-6 w-8 shrink-0 items-center justify-center rounded-md bg-amber-600 font-display text-[11px] font-extrabold text-white">
+                          {s.badge}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-[11px] font-extrabold text-slate-900">{s.name}</p>
+                          <p className="truncate text-[10px] font-semibold text-slate-600">{s.sub}</p>
+                        </div>
+                      </div>
+                      {isOpen ? (
+                        <ul className="list-disc pl-3.5 text-[10px] font-semibold leading-tight text-slate-700">
+                          {s.outline.map((line) => (
+                            <li key={line}>{line}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <span className="text-[10px] font-bold text-amber-800">Ketuk ide</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <fieldset className="flex flex-col gap-1">
+                <legend className="mb-0.5 text-[11px] font-extrabold text-slate-900">
+                  Mana yang benar?
+                </legend>
+                {VALID11.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => {
+                      play('click');
+                      setS11Valid(o.id);
+                      setFeedback(null);
+                    }}
+                    className={`min-h-[28px] rounded-lg border-2 px-2 py-1 text-left text-[10px] font-bold leading-tight transition-all sm:text-[11px] ${
+                      s11Valid === o.id
+                        ? 'border-amber-500 bg-amber-50 text-amber-950'
+                        : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
+                    }`}
+                  >
+                    {o.t}
+                  </button>
+                ))}
+              </fieldset>
+            </div>
+
+            <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <p className="text-[11px] font-extrabold text-slate-900">Strategi awal & alasan</p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {(['A', 'B'] as const).map((k) => (
                   <button
                     key={k}
                     type="button"
                     disabled={isLocked}
-                    aria-expanded={isOpen}
                     onClick={() => {
                       play('click');
-                      setS11Open((prev) => ({ ...prev, [k]: !prev[k] }));
+                      setS11Start(k);
+                      setFeedback(null);
                     }}
-                    className={`flex flex-col gap-2 rounded-2xl border-2 p-3.5 text-left transition-all ${
-                      isOpen
-                        ? 'border-amber-500 bg-amber-50/80 shadow-xs'
-                        : 'border-slate-200 bg-white hover:border-amber-300'
+                    className={`flex min-h-[30px] items-center gap-1.5 rounded-lg border-2 px-2 py-1 text-left text-[11px] font-extrabold transition-all ${
+                      s11Start === k
+                        ? 'border-amber-600 bg-amber-600 text-white'
+                        : 'border-slate-200 bg-white text-slate-800 hover:border-amber-400'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-600 font-display text-sm font-extrabold text-white">
-                        {s.badge}
-                      </span>
-                      <div>
-                        <p className="text-sm font-extrabold text-slate-900">{s.name}</p>
-                        <p className="text-xs font-semibold text-slate-600">{s.sub}</p>
-                      </div>
-                    </div>
-                    {isOpen ? (
-                      <ul className="list-disc space-y-1 pl-5 text-xs font-semibold text-slate-700">
-                        {s.outline.map((line) => (
-                          <li key={line}>{line}</li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <span className="text-xs font-bold text-amber-800">
-                        Ketuk untuk melihat idenya
-                      </span>
-                    )}
+                    <span
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded text-[10px] font-extrabold ${
+                        s11Start === k ? 'bg-white text-amber-700' : 'bg-slate-900 text-white'
+                      }`}
+                    >
+                      {k}
+                    </span>
+                    <span className="truncate">{STRAT_DATA[k].sub}</span>
                   </button>
-                );
-              })}
-            </div>
-          </div>
+                ))}
+              </div>
 
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1 text-sm font-extrabold text-slate-900">
-              Strategi mana yang bisa menghasilkan jawaban benar?
-            </legend>
-            {VALID11.map((o) => (
-              <button
-                key={o.id}
-                type="button"
-                disabled={isLocked}
-                onClick={() => {
-                  play('click');
-                  setS11Valid(o.id);
-                  setFeedback(null);
-                }}
-                className={`min-h-[44px] rounded-2xl border-2 px-4 py-2 text-left text-xs font-bold transition-all sm:text-sm ${
-                  s11Valid === o.id
-                    ? 'border-amber-500 bg-amber-50 text-amber-950'
-                    : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
-                }`}
-              >
-                {o.t}
-              </button>
-            ))}
-          </fieldset>
-
-          <div className="flex flex-col gap-2.5 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5">
-            <p className="text-sm font-extrabold text-slate-900">
-              Strategi mana yang kamu mulai?
-            </p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {(['A', 'B'] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setS11Start(k);
-                    setFeedback(null);
-                  }}
-                  className={`flex min-h-[48px] items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left text-xs font-extrabold transition-all sm:text-sm ${
-                    s11Start === k
-                      ? 'border-amber-600 bg-amber-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-amber-400'
-                  }`}
-                >
-                  <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-extrabold ${
-                      s11Start === k ? 'bg-white text-amber-700' : 'bg-slate-900 text-white'
+              <div className="flex flex-col gap-1">
+                {REASON11.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => {
+                      play('click');
+                      setS11Reason(o.id);
+                      setFeedback(null);
+                    }}
+                    className={`min-h-[28px] rounded-lg border-2 px-2 py-1 text-left text-[10px] font-bold leading-tight transition-all sm:text-[11px] ${
+                      s11Reason === o.id
+                        ? 'border-amber-500 bg-amber-50 text-amber-950'
+                        : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
                     }`}
                   >
-                    {k}
-                  </span>
-                  <span>
-                    {STRAT_DATA[k].name}: {STRAT_DATA[k].sub}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <p className="mt-1 text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-              Alasanmu
-            </p>
-            <div className="flex flex-col gap-1.5">
-              {REASON11.map((o) => (
-                <button
-                  key={o.id}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setS11Reason(o.id);
-                    setFeedback(null);
-                  }}
-                  className={`min-h-[44px] rounded-xl border-2 px-3.5 py-2 text-left text-xs font-bold transition-all ${
-                    s11Reason === o.id
-                      ? 'border-amber-500 bg-amber-50 text-amber-950'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
-                  }`}
-                >
-                  {o.t}
-                </button>
-              ))}
+                    {o.t}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1259,201 +1242,212 @@ export function E06M03Mission({
         if (!s) return null;
         return (
           <span
-            className={`text-xs font-extrabold ${
+            className={`inline-flex items-center gap-0.5 text-[10px] font-extrabold ${
               s === 'ok' ? 'text-emerald-700' : s === 'bad' ? 'text-rose-700' : 'text-amber-700'
             }`}
           >
-            {s === 'ok' ? '✓ tepat' : s === 'bad' ? '✕ perlu ditinjau' : '≈ hampir'}
+            {s === 'ok' ? (
+              <>
+                <Check className="h-3 w-3" aria-hidden="true" />
+                <span>tepat</span>
+              </>
+            ) : s === 'bad' ? (
+              <>
+                <X className="h-3 w-3" aria-hidden="true" />
+                <span>tinjau</span>
+              </>
+            ) : (
+              'hampir'
+            )}
           </span>
         );
       };
 
       return (
-        <div className="flex flex-col gap-3.5">
-          <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-            Rencana Strategiku · {activeStrat.name}: {activeStrat.sub.toLowerCase()}
-          </p>
-
-          {/* Tujuan */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Tujuan: apa yang dicari?</span>
-              {badgeFor('tujuan')}
-            </div>
-            <div className="flex flex-col gap-1.5">
-              {GOALS.map((g) => (
-                <button
-                  key={g.id}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setPlanTujuan(g.id);
-                    setPlanStatus((prev) => {
-                      const n = { ...prev };
-                      delete n.tujuan;
-                      return n;
-                    });
-                    setFeedback(null);
-                  }}
-                  className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
-                    planTujuan === g.id
-                      ? 'border-amber-500 bg-amber-50 text-amber-950'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
-                  }`}
-                >
-                  {g.t}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Konsep */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Konsep yang relevan</span>
-              {badgeFor('konsep')}
-            </div>
-            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-              {CONCEPTS.map((c) => {
-                const checked = planKonsep.includes(c.id);
-                return (
+        <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-col gap-1.5">
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-[11px] font-extrabold text-slate-900">
+                <span>1. Tujuan</span>
+                {badgeFor('tujuan')}
+              </div>
+              <div className="flex flex-col gap-1">
+                {GOALS.map((g) => (
                   <button
-                    key={c.id}
+                    key={g.id}
                     type="button"
                     disabled={isLocked}
-                    aria-pressed={checked}
                     onClick={() => {
                       play('click');
-                      setPlanKonsep((prev) =>
-                        prev.includes(c.id) ? prev.filter((x) => x !== c.id) : [...prev, c.id],
-                      );
+                      setPlanTujuan(g.id);
                       setPlanStatus((prev) => {
                         const n = { ...prev };
-                        delete n.konsep;
+                        delete n.tujuan;
                         return n;
                       });
                       setFeedback(null);
                     }}
-                    className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
-                      checked
+                    className={`min-h-[26px] rounded-lg border-2 px-2 py-0.5 text-left text-[10px] font-bold leading-tight transition-all ${
+                      planTujuan === g.id
                         ? 'border-amber-500 bg-amber-50 text-amber-950'
                         : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
                     }`}
                   >
-                    {checked ? '☑ ' : '☐ '}
-                    {c.t}
+                    {g.t}
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Representasi */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Representasi yang dipakai</span>
-              {badgeFor('repr')}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-[11px] font-extrabold text-slate-900">
+                <span>2. Konsep relevan</span>
+                {badgeFor('konsep')}
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {CONCEPTS.map((c) => {
+                  const checked = planKonsep.includes(c.id);
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      disabled={isLocked}
+                      aria-pressed={checked}
+                      onClick={() => {
+                        play('click');
+                        setPlanKonsep((prev) =>
+                          prev.includes(c.id) ? prev.filter((x) => x !== c.id) : [...prev, c.id],
+                        );
+                        setPlanStatus((prev) => {
+                          const n = { ...prev };
+                          delete n.konsep;
+                          return n;
+                        });
+                        setFeedback(null);
+                      }}
+                      className={`inline-flex min-h-[26px] items-center gap-1 rounded-lg border-2 px-2 py-0.5 text-left text-[10px] font-bold leading-tight transition-all ${
+                        checked
+                          ? 'border-amber-500 bg-amber-50 text-amber-950'
+                          : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
+                      }`}
+                    >
+                      {checked ? (
+                        <SquareCheck className="h-3 w-3 shrink-0 text-amber-600" aria-hidden="true" />
+                      ) : (
+                        <Square className="h-3 w-3 shrink-0 text-slate-400" aria-hidden="true" />
+                      )}
+                      <span>{c.t}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              {REPS.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setPlanRepr(r.id);
-                    setPlanStatus((prev) => {
-                      const n = { ...prev };
-                      delete n.repr;
-                      return n;
-                    });
-                    setFeedback(null);
-                  }}
-                  className={`min-h-[44px] rounded-xl border-2 px-2 py-2 text-center text-xs font-extrabold transition-all ${
-                    planRepr === r.id
-                      ? 'border-amber-500 bg-amber-50 text-amber-950'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
-                  }`}
-                >
-                  {r.t}
-                </button>
-              ))}
-            </div>
-          </div>
 
-          {/* Urutan langkah */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Langkah penyelesaian</span>
-              {badgeFor('langkah')}
-            </div>
-            <div className="flex flex-col gap-2">
-              {activeStrat.steps.map((_, i) => (
-                <label key={i} className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-extrabold text-white">
-                    {i + 1}
-                  </span>
-                  <select
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-[11px] font-extrabold text-slate-900">
+                <span>3. Representasi ({activeStrat.name})</span>
+                {badgeFor('repr')}
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                {REPS.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
                     disabled={isLocked}
-                    aria-label={`Langkah ${i + 1}`}
-                    value={planLangkah[i] || ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setPlanLangkah((prev) => ({ ...prev, [i]: val }));
+                    onClick={() => {
+                      play('click');
+                      setPlanRepr(r.id);
                       setPlanStatus((prev) => {
                         const n = { ...prev };
-                        delete n.langkah;
+                        delete n.repr;
                         return n;
                       });
                       setFeedback(null);
                     }}
-                    className="min-h-[44px] w-full rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:border-amber-500 focus:outline-none"
+                    className={`min-h-[28px] rounded-lg border-2 px-1 py-0.5 text-center text-[10px] font-extrabold transition-all ${
+                      planRepr === r.id
+                        ? 'border-amber-500 bg-amber-50 text-amber-950'
+                        : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
+                    }`}
                   >
-                    <option value="">— pilih langkah —</option>
-                    {stepOpts.map((o) => (
-                      <option key={o.id} value={o.id}>
-                        {o.plan}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ))}
+                    {r.t}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Validasi */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Validasi: bagaimana memeriksa hasil?</span>
-              {badgeFor('valid')}
+          <div className="flex flex-col gap-1.5">
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-[11px] font-extrabold text-slate-900">
+                <span>4. Urutan langkah</span>
+                {badgeFor('langkah')}
+              </div>
+              <div className="flex flex-col gap-1">
+                {activeStrat.steps.map((_, i) => (
+                  <label key={i} className="flex items-center gap-1.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-800 text-[10px] font-extrabold text-white">
+                      {i + 1}
+                    </span>
+                    <select
+                      disabled={isLocked}
+                      aria-label={`Langkah ${i + 1}`}
+                      value={planLangkah[i] || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setPlanLangkah((prev) => ({ ...prev, [i]: val }));
+                        setPlanStatus((prev) => {
+                          const n = { ...prev };
+                          delete n.langkah;
+                          return n;
+                        });
+                        setFeedback(null);
+                      }}
+                      className="min-h-[28px] w-full rounded-lg border-2 border-slate-200 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-800 focus:border-amber-500 focus:outline-none"
+                    >
+                      <option value="">-- pilih langkah --</option>
+                      {stepOpts.map((o) => (
+                        <option key={o.id} value={o.id}>
+                          {o.plan}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-col gap-1.5">
-              {VALIDS.map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setPlanValid(v.id);
-                    setPlanStatus((prev) => {
-                      const n = { ...prev };
-                      delete n.valid;
-                      return n;
-                    });
-                    setFeedback(null);
-                  }}
-                  className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
-                    planValid === v.id
-                      ? 'border-amber-500 bg-amber-50 text-amber-950'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
-                  }`}
-                >
-                  {v.t}
-                </button>
-              ))}
+
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-[11px] font-extrabold text-slate-900">
+                <span>5. Validasi hasil</span>
+                {badgeFor('valid')}
+              </div>
+              <div className="flex flex-col gap-1">
+                {VALIDS.map((v) => (
+                  <button
+                    key={v.id}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => {
+                      play('click');
+                      setPlanValid(v.id);
+                      setPlanStatus((prev) => {
+                        const n = { ...prev };
+                        delete n.valid;
+                        return n;
+                      });
+                      setFeedback(null);
+                    }}
+                    className={`min-h-[28px] rounded-lg border-2 px-2 py-0.5 text-left text-[10px] font-bold leading-tight transition-all ${
+                      planValid === v.id
+                        ? 'border-amber-500 bg-amber-50 text-amber-950'
+                        : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
+                    }`}
+                  >
+                    {v.t}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1470,8 +1464,8 @@ export function E06M03Mission({
 
       const known: string[] = [];
       if (stage >= 1) known.push('Hiasan A = 1,8 m');
-      if (stage >= 2) known.push('Sisa pita = 0,6 m');
-      if (stage >= 3) known.push('Banyak potongan = 2');
+      if (stage >= 2) known.push('Sisa = 0,6 m');
+      if (stage >= 3) known.push('2 potongan');
 
       const updateStepVal = (idx: number, field: 'a' | 'n' | 'd', val: string) => {
         setS13Vals((prev) =>
@@ -1481,25 +1475,15 @@ export function E06M03Mission({
       };
 
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 p-4">
-            <p className="mb-2 text-xs font-extrabold tracking-wide text-amber-900 uppercase">
-              Pita yang sedang kamu kerjakan
-            </p>
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-amber-200 bg-amber-50/75 p-2">
             <RibbonSvg stage={stage} />
-            <p className="mt-2 text-xs font-semibold text-slate-600">
-              {known.length > 0
-                ? `Sudah diketahui: ${known.join(' · ')}`
-                : 'Belum ada hasil. Selesaikan tahap 1.'}
-              {isLocked && <strong className="ml-2 text-emerald-800">· 2 potongan</strong>}
+            <p className="mt-1 text-[11px] font-semibold text-slate-600">
+              {known.length > 0 ? known.join(' · ') : 'Belum ada hasil. Selesaikan tahap 1.'}
             </p>
           </div>
 
-          <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-            Pelaksanaan {activeStrat.name} · {activeStrat.steps.length} tahap
-          </p>
-
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-1.5">
             {activeStrat.steps.map((step, k) => {
               const state = isLocked || k < s13K ? 'done' : k === s13K ? 'now' : 'wait';
               const calcDis = state !== 'now' || s13Phase === 'mon';
@@ -1508,7 +1492,7 @@ export function E06M03Mission({
               return (
                 <div
                   key={step.id}
-                  className={`rounded-2xl border-2 p-3 transition-all ${
+                  className={`rounded-xl border-2 px-2.5 py-1.5 transition-all ${
                     state === 'done'
                       ? 'border-emerald-300 bg-emerald-50/75'
                       : state === 'now'
@@ -1517,150 +1501,146 @@ export function E06M03Mission({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-800 text-xs font-extrabold text-white">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-800 text-[10px] font-extrabold text-white">
                         {k + 1}
                       </span>
-                      <span className="text-sm font-extrabold text-slate-900">{step.title}</span>
+                      <span className="truncate text-xs font-extrabold text-slate-900">{step.title}</span>
                     </div>
-                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-slate-700">
-                      {state === 'done'
-                        ? 'Benar dan masuk akal ✓'
-                        : state === 'now'
-                          ? s13Phase === 'mon'
-                            ? 'Pantau'
-                            : 'Sekarang'
-                          : 'Terkunci'}
-                    </span>
-                  </div>
 
-                  <div className="mt-2.5 flex flex-wrap items-center gap-2 text-sm font-bold text-slate-800">
-                    {step.id === 'a1' && (
-                      <>
-                        <span>
-                          2,4 × <StackedFrac n={3} d={4} size="sm" /> (= 0,75) =
-                        </span>
-                        <input
-                          type="text"
-                          disabled={calcDis}
-                          value={val.a}
-                          onChange={(e) => updateStepVal(k, 'a', e.target.value)}
-                          placeholder="hasil"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center text-sm font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span>m</span>
-                      </>
-                    )}
-                    {step.id === 'a2' && (
-                      <>
-                        <span>2,4 − 1,8 =</span>
-                        <input
-                          type="text"
-                          disabled={calcDis}
-                          value={val.a}
-                          onChange={(e) => updateStepVal(k, 'a', e.target.value)}
-                          placeholder="hasil"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center text-sm font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span>m</span>
-                      </>
-                    )}
-                    {step.id === 'a3' && (
-                      <>
-                        <span>0,6 ÷ 0,3 =</span>
-                        <input
-                          type="text"
-                          disabled={calcDis}
-                          value={val.a}
-                          onChange={(e) => updateStepVal(k, 'a', e.target.value)}
-                          placeholder="hasil"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center text-sm font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span>potongan</span>
-                      </>
-                    )}
-                    {step.id === 'b1' && (
-                      <>
-                        <span>2,4 =</span>
-                        <input
-                          type="text"
-                          inputMode="numeric"
-                          disabled={calcDis}
-                          value={val.n}
-                          onChange={(e) => updateStepVal(k, 'n', e.target.value)}
-                          placeholder="pembilang"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center text-sm font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span>/</span>
-                        <input
-                          type="text"
-                          inputMode="numeric"
-                          disabled={calcDis}
-                          value={val.d}
-                          onChange={(e) => updateStepVal(k, 'd', e.target.value)}
-                          placeholder="penyebut"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center text-sm font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span className="text-xs text-slate-500">(juga 0,3 = 3/10)</span>
-                      </>
-                    )}
-                    {step.id === 'b2' && (
-                      <>
-                        <span>
-                          <StackedFrac n={3} d={4} size="sm" /> × <StackedFrac n={12} d={5} size="sm" /> =
-                        </span>
-                        <input
-                          type="text"
-                          disabled={calcDis}
-                          value={val.a}
-                          onChange={(e) => updateStepVal(k, 'a', e.target.value)}
-                          placeholder="hasil"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center text-sm font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span>m</span>
-                      </>
-                    )}
-                    {step.id === 'b3' && (
-                      <>
-                        <span>
-                          <StackedFrac n={12} d={5} size="sm" /> − <StackedFrac n={9} d={5} size="sm" /> =
-                        </span>
-                        <input
-                          type="text"
-                          disabled={calcDis}
-                          value={val.a}
-                          onChange={(e) => updateStepVal(k, 'a', e.target.value)}
-                          placeholder="hasil"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center text-sm font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span>m</span>
-                      </>
-                    )}
-                    {step.id === 'b4' && (
-                      <>
-                        <span>
-                          <StackedFrac n={3} d={5} size="sm" /> ÷ <StackedFrac n={3} d={10} size="sm" /> =
-                        </span>
-                        <input
-                          type="text"
-                          disabled={calcDis}
-                          value={val.a}
-                          onChange={(e) => updateStepVal(k, 'a', e.target.value)}
-                          placeholder="hasil"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center text-sm font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span>potongan</span>
-                      </>
+                    {state === 'done' ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-emerald-700">
+                        <Check className="h-3 w-3" aria-hidden="true" />
+                        <span>Benar</span>
+                      </span>
+                    ) : state === 'wait' ? (
+                      <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-slate-500">
+                        Terkunci
+                      </span>
+                    ) : (
+                      <div className="flex shrink-0 items-center gap-1.5 text-xs font-bold text-slate-800">
+                        {step.id === 'a1' && (
+                          <>
+                            <span>
+                              2,4 × <StackedFrac n={3} d={4} size="sm" /> =
+                            </span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={val.a}
+                              onChange={(e) => updateStepVal(k, 'a', e.target.value)}
+                              placeholder="hasil"
+                              className="min-h-[30px] w-16 rounded-lg border-2 border-slate-300 bg-white px-1.5 text-center text-xs font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                            <span>m</span>
+                          </>
+                        )}
+                        {step.id === 'a2' && (
+                          <>
+                            <span>2,4 − 1,8 =</span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={val.a}
+                              onChange={(e) => updateStepVal(k, 'a', e.target.value)}
+                              placeholder="hasil"
+                              className="min-h-[30px] w-16 rounded-lg border-2 border-slate-300 bg-white px-1.5 text-center text-xs font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                            <span>m</span>
+                          </>
+                        )}
+                        {step.id === 'a3' && (
+                          <>
+                            <span>0,6 ÷ 0,3 =</span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={val.a}
+                              onChange={(e) => updateStepVal(k, 'a', e.target.value)}
+                              placeholder="hasil"
+                              className="min-h-[30px] w-16 rounded-lg border-2 border-slate-300 bg-white px-1.5 text-center text-xs font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                          </>
+                        )}
+                        {step.id === 'b1' && (
+                          <>
+                            <span>2,4 =</span>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              disabled={calcDis}
+                              value={val.n}
+                              onChange={(e) => updateStepVal(k, 'n', e.target.value)}
+                              placeholder="pemb."
+                              className="min-h-[30px] w-12 rounded-lg border-2 border-slate-300 bg-white px-1 text-center text-xs font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                            <span>/</span>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              disabled={calcDis}
+                              value={val.d}
+                              onChange={(e) => updateStepVal(k, 'd', e.target.value)}
+                              placeholder="peny."
+                              className="min-h-[30px] w-12 rounded-lg border-2 border-slate-300 bg-white px-1 text-center text-xs font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                          </>
+                        )}
+                        {step.id === 'b2' && (
+                          <>
+                            <span>
+                              <StackedFrac n={3} d={4} size="sm" /> × <StackedFrac n={12} d={5} size="sm" /> =
+                            </span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={val.a}
+                              onChange={(e) => updateStepVal(k, 'a', e.target.value)}
+                              placeholder="hasil"
+                              className="min-h-[30px] w-16 rounded-lg border-2 border-slate-300 bg-white px-1.5 text-center text-xs font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                            <span>m</span>
+                          </>
+                        )}
+                        {step.id === 'b3' && (
+                          <>
+                            <span>
+                              <StackedFrac n={12} d={5} size="sm" /> − <StackedFrac n={9} d={5} size="sm" /> =
+                            </span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={val.a}
+                              onChange={(e) => updateStepVal(k, 'a', e.target.value)}
+                              placeholder="hasil"
+                              className="min-h-[30px] w-16 rounded-lg border-2 border-slate-300 bg-white px-1.5 text-center text-xs font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                            <span>m</span>
+                          </>
+                        )}
+                        {step.id === 'b4' && (
+                          <>
+                            <span>
+                              <StackedFrac n={3} d={5} size="sm" /> ÷ <StackedFrac n={3} d={10} size="sm" /> =
+                            </span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={val.a}
+                              onChange={(e) => updateStepVal(k, 'a', e.target.value)}
+                              placeholder="hasil"
+                              className="min-h-[30px] w-16 rounded-lg border-2 border-slate-300 bg-white px-1.5 text-center text-xs font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                          </>
+                        )}
+                      </div>
                     )}
                   </div>
 
                   {k === s13K && s13Phase === 'mon' && !isLocked && (
-                    <div className="mt-3 rounded-xl border border-amber-300 bg-white p-3">
-                      <p className="text-xs font-extrabold text-amber-800 uppercase">
-                        Pantau hasilmu
-                      </p>
-                      <p className="mt-0.5 text-xs font-bold text-slate-900">{step.mon.q}</p>
-                      <div className="mt-2 flex flex-col gap-1.5">
+                    <div className="mt-1.5 rounded-lg border border-amber-300 bg-white p-2">
+                      <p className="text-[11px] font-bold text-slate-900">{step.mon.q}</p>
+                      <div className="mt-1 flex flex-col gap-1">
                         {step.mon.opts.map((o) => (
                           <button
                             key={o.id}
@@ -1670,7 +1650,7 @@ export function E06M03Mission({
                               setS13Mon(o.id);
                               setFeedback(null);
                             }}
-                            className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
+                            className={`min-h-[28px] rounded-lg border-2 px-2 py-1 text-left text-[10px] font-bold leading-tight transition-all sm:text-[11px] ${
                               s13Mon === o.id
                                 ? 'border-amber-500 bg-amber-50 text-amber-950'
                                 : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-amber-300'
@@ -1693,137 +1673,147 @@ export function E06M03Mission({
     if (scene.id === 'E6-S14') {
       const dis1 = s14Phase > 1 || isLocked;
       return (
-        <div className="flex flex-col gap-4">
-          <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-            Tabel perbandingan · Kriteria Evaluasi
-          </p>
-
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-600 uppercase">
-                  <th className="px-3 py-2.5 text-left">Kriteria</th>
-                  <th className="px-3 py-2.5 text-center">A (Desimal)</th>
-                  <th className="px-3 py-2.5 text-center">B (Pecahan)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS14.map((row) => {
-                  const st = cmpStatus[row.id];
-                  const rowBg =
-                    st === 'ok' ? 'bg-emerald-50/60' : st === 'bad' ? 'bg-rose-50/70' : '';
-                  const renderCell = (col: 'A' | 'B') => {
-                    if (row.kind === 'tf') {
-                      const val = row.id === 'hasil' ? cmpHasil[col] : cmpKonteks[col];
-                      return (
-                        <div className="flex items-center justify-center gap-1.5">
-                          {[true, false].map((v) => (
-                            <button
-                              key={String(v)}
-                              type="button"
-                              disabled={dis1}
-                              onClick={() => {
-                                play('click');
-                                if (row.id === 'hasil') {
-                                  setCmpHasil((p) => ({ ...p, [col]: v }));
-                                } else {
-                                  setCmpKonteks((p) => ({ ...p, [col]: v }));
-                                }
-                                setCmpStatus((p) => {
-                                  const n = { ...p };
-                                  delete n[row.id];
-                                  return n;
-                                });
-                              }}
-                              className={`min-h-[40px] min-w-[40px] rounded-xl border-2 text-sm font-extrabold transition-all ${
-                                val === v
-                                  ? 'border-amber-600 bg-amber-500 text-white'
-                                  : 'border-slate-200 bg-white text-slate-700'
-                              }`}
-                            >
-                              {v ? '✓' : '✕'}
-                            </button>
-                          ))}
-                        </div>
-                      );
-                    }
-                    if (row.kind === 'num') {
-                      return (
-                        <div className="flex justify-center">
-                          <input
-                            type="text"
-                            inputMode="numeric"
-                            disabled={dis1}
-                            value={cmpLangkah[col]}
-                            onChange={(e) => {
-                              setCmpLangkah((p) => ({ ...p, [col]: e.target.value }));
-                              setCmpStatus((p) => {
-                                const n = { ...p };
-                                delete n.langkah;
-                                return n;
-                              });
-                            }}
-                            placeholder="banyak"
-                            className="min-h-[42px] w-20 rounded-xl border-2 border-slate-300 bg-white text-center text-sm font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
-                          />
-                        </div>
-                      );
-                    }
-                    const starVal = row.id === 'mudah' ? cmpMudah[col] : cmpJelas[col];
-                    return (
-                      <div className="flex items-center justify-center gap-1">
-                        {[1, 2, 3].map((n) => (
-                          <button
-                            key={n}
-                            type="button"
-                            disabled={dis1}
-                            aria-label={`${n} bintang`}
-                            onClick={() => {
-                              play('star');
-                              if (row.id === 'mudah') {
-                                setCmpMudah((p) => ({ ...p, [col]: n }));
-                              } else {
-                                setCmpJelas((p) => ({ ...p, [col]: n }));
-                              }
-                              setCmpStatus((p) => {
-                                const nx = { ...p };
-                                delete nx[row.id];
-                                return nx;
-                              });
-                            }}
-                            className={`min-h-[38px] min-w-[34px] rounded-lg text-lg transition-transform ${
-                              starVal >= n ? 'text-amber-500' : 'text-slate-300'
-                            }`}
-                          >
-                            ★
-                          </button>
-                        ))}
-                      </div>
-                    );
-                  };
-
-                  return (
-                    <tr key={row.id} className={`border-b border-slate-100 last:border-b-0 ${rowBg}`}>
-                      <td className="px-3 py-2.5 font-bold text-slate-800">{row.t}</td>
-                      <td className="px-2 py-2">{renderCell('A')}</td>
-                      <td className="px-2 py-2">{renderCell('B')}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
+        <div className="flex flex-col gap-2">
           {s14Phase === 1 ? (
-            <p className="text-xs font-medium text-slate-500">
-              Bintang: 1 = sulit, 3 = mudah atau jelas. Lihat kembali rencana dan hasil hitunganmu.
-            </p>
-          ) : (
-            <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5">
-              <p className="text-sm font-extrabold text-slate-900">
-                Strategi mana yang paling efektif untuk masalah ini?
+            <>
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <table className="w-full table-fixed border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 bg-slate-50 text-[10px] font-extrabold text-slate-600 uppercase">
+                      <th className="w-2/5 px-2 py-1 text-left">Kriteria</th>
+                      <th className="px-2 py-1 text-center">A (Desimal)</th>
+                      <th className="px-2 py-1 text-center">B (Pecahan)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ROWS14.map((row) => {
+                      const st = cmpStatus[row.id];
+                      const rowBg =
+                        st === 'ok' ? 'bg-emerald-50/60' : st === 'bad' ? 'bg-rose-50/70' : '';
+                      const renderCell = (col: 'A' | 'B') => {
+                        if (row.kind === 'tf') {
+                          const val = row.id === 'hasil' ? cmpHasil[col] : cmpKonteks[col];
+                          return (
+                            <div className="flex items-center justify-center gap-1">
+                              {[true, false].map((v) => (
+                                <button
+                                  key={String(v)}
+                                  type="button"
+                                  disabled={dis1}
+                                  aria-label={v ? 'Benar' : 'Salah'}
+                                  onClick={() => {
+                                    play('click');
+                                    if (row.id === 'hasil') {
+                                      setCmpHasil((p) => ({ ...p, [col]: v }));
+                                    } else {
+                                      setCmpKonteks((p) => ({ ...p, [col]: v }));
+                                    }
+                                    setCmpStatus((p) => {
+                                      const n = { ...p };
+                                      delete n[row.id];
+                                      return n;
+                                    });
+                                  }}
+                                  className={`flex min-h-[28px] min-w-[30px] items-center justify-center rounded-lg border-2 text-xs font-extrabold transition-all ${
+                                    val === v
+                                      ? 'border-amber-600 bg-amber-500 text-white'
+                                      : 'border-slate-200 bg-white text-slate-700'
+                                  }`}
+                                >
+                                  {v ? (
+                                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                  ) : (
+                                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                                  )}
+                                </button>
+                              ))}
+                            </div>
+                          );
+                        }
+                        if (row.kind === 'num') {
+                          return (
+                            <div className="flex justify-center">
+                              <input
+                                type="text"
+                                inputMode="numeric"
+                                disabled={dis1}
+                                value={cmpLangkah[col]}
+                                onChange={(e) => {
+                                  setCmpLangkah((p) => ({ ...p, [col]: e.target.value }));
+                                  setCmpStatus((p) => {
+                                    const n = { ...p };
+                                    delete n.langkah;
+                                    return n;
+                                  });
+                                }}
+                                placeholder="angka"
+                                className="min-h-[28px] w-16 rounded-lg border-2 border-slate-300 bg-white text-center text-xs font-extrabold focus:border-amber-500 focus:outline-none disabled:bg-slate-100"
+                              />
+                            </div>
+                          );
+                        }
+                        const starVal = row.id === 'mudah' ? cmpMudah[col] : cmpJelas[col];
+                        return (
+                          <div className="flex items-center justify-center gap-0.5">
+                            {[1, 2, 3].map((n) => (
+                              <button
+                                key={n}
+                                type="button"
+                                disabled={dis1}
+                                aria-label={`${n} bintang`}
+                                onClick={() => {
+                                  play('star');
+                                  if (row.id === 'mudah') {
+                                    setCmpMudah((p) => ({ ...p, [col]: n }));
+                                  } else {
+                                    setCmpJelas((p) => ({ ...p, [col]: n }));
+                                  }
+                                  setCmpStatus((p) => {
+                                    const nx = { ...p };
+                                    delete nx[row.id];
+                                    return nx;
+                                  });
+                                }}
+                                className="flex min-h-[28px] min-w-[26px] items-center justify-center rounded-md"
+                              >
+                                <Star
+                                  className={`h-4 w-4 ${
+                                    starVal >= n
+                                      ? 'fill-amber-400 text-amber-500'
+                                      : 'text-slate-300'
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        );
+                      };
+
+                      return (
+                        <tr key={row.id} className={`border-b border-slate-100 last:border-b-0 ${rowBg}`}>
+                          <td className="px-2 py-1 text-[11px] font-bold text-slate-800">{row.t}</td>
+                          <td className="px-1.5 py-1">{renderCell('A')}</td>
+                          <td className="px-1.5 py-1">{renderCell('B')}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] font-medium text-slate-500">
+                Bintang: 1 = sulit, 3 = mudah/jelas.
               </p>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            </>
+          ) : (
+            <div className="flex flex-col gap-2 rounded-xl border border-amber-200 bg-amber-50/70 p-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-700">
+                <span>Ringkasan: A = 3 langkah · B = 4 langkah</span>
+              </div>
+              <p className="text-xs font-extrabold text-slate-900">
+                Strategi mana yang paling efektif?
+              </p>
+              <div className="grid grid-cols-3 gap-1.5">
                 {[
                   { k: 'A', label: 'Strategi A (desimal)' },
                   { k: 'B', label: 'Strategi B (pecahan)' },
@@ -1838,24 +1828,18 @@ export function E06M03Mission({
                       setS14Choice(opt.k);
                       setFeedback(null);
                     }}
-                    className={`flex min-h-[46px] items-center gap-2 rounded-xl border-2 px-3 py-2 text-left text-xs font-extrabold transition-all ${
+                    className={`flex min-h-[34px] items-center justify-center gap-1.5 rounded-lg border-2 px-2 py-1 text-[11px] font-extrabold transition-all ${
                       s14Choice === opt.k
                         ? 'border-amber-600 bg-amber-600 text-white'
                         : 'border-slate-200 bg-white text-slate-800 hover:border-amber-400'
                     }`}
                   >
-                    <span className="rounded bg-black/15 px-1.5 py-0.5 text-xs">
-                      {opt.k === 'S' ? '=' : opt.k}
-                    </span>
                     <span>{opt.label}</span>
                   </button>
                 ))}
               </div>
 
-              <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-                Alasanmu
-              </p>
-              <div className="flex flex-col gap-1.5">
+              <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                 {REASON14.map((r) => (
                   <button
                     key={r.id}
@@ -1866,7 +1850,7 @@ export function E06M03Mission({
                       setS14Reason(r.id);
                       setFeedback(null);
                     }}
-                    className={`min-h-[44px] rounded-xl border-2 px-3.5 py-2 text-left text-xs font-bold transition-all ${
+                    className={`min-h-[30px] rounded-lg border-2 px-2 py-1 text-left text-[10px] font-bold leading-tight transition-all sm:text-[11px] ${
                       s14Reason === r.id
                         ? 'border-amber-500 bg-white text-amber-950 ring-2 ring-amber-300'
                         : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -1878,10 +1862,8 @@ export function E06M03Mission({
               </div>
 
               {isLocked && (
-                <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs font-semibold leading-relaxed text-emerald-950">
-                  <strong>Ide perbaikan:</strong> karena ¾ pita sudah dipakai, sisanya langsung ¼
-                  dari 2,4 m. Cukup 2 langkah: 2,4 × ¼ = 0,6, lalu 0,6 ÷ 0,3 = 2 potongan. Strategi
-                  yang baik bisa dipangkas setelah kamu paham polanya.
+                <div className="rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-semibold leading-snug text-emerald-950">
+                  <strong>Ide perbaikan:</strong> karena ¾ dipakai, sisa langsung ¼ × 2,4 = 0,6, lalu 0,6 ÷ 0,3 = 2 potongan.
                 </div>
               )}
             </div>
@@ -1892,94 +1874,97 @@ export function E06M03Mission({
 
     // E6-S15
     return (
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-amber-200 bg-amber-50/80 px-3 py-2.5 text-xs font-extrabold text-amber-950">
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-1 rounded-xl border border-amber-200 bg-amber-50/80 px-2.5 py-1 text-[11px] font-extrabold text-amber-950">
           <span>Pilih</span>
-          <span>→</span>
+          <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>Rencanakan</span>
-          <span>→</span>
+          <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>Laksanakan</span>
-          <span>→</span>
+          <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>Pantau</span>
-          <span>→</span>
+          <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>Bandingkan</span>
-          <span>→</span>
+          <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>Perbaiki</span>
         </div>
 
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1.5 text-sm font-extrabold text-slate-900">1. {Q1.p}</legend>
-          {Q1.o.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              disabled={isLocked}
-              onClick={() => {
-                play('click');
-                setS15Q1(opt.id);
-                setFeedback(null);
-              }}
-              className={`min-h-[46px] rounded-2xl border-2 px-4 py-2.5 text-left text-xs font-bold transition-all sm:text-sm ${
-                s15Q1 === opt.id
-                  ? 'border-amber-500 bg-amber-50 text-amber-950'
-                  : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
-              }`}
-            >
-              {opt.t}
-            </button>
-          ))}
-        </fieldset>
-
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1.5 text-sm font-extrabold text-slate-900">2. {Q2.p}</legend>
-          {Q2.o.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              disabled={isLocked}
-              onClick={() => {
-                play('click');
-                setS15Q2(opt.id);
-                setFeedback(null);
-              }}
-              className={`min-h-[46px] rounded-2xl border-2 px-4 py-2.5 text-left text-xs font-bold transition-all sm:text-sm ${
-                s15Q2 === opt.id
-                  ? 'border-amber-500 bg-amber-50 text-amber-950'
-                  : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
-              }`}
-            >
-              {opt.t}
-            </button>
-          ))}
-        </fieldset>
-
-        <div className="flex flex-col gap-2">
-          <label htmlFor="e6-m3-q3" className="text-sm font-extrabold text-slate-900">
-            3. Apa yang kamu pelajari tentang merencanakan, melaksanakan, dan mengevaluasi strategi?
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {[
-              'Aku belajar bahwa…',
-              'Sebelum menghitung, aku…',
-              'Kalau hasilnya tidak masuk akal, aku…',
-            ].map((starter) => (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <fieldset className="flex flex-col gap-1">
+            <legend className="mb-1 text-[11px] font-extrabold text-slate-900">1. {Q1.p}</legend>
+            {Q1.o.map((opt) => (
               <button
-                key={starter}
+                key={opt.id}
                 type="button"
                 disabled={isLocked}
                 onClick={() => {
                   play('click');
-                  setS15Q3((prev) => (prev ? `${prev} ${starter}` : starter));
+                  setS15Q1(opt.id);
+                  setFeedback(null);
                 }}
-                className="min-h-[38px] rounded-xl border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-900 hover:bg-sky-100"
+                className={`min-h-[32px] rounded-xl border-2 px-2.5 py-1 text-left text-[11px] font-bold leading-tight transition-all ${
+                  s15Q1 === opt.id
+                    ? 'border-amber-500 bg-amber-50 text-amber-950'
+                    : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
+                }`}
               >
-                {starter}
+                {opt.t}
               </button>
             ))}
+          </fieldset>
+
+          <fieldset className="flex flex-col gap-1">
+            <legend className="mb-1 text-[11px] font-extrabold text-slate-900">2. {Q2.p}</legend>
+            {Q2.o.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                disabled={isLocked}
+                onClick={() => {
+                  play('click');
+                  setS15Q2(opt.id);
+                  setFeedback(null);
+                }}
+                className={`min-h-[32px] rounded-xl border-2 px-2.5 py-1 text-left text-[11px] font-bold leading-tight transition-all ${
+                  s15Q2 === opt.id
+                    ? 'border-amber-500 bg-amber-50 text-amber-950'
+                    : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
+                }`}
+              >
+                {opt.t}
+              </button>
+            ))}
+          </fieldset>
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <label htmlFor="e6-m3-q3" className="text-[11px] font-extrabold text-slate-900">
+              3. Apa yang kamu pelajari tentang merencanakan, memantau, dan mengevaluasi strategi?
+            </label>
+            <div className="flex flex-wrap gap-1">
+              {[
+                'Aku belajar bahwa…',
+                'Sebelum menghitung, aku…',
+              ].map((starter) => (
+                <button
+                  key={starter}
+                  type="button"
+                  disabled={isLocked}
+                  onClick={() => {
+                    play('click');
+                    setS15Q3((prev) => (prev ? `${prev} ${starter}` : starter));
+                  }}
+                  className="rounded-lg border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-900 hover:bg-sky-100"
+                >
+                  {starter}
+                </button>
+              ))}
+            </div>
           </div>
-          <textarea
+          <input
             id="e6-m3-q3"
-            rows={4}
+            type="text"
             disabled={isLocked}
             value={s15Q3}
             onChange={(e) => {
@@ -1987,7 +1972,7 @@ export function E06M03Mission({
               setFeedback(null);
             }}
             placeholder="Tulis dengan kata-katamu sendiri"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
+            className="min-h-[36px] w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
           />
         </div>
       </div>
@@ -1996,18 +1981,15 @@ export function E06M03Mission({
 
   return (
     <MissionShell
-      missionBadge="EPISODE 6 · MISI 3 · DT 6.3 STRATEGIZE"
-      missionTitle="The Forge of Integrated Strategies · Bengkel Strategi"
-      missionSubtitle="Memilih, merencanakan, melaksanakan sambil memantau, dan membandingkan strategi penyelesaian terpadu."
-      stageLabel={scene.tag}
+      missionBadge="EPISODE 6 · MISI 3"
+      missionTitle="Bengkel Strategi"
+      stageLabel={`${scene.tag} · Emblem ${litEmblem}/5`}
       stageTip={scene.stageHint}
-      stageFooter={`Strategy Forge Emblem: ${litEmblem} dari 5 keping menyala · Sentuh tombol atau isi kotak`}
       sceneLabel={`ADEGAN ${scene.id}`}
-      progressLabel={`${sceneIndex + 1} dari ${SCENES.length} · Skor ${score}`}
+      progressLabel={`${sceneIndex + 1}/${SCENES.length} · Skor ${score}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
       kicker={scene.tag}
-      title={finished ? 'Misi 3 Selesai!' : scene.title}
+      title={finished ? 'Misi 3 Selesai' : scene.title}
       description={
         finished
           ? 'Kamu merencanakan, melaksanakan, memantau, dan membandingkan strategi.'
@@ -2017,7 +1999,7 @@ export function E06M03Mission({
       actionLabel={
         finished
           ? onNextMission
-            ? 'Lanjut ke Misi 4: Benteng Integrasi'
+            ? 'Lanjut ke Misi 4'
             : 'Kembali ke peta misi'
           : mode === 'next'
             ? sceneIndex < SCENES.length - 1
@@ -2029,12 +2011,10 @@ export function E06M03Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa. Salah itu bagian dari proses."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           <NpcDialogCard
-            avatar={scene.avatar}
             speaker={scene.speaker}
             text={mode === 'next' || finished ? scene.sayDone : scene.say}
           />
@@ -2042,7 +2022,7 @@ export function E06M03Mission({
             <HintButtonPanel hintText={hintText} onAskHint={handleAskHint} />
           )}
           <DidacticalGatePanel
-            title="Didactical Gate – Integrated Strategy Gate"
+            title="Integrated Strategy Gate"
             items={GATE_ITEMS}
             passedIds={passed}
           />

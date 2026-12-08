@@ -52,7 +52,7 @@ export function ParticipantDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/55 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-xs sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="participant-dialog-title"
@@ -63,21 +63,14 @@ export function ParticipantDialog({
         }
       }}
     >
-      <div className="w-full max-w-md rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl safe-pb">
-        <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-slate-200 sm:hidden" />
-
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold tracking-wider text-sky-700 uppercase">
-              Catat Hasil Belajarmu
-            </p>
-            <h2
-              id="participant-dialog-title"
-              className="font-display mt-1 text-2xl font-extrabold text-slate-900"
-            >
-              Sebelum mulai petualangan
-            </h2>
-          </div>
+      <div className="w-full max-w-lg rounded-3xl bg-white p-4 shadow-2xl sm:p-5">
+        <div className="flex items-center justify-between gap-3">
+          <h2
+            id="participant-dialog-title"
+            className="font-display text-lg font-extrabold text-slate-900 sm:text-xl"
+          >
+            Profil Peserta
+          </h2>
 
           <button
             type="button"
@@ -86,66 +79,64 @@ export function ParticipantDialog({
               onClose();
             }}
             aria-label="Tutup dialog profil"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Masukkan nama dan kelas (kelas bersifat opsional). Percobaan salah dan hasil misi akan tersimpan di perangkat ini.
-        </p>
+        <form onSubmit={handleSubmit} className="mt-3 flex flex-col gap-3" noValidate>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="participant-name"
+                className="block text-xs font-bold text-slate-800 sm:text-sm"
+              >
+                Nama peserta
+              </label>
+              <input
+                ref={inputRef}
+                id="participant-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                maxLength={80}
+                required
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (error) setError('');
+                }}
+                placeholder="Contoh: Nadia Putri"
+                className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 text-sm text-slate-900 outline-none transition-colors focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20"
+              />
+            </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4" noValidate>
-          <div>
-            <label
-              htmlFor="participant-name"
-              className="block text-sm font-bold text-slate-800"
-            >
-              Nama peserta
-            </label>
-            <input
-              ref={inputRef}
-              id="participant-name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              maxLength={80}
-              required
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                if (error) setError('');
-              }}
-              placeholder="Contoh: Nadia Putri"
-              className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 text-base text-slate-900 outline-none transition-colors focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="participant-class"
-              className="block text-sm font-bold text-slate-800"
-            >
-              Kelas (opsional)
-            </label>
-            <input
-              id="participant-class"
-              name="className"
-              type="text"
-              autoComplete="organization-title"
-              maxLength={80}
-              value={className}
-              onChange={(e) => setClassName(e.target.value)}
-              placeholder="Contoh: 5A atau 6B"
-              className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 text-base text-slate-900 outline-none transition-colors focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20"
-            />
+            <div>
+              <label
+                htmlFor="participant-class"
+                className="block text-xs font-bold text-slate-800 sm:text-sm"
+              >
+                Kelas (opsional)
+              </label>
+              <input
+                id="participant-class"
+                name="className"
+                type="text"
+                autoComplete="organization-title"
+                maxLength={80}
+                value={className}
+                onChange={(e) => setClassName(e.target.value)}
+                placeholder="Contoh: 5A atau 6B"
+                className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3 text-sm text-slate-900 outline-none transition-colors focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20"
+              />
+            </div>
           </div>
 
           {error && (
             <p
               role="status"
-              className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-semibold text-rose-800"
+              className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800"
             >
               {error}
             </p>
@@ -153,9 +144,9 @@ export function ParticipantDialog({
 
           <button
             type="submit"
-            className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 text-base font-bold text-white shadow-md shadow-emerald-600/20 transition-all hover:bg-emerald-700 active:scale-[0.98]"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition-all hover:bg-emerald-700 active:scale-[0.98]"
           >
-            <UserCheck className="h-5 w-5" aria-hidden="true" />
+            <UserCheck className="h-4 w-4" aria-hidden="true" />
             <span>{submitLabel}</span>
           </button>
         </form>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Award, Check, Sprout } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from './MissionShell';
@@ -16,41 +16,33 @@ const SCENES = [
   {
     label: 'ADEGAN 02',
     kicker: 'MISI 1 · MEMILIH BAGIAN',
-    icon: '🧭',
     title: 'Berapa bagian taman yang bisa kita pilih?',
     description:
-      'Pilih 8 petak pada taman. Bagian yang benar bisa berada di sisi kiri atau bagian atas, yang sama besar dengan setengah taman.',
+      'Pilih 8 petak pada taman (sisi kiri atau bagian atas) yang sama besar dengan setengah taman.',
     total: 8,
-    caption: 'Setiap petak bernilai 1/16 taman',
   },
   {
     label: 'ADEGAN 03',
     kicker: 'MISI 2 · SETENGAH DARI SETENGAH',
-    icon: '🔎',
-    title: 'Sekarang, pilih setengah dari bagian itu',
+    title: 'Pilih setengah dari bagian itu',
     description: 'Dari 8 petak yang sudah dipilih, pilih 4 petak.',
     total: 4,
-    caption: 'Pilih setengah dari 8 petak terpilih',
   },
   {
     label: 'ADEGAN 04',
     kicker: 'MISI 3 · MENEMUKAN IRISAN',
-    icon: '✨',
     title: 'Empat petak dari seluruh taman',
     description:
       'Lihat petak ungu yang merupakan setengah dari setengah taman. Pecahan apa yang ditunjukkannya?',
     total: 4,
-    caption: 'Bagian ungu adalah irisan dari dua pilihan',
   },
   {
     label: 'ADEGAN 05',
     kicker: 'MISI 4 · REFLEKSI',
-    icon: '🌻',
     title: 'Apa yang sudah kamu temukan?',
     description:
-      'Perjalanan kita: 1/2 dari taman, lalu setengah dari 1/2, menghasilkan 1/4 taman.',
+      '1/2 dari taman, lalu setengah dari 1/2, menghasilkan 1/4 taman.',
     total: 4,
-    caption: 'Seluruh taman → setengah → seperempat',
   },
 ] as const;
 
@@ -250,7 +242,7 @@ export function E01M01Mission({
     setLocked(true);
     setActionMode('restart');
     const summaryText =
-      'Misi selesai! Kamu berhasil menemukan bahwa 1/2 dari 1/2 taman adalah 1/4. 🌟';
+      'Misi selesai! Kamu menemukan bahwa 1/2 dari 1/2 taman adalah 1/4.';
     setFeedback({ message: summaryText, isSuccess: true });
     play('complete');
 
@@ -395,34 +387,32 @@ export function E01M01Mission({
                 onClick={() => toggleCell(row, col)}
                 aria-label={`Petak baris ${row + 1}, kolom ${col + 1}`}
                 aria-pressed={isPicked}
-                className={`relative flex min-h-[54px] flex-col items-center justify-center rounded-xl border-2 text-xs font-bold transition-all sm:min-h-[68px] ${tileStyle}`}
+                className={`relative flex min-h-[42px] flex-col items-center justify-center rounded-xl border-2 text-xs font-bold transition-all sm:min-h-[52px] ${tileStyle}`}
               >
                 {isPicked || (sceneIndex >= 2 && isQuarterIntersection) ? (
-                  <Check className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                 ) : (
-                  <span className="text-base leading-none" aria-hidden="true">
-                    {id % 3 === 0 ? '🌱' : id % 3 === 1 ? '🌼' : '🌿'}
-                  </span>
+                  <Sprout className="h-4 w-4 shrink-0 opacity-80" aria-hidden="true" />
                 )}
-                <span className="tabular-nums mt-0.5 text-[10px] opacity-85">1/16</span>
+                <span className="tabular-nums text-[10px] opacity-85">1/16</span>
               </button>
             );
           })}
         </div>
 
         {sceneIndex === 3 && (
-          <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-white/95 p-2.5 text-center text-xs font-bold text-slate-800">
-            <div className="rounded-lg bg-emerald-50 p-2">
+          <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-white/95 p-2 text-center text-[11px] font-bold text-slate-800">
+            <div className="rounded-lg bg-emerald-50 p-1.5">
               <p className="text-emerald-800">Seluruh Taman</p>
-              <p className="tabular-nums font-display text-sm text-slate-900">16/16 = 1</p>
+              <p className="tabular-nums font-display text-xs text-slate-900">16/16 = 1</p>
             </div>
-            <div className="rounded-lg bg-teal-50 p-2">
+            <div className="rounded-lg bg-teal-50 p-1.5">
               <p className="text-teal-800">Bagian Pertama</p>
-              <p className="tabular-nums font-display text-sm text-slate-900">8/16 = 1/2</p>
+              <p className="tabular-nums font-display text-xs text-slate-900">8/16 = 1/2</p>
             </div>
-            <div className="rounded-lg bg-violet-50 p-2">
+            <div className="rounded-lg bg-violet-50 p-1.5">
               <p className="text-violet-800">Setengah dari 1/2</p>
-              <p className="tabular-nums font-display text-sm text-violet-900">4/16 = 1/4</p>
+              <p className="tabular-nums font-display text-xs text-violet-900">4/16 = 1/4</p>
             </div>
           </div>
         )}
@@ -484,18 +474,18 @@ export function E01M01Mission({
       )}
 
       {sceneIndex === 3 && !isCompletedScreen && (
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="m1-reflection-answer" className="text-sm font-bold text-slate-800">
-            Ceritakan dengan singkat: bagaimana kamu tahu jawabannya?
+        <div className="flex flex-col gap-1">
+          <label htmlFor="m1-reflection-answer" className="text-xs font-bold text-slate-800">
+            Bagaimana kamu tahu jawabannya?
           </label>
           <textarea
             id="m1-reflection-answer"
-            rows={3}
+            rows={2}
             maxLength={240}
             value={reflectionText}
             onChange={(e) => setReflectionText(e.target.value)}
-            placeholder="Contoh: Dari 16 petak, setengahnya 8 petak, lalu setengahnya lagi 4 petak..."
-            className="w-full rounded-xl border border-slate-300 bg-slate-50/70 p-3 text-sm text-slate-900 outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20"
+            placeholder="Contoh: Dari 16 petak, setengahnya 8, lalu setengahnya lagi 4..."
+            className="w-full rounded-xl border border-slate-300 bg-slate-50/70 p-2 text-xs text-slate-900 outline-none focus:border-sky-500 focus:bg-white sm:text-sm"
           />
         </div>
       )}
@@ -505,15 +495,12 @@ export function E01M01Mission({
   return (
     <MissionShell
       missionBadge="EPISODE 1 · MISI 1"
-      missionTitle="The Lost Garden · Kebun Pecahan"
-      missionSubtitle="Pilih petak, temukan bagian taman, dan buktikan bahwa pecahan bisa terlihat."
+      missionTitle="The Lost Garden"
       stageLabel="TAMAN 4 × 4"
       stageTip={sceneIndex < 2 ? 'Ketuk petak untuk memilih' : 'Amati taman lalu jawab'}
-      stageFooter={scene.caption}
       sceneLabel={scene.label}
       progressLabel={isCompletedScreen ? 'Selesai' : `${sceneIndex + 1} dari ${SCENES.length}`}
       progressPercent={isCompletedScreen ? 100 : ((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={isCompletedScreen ? '🏆' : scene.icon}
       kicker={isCompletedScreen ? 'MISI SELESAI' : scene.kicker}
       title={isCompletedScreen ? 'Penjaga taman pecahan!' : scene.title}
       description={dynamicDescription}
@@ -524,13 +511,6 @@ export function E01M01Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton={isCompletedScreen}
-      tinyNote={
-        sceneIndex < 2
-          ? 'Kamu bisa mengubah pilihan sebelum memeriksa jawaban.'
-          : sceneIndex === 2
-            ? 'Pilih jawaban yang menurutmu tepat.'
-            : 'Jawabanmu digunakan untuk refleksi di layar ini.'
-      }
       stageContent={gardenStage}
       panelExtras={panelExtras}
     />

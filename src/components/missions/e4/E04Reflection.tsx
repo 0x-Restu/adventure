@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Sparkles } from 'lucide-react';
+import { Award, BookOpen, Check, Compass, Crown, ShieldCheck, Sparkles, Star, Trophy } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -16,10 +16,8 @@ const SCENES = [
     id: 'S21',
     tag: 'ORIENT',
     speaker: 'Pemandu Bijak',
-    avatar: '🧭',
-    icon: '🔍',
     title: 'Orientasi refleksi',
-    say: 'Keempat artefak ini menunjukkan perjalanan pemodelanmu. Ayo kita lihat kembali prosesnya!',
+    say: 'Keempat artefak ini menunjukkan perjalanan pemodelanmu.',
     ins: 'Ketuk setiap artefak untuk mengingatnya, lalu mulai refleksi.',
     hint: 'Ketuk artefak',
   },
@@ -27,21 +25,17 @@ const SCENES = [
     id: 'S22',
     tag: 'RECALL',
     speaker: 'Penjaga Lembah',
-    avatar: '🌾',
-    icon: '🔄',
     title: 'Siklus pemodelan',
-    say: 'Ingat kembali, bagaimana urutan langkah pemodelan matematika itu?',
-    ins: 'Ketuk langkah berurutan dari awal. Ketuk lagi untuk membatalkan.',
+    say: 'Bagaimana urutan langkah pemodelan matematika yang tepat?',
+    ins: 'Ketuk langkah berurutan dari awal.',
     hint: 'Ketuk berurutan',
   },
   {
     id: 'S23',
     tag: 'KEY POINTS',
     speaker: 'Pemandu Bijak',
-    avatar: '🧭',
-    icon: '💡',
     title: 'Poin belajar penting',
-    say: 'Manakah pernyataan yang sesuai dengan pengalamanmu di Episode 4? Pilih semua yang benar!',
+    say: 'Pilih semua pernyataan yang sesuai dengan pengalamanmu di Episode 4!',
     ins: 'Pilih semua pernyataan yang benar tentang pemodelan.',
     hint: 'Pilih beberapa',
   },
@@ -49,10 +43,8 @@ const SCENES = [
     id: 'S24',
     tag: 'STRATEGY',
     speaker: 'Penasihat Akademi',
-    avatar: '🎓',
-    icon: '📐',
     title: 'Refleksi strategi',
-    say: 'Dari berbagai representasi yang kamu gunakan, mana yang paling efektif? Mengapa?',
+    say: 'Representasi mana yang paling efektif bagimu? Mengapa?',
     ins: 'Pilih satu strategi dan tulis alasan singkat.',
     hint: 'Pilih & jelaskan',
   },
@@ -60,32 +52,26 @@ const SCENES = [
     id: 'S25',
     tag: 'CHALLENGE',
     speaker: 'Penguji Validasi',
-    avatar: '🧪',
-    icon: '⛰️',
     title: 'Tantangan yang dihadapi',
-    say: 'Setiap orang bisa mengalami tantangan yang berbeda. Bagian apa yang paling menantang bagimu?',
-    ins: 'Pilih satu bagian. Tidak ada jawaban salah.',
+    say: 'Bagian apa yang paling menantang bagimu?',
+    ins: 'Pilih satu bagian.',
     hint: 'Pilih jujur',
   },
   {
     id: 'S26',
     tag: 'CONFIDENCE',
     speaker: 'Pemandu Bijak',
-    avatar: '🧭',
-    icon: '🌟',
     title: 'Cemas dan percaya diri',
-    say: 'Rasa cemas dan rasa yakin itu wajar. Sekarang, jawablah dua pertanyaan tentang perasaanmu!',
-    ins: 'Pilih satu emoji dan satu jumlah bintang.',
+    say: 'Jawablah dua pertanyaan berikut tentang perasaanmu!',
+    ins: 'Pilih tingkat rasa cemas dan jumlah bintang keyakinan.',
     hint: 'Pilih jujur',
   },
   {
     id: 'S27',
     tag: 'COMMIT',
     speaker: 'Ketua Dewan',
-    avatar: '👑',
-    icon: '🤝',
     title: 'Komitmen ke depan',
-    say: 'Tuliskan rencana untuk terus meningkatkan kemampuan pemodelan matematikamu!',
+    say: 'Tuliskan rencana untuk meningkatkan kemampuan pemodelan matematikamu!',
     ins: 'Pilih rencana, lalu tulis satu komitmenmu.',
     hint: 'Pilih & tulis',
   },
@@ -93,10 +79,8 @@ const SCENES = [
     id: 'S28',
     tag: 'COMPLETE',
     speaker: 'Pemandu Bijak',
-    avatar: '🧭',
-    icon: '🏆',
     title: 'Episode 4 selesai!',
-    say: 'Selamat! Kamu telah menyelesaikan Episode 4. Kamu kini lebih siap menghadapi masalah nyata dengan pemodelan matematika!',
+    say: 'Kamu kini lebih siap menghadapi masalah nyata dengan pemodelan matematika!',
     ins: 'Lihat ringkasan, lalu selesaikan episode.',
     hint: 'Ringkasan',
   },
@@ -109,10 +93,10 @@ const GATE_ITEMS = [
 ] as const;
 
 const S21_ARTIFACTS = [
-  { k: 'understand', icon: '🧠', label: 'Memahami' },
-  { k: 'model', icon: '📐', label: 'Memodelkan' },
-  { k: 'validate', icon: '✅', label: 'Memvalidasi' },
-  { k: 'decide', icon: '👑', label: 'Memutuskan' },
+  { k: 'understand', Icon: BookOpen, label: 'Memahami' },
+  { k: 'model', Icon: Compass, label: 'Memodelkan' },
+  { k: 'validate', Icon: ShieldCheck, label: 'Memvalidasi' },
+  { k: 'decide', Icon: Crown, label: 'Memutuskan' },
 ] as const;
 
 const S22_LABELS: Record<string, string> = {
@@ -232,7 +216,7 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
         setFinished(true);
         onComplete(
           score,
-          `Refleksi Episode 4 selesai (${score}/80). Strategi: ${stratLabel} · Tantangan: ${challLabel} · Cemas: ${s26Anx || '-'}/5 · Keyakinan: ${'⭐'.repeat(Number(s26Conf) || 0) || '-'} · Rencana: ${planLabels.join(', ') || '-'}.`,
+          `Refleksi Episode 4 selesai (${score}/80). Strategi: ${stratLabel} · Tantangan: ${challLabel} · Cemas: ${s26Anx || '-'}/5 · Keyakinan: ${s26Conf || '-'}/5 · Rencana: ${planLabels.join(', ') || '-'}.`,
           [
             'Menyusun kembali siklus pemodelan matematika (Memahami–Memodelkan–Validasi–Memutuskan)',
             `Strategi pemodelan pilihan: ${stratLabel}`,
@@ -372,31 +356,27 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-6 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-3xl shadow-xs">
-            🏆
+        <div className="flex flex-col items-center gap-2.5 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-4 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 shadow-xs">
+            <Trophy className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">
+          <h3 className="font-display text-xl font-extrabold text-slate-900">
             Episode 4 Selesai!
           </h3>
-          <p className="max-w-lg text-sm leading-relaxed text-slate-700">
-            Kamu memahami masalah, membangun dan memvalidasi model, lalu mengambil keputusan yang
-            dapat dipertanggungjawabkan.
+          <p className="max-w-lg text-xs leading-relaxed text-slate-700 sm:text-sm">
+            Kamu memahami masalah, membangun dan memvalidasi model, lalu mengambil keputusan tepat.
           </p>
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-300 bg-white px-5 py-2.5 text-base font-extrabold text-amber-800 shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-4 py-1.5 text-sm font-extrabold text-amber-800 shadow-xs">
             <Sparkles className="h-4 w-4 text-amber-600" aria-hidden="true" />
             <span>Skor refleksi: {score} / 80</span>
           </div>
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white/90 p-3.5 text-left text-xs font-semibold text-slate-700">
+          <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white/90 p-2.5 text-left text-[11px] font-semibold text-slate-700">
             <p>
               <strong>Strategi:</strong> {stratLabel} · <strong>Tantangan:</strong> {challLabel}
             </p>
-            <p className="mt-1">
+            <p className="mt-0.5">
               <strong>Cemas:</strong> {s26Anx || '-'}/5 · <strong>Keyakinan:</strong>{' '}
-              {'⭐'.repeat(Number(s26Conf) || 0) || '-'}
-            </p>
-            <p className="mt-1">
-              <strong>Rencana:</strong> {planLabels.join(', ') || '-'}
+              {s26Conf || '-'}/5 · <strong>Rencana:</strong> {planLabels.join(', ') || '-'}
             </p>
           </div>
         </div>
@@ -405,39 +385,37 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
 
     if (scene.id === 'S21') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-sm font-bold text-amber-950">
-            Kamu telah menyelesaikan 4 misi! Mari refleksikan apa yang telah kamu pelajari.
+        <div className="flex flex-col gap-3">
+          <div className="rounded-xl border border-amber-200 bg-amber-50/75 px-3 py-2 text-xs font-bold text-amber-950 sm:text-sm">
+            Kamu telah menyelesaikan 4 misi! Mari refleksikan perjalananmu.
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {S21_ARTIFACTS.map((item) => {
-              const done = s21Done.has(item.k);
+          <div className="grid grid-cols-4 gap-2">
+            {S21_ARTIFACTS.map(({ k, Icon, label }) => {
+              const done = s21Done.has(k);
               return (
                 <button
-                  key={item.k}
+                  key={k}
                   type="button"
                   disabled={mode === 'next'}
                   onClick={() => {
                     play('click');
                     setS21Done((prev) => {
                       const next = new Set(prev);
-                      if (next.has(item.k)) next.delete(item.k);
-                      else next.add(item.k);
+                      if (next.has(k)) next.delete(k);
+                      else next.add(k);
                       return next;
                     });
                   }}
-                  className={`flex min-h-[96px] flex-col items-center justify-center gap-2 rounded-2xl border-2 p-3 text-center transition-all ${
+                  className={`flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-xl border-2 p-2 text-center transition-all ${
                     done
                       ? 'border-emerald-400 bg-emerald-50 text-emerald-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
                   }`}
                 >
-                  <span className="text-3xl" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                  <span className="text-xs font-extrabold sm:text-sm">{item.label}</span>
-                  {done && <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />}
+                  <Icon className="h-5 w-5 text-amber-700" aria-hidden="true" />
+                  <span className="text-xs font-extrabold">{label}</span>
+                  {done && <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />}
                 </button>
               );
             })}
@@ -448,12 +426,8 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
 
     if (scene.id === 'S22') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-sm font-bold text-amber-950">
-            Susun urutan proses pemodelan yang benar!
-          </div>
-
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="flex flex-col gap-2.5">
+          <div className="grid grid-cols-2 gap-2">
             {S22_DISPLAY_ORDER.map((k) => {
               const orderIdx = s22Seq.indexOf(k);
               const selected = orderIdx > -1;
@@ -469,7 +443,7 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
                       prev.includes(k) ? prev.filter((item) => item !== k) : [...prev, k],
                     );
                   }}
-                  className={`flex min-h-[48px] items-center justify-between gap-2 rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`flex min-h-[40px] items-center justify-between gap-2 rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all sm:text-sm ${
                     selected
                       ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -477,7 +451,7 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
                 >
                   <span>{S22_LABELS[k]}</span>
                   {selected && (
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-600 text-xs font-extrabold text-white">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-600 text-[10px] font-extrabold text-white">
                       {orderIdx + 1}
                     </span>
                   )}
@@ -486,13 +460,13 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
             })}
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2">
             {[0, 1, 2, 3].map((slotIdx) => {
               const k = s22Seq[slotIdx];
               return (
                 <div
                   key={slotIdx}
-                  className={`flex min-h-[44px] items-center rounded-xl border px-3 py-2 text-xs font-bold sm:text-sm ${
+                  className={`flex min-h-[36px] items-center rounded-xl border px-2.5 py-1.5 text-xs font-bold ${
                     k
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
                       : 'border-dashed border-slate-300 bg-slate-50 text-slate-500'
@@ -511,12 +485,8 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
 
     if (scene.id === 'S23') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-sm font-bold text-amber-950">
-            Pilih pernyataan yang benar tentang pemodelan!
-          </div>
-
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {[
               { k: 'a', label: 'Model menghubungkan situasi nyata dengan matematika.' },
               { k: 'b', label: 'Hasil perhitungan perlu divalidasi terhadap konteks.' },
@@ -540,7 +510,7 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
                       return next;
                     });
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -557,11 +527,7 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
 
     if (scene.id === 'S24') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-sm font-bold text-amber-950">
-            Strategi mana yang paling membantumu?
-          </div>
-
+        <div className="flex flex-col gap-2.5">
           <div className="grid grid-cols-2 gap-2">
             {S24_STRATEGIES.map((item) => {
               const selected = s24Strat === item.k;
@@ -575,54 +541,7 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
                     setS24Strat(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-3 py-2.5 text-sm font-extrabold transition-all ${
-                    selected
-                      ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <textarea
-            rows={3}
-            disabled={mode === 'next'}
-            value={s24Note}
-            onChange={(e) => {
-              setS24Note(e.target.value);
-              setFeedback(null);
-            }}
-            placeholder="Strategi itu membantuku karena …"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
-          />
-        </div>
-      );
-    }
-
-    if (scene.id === 'S25') {
-      return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-sm font-bold text-amber-950">
-            Bagian mana yang paling menantang bagimu?
-          </div>
-
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {S25_CHALLENGES.map((item) => {
-              const selected = s25Chall === item.k;
-              return (
-                <button
-                  key={item.k}
-                  type="button"
-                  disabled={mode === 'next'}
-                  onClick={() => {
-                    play('click');
-                    setS25Chall(item.k);
-                    setFeedback(null);
-                  }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-xs font-extrabold transition-all sm:text-sm ${
                     selected
                       ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -637,10 +556,53 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
           <textarea
             rows={2}
             disabled={mode === 'next'}
+            value={s24Note}
+            onChange={(e) => {
+              setS24Note(e.target.value);
+              setFeedback(null);
+            }}
+            placeholder="Strategi itu membantuku karena …"
+            className="w-full rounded-xl border-2 border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none sm:text-sm"
+          />
+        </div>
+      );
+    }
+
+    if (scene.id === 'S25') {
+      return (
+        <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+            {S25_CHALLENGES.map((item) => {
+              const selected = s25Chall === item.k;
+              return (
+                <button
+                  key={item.k}
+                  type="button"
+                  disabled={mode === 'next'}
+                  onClick={() => {
+                    play('click');
+                    setS25Chall(item.k);
+                    setFeedback(null);
+                  }}
+                  className={`min-h-[38px] rounded-xl border-2 px-2.5 py-1.5 text-left text-xs font-bold transition-all ${
+                    selected
+                      ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
+                      : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <input
+            type="text"
+            disabled={mode === 'next'}
             value={s25Note}
             onChange={(e) => setS25Note(e.target.value)}
-            placeholder="Mengapa bagian itu terasa sulit? (boleh dikosongkan)"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
+            placeholder="Mengapa bagian itu terasa sulit? (opsional)"
+            className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none sm:text-sm"
           />
         </div>
       );
@@ -648,13 +610,13 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
 
     if (scene.id === 'S26') {
       return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2.5">
           <div>
-            <p className="mb-2 text-sm font-extrabold text-slate-800">
+            <p className="mb-1 text-xs font-extrabold text-slate-800">
               Seberapa cemas kamu saat menghadapi masalah pemodelan?
             </p>
-            <div className="grid grid-cols-5 gap-2">
-              {['😌', '🙂', '😐', '😟', '😰'].map((emoji, idx) => {
+            <div className="grid grid-cols-5 gap-1.5">
+              {['Tenang', 'Santai', 'Biasa', 'Agak cemas', 'Cemas'].map((label, idx) => {
                 const key = String(idx + 1);
                 const selected = s26Anx === key;
                 return (
@@ -667,13 +629,14 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
                       setS26Anx(key);
                       setFeedback(null);
                     }}
-                    className={`flex min-h-[54px] flex-col items-center justify-center rounded-2xl border-2 text-2xl transition-all ${
+                    className={`flex min-h-[42px] flex-col items-center justify-center rounded-xl border-2 px-1 py-1 text-[11px] font-extrabold transition-all ${
                       selected
-                        ? 'border-amber-500 bg-amber-50 shadow-xs'
-                        : 'border-slate-200 bg-white hover:border-amber-300'
+                        ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-amber-300'
                     }`}
                   >
-                    <span>{emoji}</span>
+                    <span>{key}</span>
+                    <span className="text-[10px] font-bold">{label}</span>
                   </button>
                 );
               })}
@@ -681,10 +644,10 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-extrabold text-slate-800">
+            <p className="mb-1 text-xs font-extrabold text-slate-800">
               Seberapa yakin kamu bisa menyelesaikan masalah pemodelan?
             </p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-5">
+            <div className="grid grid-cols-5 gap-1.5">
               {[1, 2, 3, 4, 5].map((n) => {
                 const key = String(n);
                 const selected = s26Conf === key;
@@ -693,18 +656,21 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
                     key={key}
                     type="button"
                     disabled={mode === 'next'}
+                    aria-label={`${n} bintang`}
                     onClick={() => {
                       play('star');
                       setS26Conf(key);
                       setFeedback(null);
                     }}
-                    className={`min-h-[48px] rounded-2xl border-2 px-2 py-2 text-sm font-bold transition-all ${
+                    className={`flex min-h-[40px] items-center justify-center gap-0.5 rounded-xl border-2 px-1 py-1 text-xs font-bold transition-all ${
                       selected
                         ? 'border-amber-500 bg-amber-50 shadow-xs'
                         : 'border-slate-200 bg-white hover:border-amber-300'
                     }`}
                   >
-                    {'⭐'.repeat(n)}
+                    {Array.from({ length: n }, (_, i) => (
+                      <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-500" aria-hidden="true" />
+                    ))}
                   </button>
                 );
               })}
@@ -716,12 +682,8 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
 
     if (scene.id === 'S27') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-sm font-bold text-amber-950">
-            Apa yang akan kamu lakukan agar lebih baik dalam pemodelan?
-          </div>
-
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2.5">
+          <div className="grid grid-cols-2 gap-1.5">
             {S27_PLANS.map((item) => {
               const selected = s27Plans.has(item.k);
               return (
@@ -739,7 +701,7 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
                       return next;
                     });
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[38px] rounded-xl border-2 px-2.5 py-1.5 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -752,7 +714,7 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
           </div>
 
           <textarea
-            rows={3}
+            rows={2}
             disabled={mode === 'next'}
             value={s27Commit}
             onChange={(e) => {
@@ -760,28 +722,26 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
               setFeedback(null);
             }}
             placeholder="Saya akan …"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
+            className="w-full rounded-xl border-2 border-slate-200 bg-white p-2.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none sm:text-sm"
           />
         </div>
       );
     }
 
     return (
-      <div className="flex flex-col gap-4">
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/75 px-4 py-3 text-sm font-bold text-emerald-950">
+      <div className="flex flex-col gap-3">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/75 px-3 py-2 text-xs font-bold text-emerald-950 sm:text-sm">
           Episode 4 Selesai!
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        <div className="grid grid-cols-5 gap-1.5">
           {['Memahami', 'Memodelkan', 'Memvalidasi', 'Memutuskan', 'Refleksi'].map((label) => (
             <div
               key={label}
-              className="flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-2.5 text-center"
+              className="flex min-h-[68px] flex-col items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50/80 p-1.5 text-center"
             >
-              <span className="text-2xl" aria-hidden="true">
-                🏅
-              </span>
-              <span className="text-xs font-extrabold text-emerald-950">{label}</span>
+              <Award className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+              <span className="text-[11px] font-extrabold text-emerald-950">{label}</span>
             </div>
           ))}
         </div>
@@ -791,16 +751,13 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
 
   return (
     <MissionShell
-      missionBadge="EPISODE REFLECTION (E4)"
-      missionTitle="The Chamber of Modelling Wisdom · Ruang Kebijaksanaan Model"
-      missionSubtitle="Merefleksikan pengalaman pemodelan, strategi, validasi, revisi, keputusan, serta perkembangan pemahaman dan kepercayaan diri selama Episode 4."
+      missionBadge="EPISODE 4 · RUANG REFLEKSI"
+      missionTitle="Ruang Kebijaksanaan Model"
       stageLabel={scene.tag}
       stageTip={scene.hint}
-      stageFooter="Musik tenang mengiringi ruang refleksi · Semua jawaban jujur dihargai"
       sceneLabel={`ADEGAN ${scene.id}`}
       progressLabel={`${sceneIndex + 1} dari ${SCENES.length} · Skor ${score}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
       kicker={scene.tag}
       title={finished ? 'Episode 4 Selesai!' : scene.title}
       description={finished ? 'Luar biasa! Sampai jumpa di Episode 5.' : scene.ins}
@@ -818,11 +775,10 @@ export function E04Reflection({ onComplete, onRecordWrong, onBackToMap }: E04Ref
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
-          <NpcDialogCard avatar={scene.avatar} speaker={scene.speaker} text={scene.say} />
+        <div className="flex flex-col gap-2">
+          <NpcDialogCard speaker={scene.speaker} text={scene.say} />
           <DidacticalGatePanel
             title="Indikator Keberhasilan Refleksi"
             items={GATE_ITEMS}

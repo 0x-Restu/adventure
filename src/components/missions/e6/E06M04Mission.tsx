@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Check, Sparkles, Square, SquareCheck, Star, X } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -26,12 +26,10 @@ const SCENES = [
     id: 'E6-S16',
     tag: 'CHALLENGE',
     speaker: 'Dewan Benteng Integrasi',
-    avatar: '🏰',
-    icon: '📜',
     title: 'Hadapi tantangan terpadu',
-    say: 'Selamat datang di Citadel of Integrated Thinking! Di sini semua yang sudah kamu pelajari bekerja bersama. Baca tantangannya dengan teliti.',
+    say: 'Selamat datang di Citadel of Integrated Thinking! Baca tantangannya dengan teliti.',
     sayDone: 'Semua kepingan sudah terhubung. Dari sini kita bisa menyusun jalan keluar.',
-    ins: 'Kelompokkan tiap kartu: diketahui, ditanyakan, atau tidak perlu. Lalu pilih konsep matematika yang akan kamu butuhkan.',
+    ins: 'Kelompokkan tiap kartu dan pilih konsep matematika yang dibutuhkan.',
     stageHint: 'Kenali informasi dan konsepnya',
     gate: 'connect',
   },
@@ -39,12 +37,10 @@ const SCENES = [
     id: 'E6-S17',
     tag: 'STRUCTURE',
     speaker: 'Dewan Benteng Integrasi',
-    avatar: '🏰',
-    icon: '📐',
     title: 'Susun dan modelkan masalah',
-    say: 'Sebelum menghitung, susun dulu masalahnya: apa yang diketahui, apa yang ditanya, bagaimana modelnya, dan strategi apa yang dipakai.',
-    sayDone: 'Masalah sudah tertata rapi. Model dan strategimu akan menjadi peta untuk perhitungan.',
-    ins: 'Lengkapi keempat bagian: Diketahui, Ditanya, Model, dan Strategi. Pakai ketuk atau pilih.',
+    say: 'Susun dulu masalahnya: diketahui, ditanya, model, dan strateginya.',
+    sayDone: 'Masalah sudah tertata rapi. Model dan strategimu siap untuk perhitungan.',
+    ins: 'Lengkapi keempat bagian: Diketahui, Ditanya, Model, dan Strategi.',
     stageHint: 'Isi Diketahui, Ditanya, Model, Strategi',
     gate: 'model',
   },
@@ -52,12 +48,10 @@ const SCENES = [
     id: 'E6-S18',
     tag: 'REASON',
     speaker: 'Dewan Benteng Integrasi',
-    avatar: '🏰',
-    icon: '⚖️',
     title: 'Bernalar lewat model',
-    say: 'Saatnya menghitung sepanjang model yang sudah kamu susun. Setiap langkah perlu dihitung dan dijelaskan alasannya.',
-    sayDone: 'Setiap langkah punya hasil dan punya alasan. Itulah bernalar lewat model.',
-    ins: 'Hitung tahap demi tahap. Setelah hitungan benar, pilih alasan yang menjelaskan mengapa langkah itu benar.',
+    say: 'Saatnya menghitung sepanjang model. Setiap langkah perlu hasil dan alasan.',
+    sayDone: 'Setiap langkah punya hasil dan alasan. Itulah bernalar lewat model.',
+    ins: 'Hitung tahap demi tahap, lalu pilih alasan mengapa langkah itu benar.',
     stageHint: 'Hitung dan jelaskan tiap langkah',
     gate: 'strategy',
   },
@@ -65,12 +59,10 @@ const SCENES = [
     id: 'E6-S19',
     tag: 'VALIDATE',
     speaker: 'Dewan Benteng Integrasi',
-    avatar: '🏰',
-    icon: '🛡️',
     title: 'Validasi dan uji hasilmu',
-    say: 'Apakah hasilmu masuk akal? Ayo uji dari beberapa sisi, lalu coba kondisi yang berbeda.',
-    sayDone: 'Hasilmu lolos semua pengujian, dan strateginya terbukti berlaku untuk total jus yang berbeda.',
-    ins: 'Lakukan cek jumlah, cek rasio, dan cek konteks, lalu coba kondisi lain. Kamu boleh memeriksa sebagian dulu.',
+    say: 'Apakah hasilmu masuk akal? Uji dari beberapa sisi dan coba kondisi 9 L.',
+    sayDone: 'Hasilmu lolos semua pengujian dan berlaku untuk total jus berbeda.',
+    ins: 'Lakukan cek jumlah, cek rasio, cek konteks, dan kondisi total 9 L.',
     stageHint: 'Empat cara menguji hasil',
     gate: 'validate',
   },
@@ -78,12 +70,10 @@ const SCENES = [
     id: 'E6-S20',
     tag: 'PRESENT',
     speaker: 'Dewan Benteng Integrasi',
-    avatar: '🏰',
-    icon: '👑',
     title: 'Presentasikan solusi terpadu',
-    say: 'Kini saatnya menyampaikan solusimu kepada seisi benteng. Susun presentasi yang runtut, lengkap, dan meyakinkan.',
+    say: 'Susun presentasi yang runtut, lengkap, dan meyakinkan untuk seluruh benteng.',
     sayDone: 'Presentasimu utuh. Integrated Thinking Crown kini milikmu.',
-    ins: 'Pilih kalimat terbaik untuk setiap bagian presentasi, lalu tuliskan kesimpulanmu dengan kata-katamu sendiri.',
+    ins: 'Pilih kalimat terbaik untuk tiap bagian presentasi dan tulis kesimpulanmu.',
     stageHint: 'Susun Format Presentasi Solusi',
     gate: 'communicate',
   },
@@ -402,6 +392,7 @@ export function E06M04Mission({
   const [s19Status, setS19Status] = useState<Record<string, 'ok' | 'bad'>>({});
 
   // S20
+  const [s20Tab, setS20Tab] = useState<'part1' | 'part2'>('part1');
   const [s20Sec, setS20Sec] = useState<Record<string, number>>({});
   const [s20Concl, setS20Concl] = useState('');
   const [s20Tries, setS20Tries] = useState(0);
@@ -888,6 +879,11 @@ export function E06M04Mission({
     // E6-S20
     const miss = SEC20.filter((s) => s20Sec[s.id] == null);
     if (miss.length > 0 || s20Concl.trim().length < 10) {
+      if (miss.some((s) => SEC20.findIndex((x) => x.id === s.id) < 3)) {
+        setS20Tab('part1');
+      } else {
+        setS20Tab('part2');
+      }
       recordFail(
         miss.length > 0
           ? `Bagian yang masih kosong: ${miss.map((s) => s.t).join(', ')}.`
@@ -967,6 +963,7 @@ export function E06M04Mission({
     setV4C('');
     setV4Opt(null);
     setS19Status({});
+    setS20Tab('part1');
     setS20Sec({});
     setS20Concl('');
     setS20Tries(0);
@@ -979,22 +976,29 @@ export function E06M04Mission({
     if (finished) {
       const stars = score >= 85 ? 3 : score >= 65 ? 2 : 1;
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-6 text-center">
-          <CrownSvg lit={5} size={120} />
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">
-            Misi 4 Tuntas · Integrated Thinking Crown Didapat!
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-3.5 text-center sm:p-4">
+          <CrownSvg lit={5} size={76} />
+          <h3 className="font-display text-lg font-extrabold text-slate-900 sm:text-xl">
+            Misi 4 Tuntas - Integrated Thinking Crown Didapat!
           </h3>
-          <div className="text-2xl tracking-wider text-amber-500" aria-label={`${stars} dari 3 bintang`}>
-            {'★'.repeat(stars)}
-            <span className="text-slate-300">{'★'.repeat(3 - stars)}</span>
+          <div className="flex items-center gap-1" aria-label={`${stars} dari 3 bintang`}>
+            {[0, 1, 2].map((i) => (
+              <Star
+                key={i}
+                className={`h-5 w-5 ${i < stars ? 'fill-amber-400 text-amber-500' : 'text-slate-300'}`}
+                aria-hidden="true"
+              />
+            ))}
           </div>
-          <p className="max-w-lg text-sm leading-relaxed text-slate-700">
-            Kamu menghubungkan konsep, menyusun model, bernalar, memvalidasi, lalu mempresentasikan
-            solusi utuh. Itulah berpikir terpadu.
+          <p className="max-w-lg text-xs leading-relaxed text-slate-700 sm:text-sm">
+            Kamu menghubungkan konsep, menyusun model, bernalar, memvalidasi, dan mempresentasikan
+            solusi utuh.
           </p>
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-300 bg-white px-5 py-2.5 text-base font-extrabold text-amber-900 shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-4 py-1.5 text-sm font-extrabold text-amber-900 shadow-xs">
             <Sparkles className="h-4 w-4 text-amber-600" aria-hidden="true" />
-            <span>Skor: {score} / 100 · Rubrik Presentasi: {presScore}/100</span>
+            <span>
+              Skor: {score}/100 | Rubrik: {presScore}/100
+            </span>
           </div>
         </div>
       );
@@ -1002,110 +1006,126 @@ export function E06M04Mission({
 
     if (scene.id === 'E6-S16') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/75 p-4 text-sm font-semibold leading-relaxed text-slate-800">
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-sky-200 bg-sky-50/75 px-3 py-2 text-xs font-semibold leading-snug text-slate-800">
             <p>
-              Tiga wilayah di Kerajaan Pengetahuan akan dibagikan 7,5 liter jus buah. Sebanyak{' '}
-              <StackedFrac n={2} d={5} size="sm" /> dari seluruh jus dipakai bersama untuk acara
-              bersama. Sisa jus dibagikan ke 3 wilayah dengan perbandingan 3 : 2 : 1. Berapa liter
-              jus yang diterima setiap wilayah?
+              Tiga wilayah dibagikan 7,5 liter jus buah. Sebanyak{' '}
+              <StackedFrac n={2} d={5} size="sm" /> dipakai acara bersama. Sisa jus dibagi ke 3
+              wilayah dengan rasio 3 : 2 : 1. Berapa liter jus tiap wilayah?
             </p>
             {s16Support && (
-              <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-bold text-amber-950">
-                <p className="uppercase">Informasi Pendukung</p>
-                <ul className="mt-1 list-disc pl-4 font-semibold">
-                  <li>Total jus = 7,5 L</li>
-                  <li>Dipakai bersama = 2/5</li>
-                  <li>Rasio wilayah = 3 : 2 : 1</li>
-                </ul>
-              </div>
+              <p className="mt-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] font-bold text-amber-950">
+                Info pendukung: Total = 7,5 L | Dipakai bersama = 2/5 | Rasio = 3 : 2 : 1
+              </p>
             )}
           </div>
 
-          <div className="flex flex-col gap-2.5">
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-              Kartu informasi · kelompokkan satu per satu
-            </p>
-            {INFO16.map((c) => {
-              const s = s16Status1[c.id];
-              return (
-                <div
-                  key={c.id}
-                  className={`flex flex-col gap-2 rounded-2xl border-2 p-3 sm:flex-row sm:items-center sm:justify-between ${
-                    s === 'ok'
-                      ? 'border-emerald-400 bg-emerald-50/70'
-                      : s === 'bad'
-                        ? 'border-rose-400 bg-rose-50/70'
-                        : 'border-slate-200 bg-white'
-                  }`}
-                >
-                  <span className="text-xs font-bold text-slate-800 sm:text-sm">{c.t}</span>
-                  <div className="flex shrink-0 flex-wrap gap-1.5">
-                    {CLS16.map((k) => (
-                      <button
-                        key={k.id}
-                        type="button"
-                        disabled={isLocked}
-                        onClick={() => {
-                          play('click');
-                          setS16Cls((p) => ({ ...p, [c.id]: k.id }));
-                          setS16Status1((p) => {
-                            const n = { ...p };
-                            delete n[c.id];
-                            return n;
-                          });
-                        }}
-                        className={`min-h-[38px] rounded-xl border-2 px-2.5 py-1 text-xs font-extrabold transition-all ${
-                          s16Cls[c.id] === k.id
-                            ? 'border-sky-600 bg-sky-600 text-white'
-                            : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-300'
-                        }`}
-                      >
-                        {k.t}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Konsep yang kamu butuhkan</span>
-              {s16Status2 && (
-                <span className={s16Status2 === 'ok' ? 'text-emerald-700' : 'text-rose-700'}>
-                  {s16Status2 === 'ok' ? '✓ tepat' : '✕ perlu ditinjau'}
-                </span>
-              )}
-            </div>
-            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-              {CONC16.map((c) => {
-                const checked = s16Konsep.includes(c.id);
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="flex flex-col gap-1">
+              <p className="text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">
+                Kelompokkan kartu informasi
+              </p>
+              {INFO16.map((c) => {
+                const s = s16Status1[c.id];
                 return (
-                  <button
+                  <div
                     key={c.id}
-                    type="button"
-                    disabled={isLocked}
-                    aria-pressed={checked}
-                    onClick={() => {
-                      play('click');
-                      setS16Konsep((prev) =>
-                        prev.includes(c.id) ? prev.filter((x) => x !== c.id) : [...prev, c.id],
-                      );
-                      setS16Status2('');
-                    }}
-                    className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
-                      checked
-                        ? 'border-sky-600 bg-sky-50 text-sky-950'
-                        : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
+                    className={`flex items-center justify-between gap-1.5 rounded-xl border p-1.5 ${
+                      s === 'ok'
+                        ? 'border-emerald-400 bg-emerald-50/70'
+                        : s === 'bad'
+                          ? 'border-rose-400 bg-rose-50/70'
+                          : 'border-slate-200 bg-white'
                     }`}
                   >
-                    {checked ? '☑ ' : '☐ '}
-                    {c.t}
-                  </button>
+                    <span className="text-[11px] leading-tight font-bold text-slate-800">
+                      {c.t}
+                    </span>
+                    <div className="flex shrink-0 gap-1">
+                      {CLS16.map((k) => (
+                        <button
+                          key={k.id}
+                          type="button"
+                          disabled={isLocked}
+                          onClick={() => {
+                            play('click');
+                            setS16Cls((p) => ({ ...p, [c.id]: k.id }));
+                            setS16Status1((p) => {
+                              const n = { ...p };
+                              delete n[c.id];
+                              return n;
+                            });
+                          }}
+                          className={`min-h-[26px] rounded-lg border px-1.5 py-0.5 text-[10px] font-extrabold transition-all ${
+                            s16Cls[c.id] === k.id
+                              ? 'border-sky-600 bg-sky-600 text-white'
+                              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-300'
+                          }`}
+                        >
+                          {k.id === 'known' ? 'Diketahui' : k.id === 'asked' ? 'Ditanya' : 'Skip'}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 );
               })}
+            </div>
+
+            <div className="flex flex-col rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1.5 flex items-center justify-between text-xs font-extrabold text-slate-900">
+                <span>Konsep yang dibutuhkan</span>
+                {s16Status2 && (
+                  <span
+                    className={`inline-flex items-center gap-0.5 text-[11px] ${
+                      s16Status2 === 'ok' ? 'text-emerald-700' : 'text-rose-700'
+                    }`}
+                  >
+                    {s16Status2 === 'ok' ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Tepat</span>
+                      </>
+                    ) : (
+                      <>
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Perlu ditinjau</span>
+                      </>
+                    )}
+                  </span>
+                )}
+              </div>
+              <div className="grid grid-cols-1 gap-1.5">
+                {CONC16.map((c) => {
+                  const checked = s16Konsep.includes(c.id);
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      disabled={isLocked}
+                      aria-pressed={checked}
+                      onClick={() => {
+                        play('click');
+                        setS16Konsep((prev) =>
+                          prev.includes(c.id) ? prev.filter((x) => x !== c.id) : [...prev, c.id],
+                        );
+                        setS16Status2('');
+                      }}
+                      className={`flex min-h-[30px] items-center gap-1.5 rounded-lg border px-2 py-1 text-left text-[11px] font-bold transition-all ${
+                        checked
+                          ? 'border-sky-600 bg-sky-50 text-sky-950'
+                          : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
+                      }`}
+                    >
+                      {checked ? (
+                        <SquareCheck className="h-3.5 w-3.5 shrink-0 text-sky-700" aria-hidden="true" />
+                      ) : (
+                        <Square className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                      )}
+                      <span>{c.t}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -1118,216 +1138,224 @@ export function E06M04Mission({
         if (!s) return null;
         return (
           <span
-            className={`text-xs font-extrabold ${
+            className={`inline-flex items-center gap-0.5 text-[11px] font-extrabold ${
               s === 'ok' ? 'text-emerald-700' : s === 'bad' ? 'text-rose-700' : 'text-amber-700'
             }`}
           >
-            {s === 'ok' ? '✓ tepat' : s === 'bad' ? '✕ perlu ditinjau' : '≈ hampir'}
+            {s === 'ok' ? (
+              <>
+                <Check className="h-3 w-3" aria-hidden="true" />
+                <span>Tepat</span>
+              </>
+            ) : s === 'bad' ? (
+              <>
+                <X className="h-3 w-3" aria-hidden="true" />
+                <span>Tinjau</span>
+              </>
+            ) : (
+              <span>Hampir</span>
+            )}
           </span>
         );
       };
 
       return (
-        <div className="flex flex-col gap-3.5">
-          <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">
-            Papan penyusunan masalah
-          </p>
-
-          {/* Diketahui */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Diketahui</span>
-              {badge('kenal')}
-            </div>
-            <div className="flex flex-col gap-2 text-xs font-bold text-slate-800 sm:text-sm">
-              <label className="flex flex-wrap items-center gap-2">
-                <span>Total jus =</span>
-                <input
-                  type="text"
-                  disabled={isLocked}
-                  value={s17Total}
-                  onChange={(e) => {
-                    setS17Total(e.target.value);
-                    setS17Status((p) => {
-                      const n = { ...p };
-                      delete n.kenal;
-                      return n;
-                    });
-                  }}
-                  placeholder="total jus"
-                  className="min-h-[42px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
-                />
-                <span>liter</span>
-              </label>
-              <label className="flex flex-wrap items-center gap-2">
-                <span>Bagian yang dipakai bersama =</span>
-                <input
-                  type="text"
-                  disabled={isLocked}
-                  value={s17Pakai}
-                  onChange={(e) => {
-                    setS17Pakai(e.target.value);
-                    setS17Status((p) => {
-                      const n = { ...p };
-                      delete n.kenal;
-                      return n;
-                    });
-                  }}
-                  placeholder="2/5 atau 0,4"
-                  className="min-h-[42px] w-28 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
-                />
-              </label>
-              <div className="flex flex-wrap items-center gap-2">
-                <span>Rasio tiga wilayah =</span>
-                <input
-                  type="text"
-                  disabled={isLocked}
-                  value={s17R1}
-                  onChange={(e) => setS17R1(e.target.value)}
-                  placeholder="A"
-                  className="min-h-[42px] w-14 rounded-xl border-2 border-slate-300 bg-white text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
-                />
-                <span>:</span>
-                <input
-                  type="text"
-                  disabled={isLocked}
-                  value={s17R2}
-                  onChange={(e) => setS17R2(e.target.value)}
-                  placeholder="B"
-                  className="min-h-[42px] w-14 rounded-xl border-2 border-slate-300 bg-white text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
-                />
-                <span>:</span>
-                <input
-                  type="text"
-                  disabled={isLocked}
-                  value={s17R3}
-                  onChange={(e) => setS17R3(e.target.value)}
-                  placeholder="C"
-                  className="min-h-[42px] w-14 rounded-xl border-2 border-slate-300 bg-white text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
-                />
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            {/* Diketahui */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-xs font-extrabold text-slate-900">
+                <span>Diketahui</span>
+                {badge('kenal')}
               </div>
-            </div>
-            <p className="mt-1.5 text-[11px] font-medium text-slate-500">
-              Bagian boleh ditulis sebagai pecahan (misalnya 2/5) atau desimal.
-            </p>
-          </div>
-
-          {/* Ditanya */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Ditanya</span>
-              {badge('tanya')}
-            </div>
-            <div className="flex flex-col gap-1.5">
-              {TANYA17.map((q) => (
-                <button
-                  key={q.id}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setS17Tanya(q.id);
-                    setS17Status((p) => {
-                      const n = { ...p };
-                      delete n.tanya;
-                      return n;
-                    });
-                  }}
-                  className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
-                    s17Tanya === q.id
-                      ? 'border-sky-500 bg-sky-50 text-sky-950'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
-                  }`}
-                >
-                  {q.t}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Model */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Model</span>
-              {badge('model')}
-            </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {MODELS17.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setS17Model(m.id);
-                    setS17Status((p) => {
-                      const n = { ...p };
-                      delete n.model;
-                      return n;
-                    });
-                  }}
-                  className={`flex flex-col items-center gap-2 rounded-2xl border-2 p-2.5 text-center transition-all ${
-                    s17Model === m.id
-                      ? 'border-sky-500 bg-sky-50 text-sky-950'
-                      : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
-                  }`}
-                >
-                  <ModelOptionSvg kind={m.id} />
-                  <span className="text-xs font-bold">{m.t}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Strategi */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Strategi: urutan langkah</span>
-              {badge('strategi')}
-            </div>
-            <div className="flex flex-col gap-2">
-              {[0, 1, 2].map((i) => (
-                <label key={i} className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-extrabold text-white">
-                    {i + 1}
-                  </span>
-                  <select
+              <div className="flex flex-col gap-1.5 text-xs font-bold text-slate-800">
+                <label className="flex items-center gap-1.5">
+                  <span className="shrink-0">Total jus =</span>
+                  <input
+                    type="text"
                     disabled={isLocked}
-                    aria-label={`Langkah ${i + 1}`}
-                    value={s17Order[i]}
+                    value={s17Total}
                     onChange={(e) => {
-                      const v = e.target.value;
-                      setS17Order((prev) => {
-                        const n = [...prev] as [string, string, string];
-                        n[i] = v;
+                      setS17Total(e.target.value);
+                      setS17Status((p) => {
+                        const n = { ...p };
+                        delete n.kenal;
                         return n;
                       });
+                    }}
+                    placeholder="7,5"
+                    className="min-h-[30px] w-16 rounded-lg border border-slate-300 bg-white px-1.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                  />
+                  <span>L</span>
+                </label>
+                <label className="flex items-center gap-1.5">
+                  <span className="shrink-0">Dipakai bersama =</span>
+                  <input
+                    type="text"
+                    disabled={isLocked}
+                    value={s17Pakai}
+                    onChange={(e) => {
+                      setS17Pakai(e.target.value);
                       setS17Status((p) => {
-                        const nx = { ...p };
-                        delete nx.strategi;
-                        return nx;
+                        const n = { ...p };
+                        delete n.kenal;
+                        return n;
                       });
                     }}
-                    className="min-h-[44px] w-full rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:border-sky-500 focus:outline-none"
-                  >
-                    <option value="">— pilih langkah —</option>
-                    {OPT17.map((o) => (
-                      <option key={o.id} value={o.id}>
-                        {o.t}
-                      </option>
-                    ))}
-                  </select>
+                    placeholder="2/5"
+                    className="min-h-[30px] w-20 rounded-lg border border-slate-300 bg-white px-1.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                  />
                 </label>
-              ))}
+                <div className="flex items-center gap-1">
+                  <span className="shrink-0">Rasio =</span>
+                  <input
+                    type="text"
+                    disabled={isLocked}
+                    value={s17R1}
+                    onChange={(e) => setS17R1(e.target.value)}
+                    placeholder="A"
+                    className="min-h-[30px] w-10 rounded-lg border border-slate-300 bg-white text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                  />
+                  <span>:</span>
+                  <input
+                    type="text"
+                    disabled={isLocked}
+                    value={s17R2}
+                    onChange={(e) => setS17R2(e.target.value)}
+                    placeholder="B"
+                    className="min-h-[30px] w-10 rounded-lg border border-slate-300 bg-white text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                  />
+                  <span>:</span>
+                  <input
+                    type="text"
+                    disabled={isLocked}
+                    value={s17R3}
+                    onChange={(e) => setS17R3(e.target.value)}
+                    placeholder="C"
+                    className="min-h-[30px] w-10 rounded-lg border border-slate-300 bg-white text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Ditanya */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-xs font-extrabold text-slate-900">
+                <span>Ditanya</span>
+                {badge('tanya')}
+              </div>
+              <div className="flex flex-col gap-1">
+                {TANYA17.map((q) => (
+                  <button
+                    key={q.id}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => {
+                      play('click');
+                      setS17Tanya(q.id);
+                      setS17Status((p) => {
+                        const n = { ...p };
+                        delete n.tanya;
+                        return n;
+                      });
+                    }}
+                    className={`min-h-[28px] rounded-lg border px-2 py-1 text-left text-[11px] leading-tight font-bold transition-all ${
+                      s17Tanya === q.id
+                        ? 'border-sky-500 bg-sky-50 text-sky-950'
+                        : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
+                    }`}
+                  >
+                    {q.t}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          {isLocked && (
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3">
-              <p className="mb-2 text-xs font-extrabold text-emerald-900 uppercase">Modelmu</p>
-              <CouncilBarSvg stage={0} />
+          <div className="flex flex-col gap-2">
+            {/* Model */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-xs font-extrabold text-slate-900">
+                <span>Model</span>
+                {badge('model')}
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {MODELS17.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => {
+                      play('click');
+                      setS17Model(m.id);
+                      setS17Status((p) => {
+                        const n = { ...p };
+                        delete n.model;
+                        return n;
+                      });
+                    }}
+                    className={`flex flex-col items-center gap-1 rounded-xl border p-1.5 text-center transition-all ${
+                      s17Model === m.id
+                        ? 'border-sky-500 bg-sky-50 text-sky-950'
+                        : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
+                    }`}
+                  >
+                    <ModelOptionSvg kind={m.id} />
+                    <span className="text-[10px] leading-tight font-bold">{m.t}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          )}
+
+            {/* Strategi */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-xs font-extrabold text-slate-900">
+                <span>Strategi: urutan langkah</span>
+                {badge('strategi')}
+              </div>
+              <div className="flex flex-col gap-1">
+                {[0, 1, 2].map((i) => (
+                  <label key={i} className="flex items-center gap-1.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-800 text-[10px] font-extrabold text-white">
+                      {i + 1}
+                    </span>
+                    <select
+                      disabled={isLocked}
+                      aria-label={`Langkah ${i + 1}`}
+                      value={s17Order[i]}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setS17Order((prev) => {
+                          const n = [...prev] as [string, string, string];
+                          n[i] = v;
+                          return n;
+                        });
+                        setS17Status((p) => {
+                          const nx = { ...p };
+                          delete nx.strategi;
+                          return nx;
+                        });
+                      }}
+                      className="min-h-[30px] w-full rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-800 focus:border-sky-500 focus:outline-none"
+                    >
+                      <option value="">-- pilih langkah --</option>
+                      {OPT17.map((o) => (
+                        <option key={o.id} value={o.id}>
+                          {o.t}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {isLocked && (
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2">
+                <CouncilBarSvg stage={0} />
+              </div>
+            )}
+          </div>
         </div>
       );
     }
@@ -1335,32 +1363,29 @@ export function E06M04Mission({
     if (scene.id === 'E6-S18') {
       const stage = isLocked ? 3 : Math.min(3, s18K + (s18Phase === 'reason' ? 1 : 0));
       const known: string[] = [];
-      if (stage >= 1) known.push('Dipakai bersama = 3,0 L');
-      if (stage >= 2) known.push('Sisa jus = 4,5 L');
-      if (stage >= 3) known.push('A = 2,25 L · B = 1,5 L · C = 0,75 L');
+      if (stage >= 1) known.push('Dipakai = 3,0 L');
+      if (stage >= 2) known.push('Sisa = 4,5 L');
+      if (stage >= 3) known.push('A=2,25 L | B=1,5 L | C=0,75 L');
 
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/75 p-4">
-            <p className="mb-2 text-xs font-extrabold tracking-wide text-sky-900 uppercase">
-              Model yang sedang kamu kerjakan
-            </p>
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-sky-200 bg-sky-50/75 p-2">
             <CouncilBarSvg stage={stage} />
-            <p className="mt-2 text-xs font-semibold text-slate-600">
+            <p className="mt-1 text-[11px] font-semibold text-slate-600">
               {known.length > 0
-                ? `Sudah diketahui: ${known.join(' · ')}`
+                ? `Sudah diketahui: ${known.join(' | ')}`
                 : 'Belum ada hasil. Selesaikan tahap 1.'}
             </p>
           </div>
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-1.5">
             {STEPS18.map((step, k) => {
               const state = isLocked || k < s18K ? 'done' : k === s18K ? 'now' : 'wait';
               const calcDis = state !== 'now' || s18Phase === 'reason';
               return (
                 <div
                   key={step.title}
-                  className={`rounded-2xl border-2 p-3 transition-all ${
+                  className={`rounded-xl border p-2 transition-all ${
                     state === 'done'
                       ? 'border-emerald-300 bg-emerald-50/75'
                       : state === 'now'
@@ -1369,133 +1394,142 @@ export function E06M04Mission({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-800 text-xs font-extrabold text-white">
+                    <div className="flex items-center gap-1.5">
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-800 text-[10px] font-extrabold text-white">
                         {k + 1}
                       </span>
-                      <span className="text-sm font-extrabold text-slate-900">{step.title}</span>
+                      <span className="text-xs font-extrabold text-slate-900">{step.title}</span>
                     </div>
-                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-slate-700">
-                      {state === 'done'
-                        ? 'Benar dan beralasan ✓'
-                        : state === 'now'
-                          ? s18Phase === 'reason'
-                            ? 'Alasan'
-                            : 'Sekarang'
-                          : 'Terkunci'}
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 text-[10px] font-extrabold text-slate-700">
+                      {state === 'done' ? (
+                        <>
+                          <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />
+                          <span>
+                            {k === 0
+                              ? '3,0 L'
+                              : k === 1
+                                ? '4,5 L'
+                                : 'A=2,25 | B=1,5 | C=0,75'}
+                          </span>
+                        </>
+                      ) : state === 'now' ? (
+                        s18Phase === 'reason' ? (
+                          'Alasan'
+                        ) : (
+                          'Sekarang'
+                        )
+                      ) : (
+                        'Terkunci'
+                      )}
                     </span>
                   </div>
 
-                  <div className="mt-2.5 flex flex-col gap-2 text-sm font-bold text-slate-800">
-                    {k === 0 && (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span>
-                          <StackedFrac n={2} d={5} size="sm" /> × 7,5 =
-                        </span>
-                        <input
-                          type="text"
-                          disabled={calcDis}
-                          value={s18A0}
-                          onChange={(e) => setS18A0(e.target.value)}
-                          placeholder="hasil"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span>liter</span>
-                      </div>
-                    )}
-                    {k === 1 && (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span>7,5 − 3,0 =</span>
-                        <input
-                          type="text"
-                          disabled={calcDis}
-                          value={s18A1}
-                          onChange={(e) => setS18A1(e.target.value)}
-                          placeholder="hasil"
-                          className="min-h-[44px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
-                        />
-                        <span>liter</span>
-                      </div>
-                    )}
-                    {k === 2 && (
-                      <div className="flex flex-col gap-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span>Total bagian = 3 + 2 + 1 =</span>
+                  {state === 'now' && (
+                    <div className="mt-1.5 flex flex-col gap-1.5 text-xs font-bold text-slate-800">
+                      {k === 0 && (
+                        <div className="flex items-center gap-2">
+                          <span>
+                            <StackedFrac n={2} d={5} size="sm" /> × 7,5 =
+                          </span>
                           <input
                             type="text"
                             disabled={calcDis}
-                            value={s18N2}
-                            onChange={(e) => setS18N2(e.target.value)}
-                            placeholder="total bagian"
-                            className="min-h-[42px] w-28 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
-                          />
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span>Wilayah A (3 bagian) =</span>
-                          <input
-                            type="text"
-                            disabled={calcDis}
-                            value={s18A2}
-                            onChange={(e) => setS18A2(e.target.value)}
-                            placeholder="jus A"
-                            className="min-h-[42px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                            value={s18A0}
+                            onChange={(e) => setS18A0(e.target.value)}
+                            placeholder="hasil"
+                            className="min-h-[32px] w-20 rounded-lg border border-slate-300 bg-white px-2 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
                           />
                           <span>liter</span>
                         </div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span>Wilayah B (2 bagian) =</span>
+                      )}
+                      {k === 1 && (
+                        <div className="flex items-center gap-2">
+                          <span>7,5 − 3,0 =</span>
                           <input
                             type="text"
                             disabled={calcDis}
-                            value={s18B2}
-                            onChange={(e) => setS18B2(e.target.value)}
-                            placeholder="jus B"
-                            className="min-h-[42px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                            value={s18A1}
+                            onChange={(e) => setS18A1(e.target.value)}
+                            placeholder="hasil"
+                            className="min-h-[32px] w-20 rounded-lg border border-slate-300 bg-white px-2 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
                           />
                           <span>liter</span>
                         </div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span>Wilayah C (1 bagian) =</span>
-                          <input
-                            type="text"
-                            disabled={calcDis}
-                            value={s18C2}
-                            onChange={(e) => setS18C2(e.target.value)}
-                            placeholder="jus C"
-                            className="min-h-[42px] w-24 rounded-xl border-2 border-slate-300 bg-white px-2.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
-                          />
-                          <span>liter</span>
+                      )}
+                      {k === 2 && (
+                        <div className="grid grid-cols-2 gap-1.5">
+                          <label className="flex items-center gap-1">
+                            <span>Total bagian =</span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={s18N2}
+                              onChange={(e) => setS18N2(e.target.value)}
+                              placeholder="6"
+                              className="min-h-[30px] w-16 rounded-lg border border-slate-300 bg-white px-1.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                          </label>
+                          <label className="flex items-center gap-1">
+                            <span>A (3 bag) =</span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={s18A2}
+                              onChange={(e) => setS18A2(e.target.value)}
+                              placeholder="L"
+                              className="min-h-[30px] w-16 rounded-lg border border-slate-300 bg-white px-1.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                          </label>
+                          <label className="flex items-center gap-1">
+                            <span>B (2 bag) =</span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={s18B2}
+                              onChange={(e) => setS18B2(e.target.value)}
+                              placeholder="L"
+                              className="min-h-[30px] w-16 rounded-lg border border-slate-300 bg-white px-1.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                          </label>
+                          <label className="flex items-center gap-1">
+                            <span>C (1 bag) =</span>
+                            <input
+                              type="text"
+                              disabled={calcDis}
+                              value={s18C2}
+                              onChange={(e) => setS18C2(e.target.value)}
+                              placeholder="L"
+                              className="min-h-[30px] w-16 rounded-lg border border-slate-300 bg-white px-1.5 text-center font-extrabold focus:border-sky-500 focus:outline-none disabled:bg-slate-100"
+                            />
+                          </label>
                         </div>
-                      </div>
-                    )}
-                  </div>
+                      )}
 
-                  {k === s18K && s18Phase === 'reason' && !isLocked && (
-                    <div className="mt-3 rounded-xl border border-amber-300 bg-white p-3">
-                      <p className="text-xs font-extrabold text-amber-800 uppercase">
-                        Tuliskan alasanmu
-                      </p>
-                      <p className="mt-0.5 text-xs font-bold text-slate-900">{step.reason.q}</p>
-                      <div className="mt-2 flex flex-col gap-1.5">
-                        {step.reason.opts.map((o) => (
-                          <button
-                            key={o.id}
-                            type="button"
-                            onClick={() => {
-                              play('click');
-                              setS18Reason(o.id);
-                              setFeedback(null);
-                            }}
-                            className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
-                              s18Reason === o.id
-                                ? 'border-amber-500 bg-amber-50 text-amber-950'
-                                : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-amber-300'
-                            }`}
-                          >
-                            {o.t}
-                          </button>
-                        ))}
-                      </div>
+                      {s18Phase === 'reason' && !isLocked && (
+                        <div className="mt-1 rounded-lg border border-amber-300 bg-white p-2">
+                          <p className="text-[11px] font-bold text-slate-900">{step.reason.q}</p>
+                          <div className="mt-1.5 flex flex-col gap-1">
+                            {step.reason.opts.map((o) => (
+                              <button
+                                key={o.id}
+                                type="button"
+                                onClick={() => {
+                                  play('click');
+                                  setS18Reason(o.id);
+                                  setFeedback(null);
+                                }}
+                                className={`min-h-[28px] rounded-lg border px-2 py-1 text-left text-[11px] font-bold transition-all ${
+                                  s18Reason === o.id
+                                    ? 'border-amber-500 bg-amber-50 text-amber-950'
+                                    : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-amber-300'
+                                }`}
+                              >
+                                {o.t}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1511,228 +1545,229 @@ export function E06M04Mission({
         const s = s19Status[k];
         if (!s) return null;
         return (
-          <span className={s === 'ok' ? 'text-emerald-700' : 'text-rose-700'}>
-            {s === 'ok' ? '✓ tepat' : '✕ perlu ditinjau'}
+          <span
+            className={`inline-flex items-center gap-0.5 text-[10px] font-extrabold ${
+              s === 'ok' ? 'text-emerald-700' : 'text-rose-700'
+            }`}
+          >
+            {s === 'ok' ? (
+              <>
+                <Check className="h-3 w-3" aria-hidden="true" />
+                <span>Tepat</span>
+              </>
+            ) : (
+              <>
+                <X className="h-3 w-3" aria-hidden="true" />
+                <span>Tinjau</span>
+              </>
+            )}
           </span>
         );
       };
 
       return (
-        <div className="flex flex-col gap-3.5">
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/75 p-3">
-            <p className="mb-1.5 text-xs font-extrabold text-sky-900 uppercase">
-              Hasilmu dari S18
-            </p>
-            <CouncilBarSvg stage={3} />
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50/75 px-3 py-1.5 text-[11px] font-extrabold text-sky-950">
+            <span>Hasil S18: Dipakai 3,0 L | Sisa 4,5 L</span>
+            <span>A = 2,25 L | B = 1,5 L | C = 0,75 L</span>
           </div>
 
-          {/* Cek jumlah */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Cek jumlah</span>
-              {mark('b1')}
-            </div>
-            <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-slate-800">
-              <span>2,25 + 1,5 + 0,75 =</span>
-              <input
-                type="text"
-                disabled={isLocked}
-                value={v1Sum}
-                onChange={(e) => {
-                  setV1Sum(e.target.value);
-                  setS19Status((p) => {
-                    const n = { ...p };
-                    delete n.b1;
-                    return n;
-                  });
-                }}
-                placeholder="hasil"
-                className="min-h-[42px] w-24 rounded-xl border-2 border-slate-300 bg-white text-center font-extrabold"
-              />
-              <span>liter</span>
-            </div>
-            <p className="my-2 text-xs font-semibold text-slate-500">Hasil ini sama dengan…</p>
-            <div className="flex flex-col gap-1.5">
-              {V1OPTS.map((o) => (
-                <button
-                  key={o.id}
-                  type="button"
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {/* Cek jumlah */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-xs font-extrabold text-slate-900">
+                <span>1. Cek jumlah</span>
+                {mark('b1')}
+              </div>
+              <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                <span>2,25 + 1,5 + 0,75 =</span>
+                <input
+                  type="text"
                   disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setV1Cmp(o.id);
+                  value={v1Sum}
+                  onChange={(e) => {
+                    setV1Sum(e.target.value);
                     setS19Status((p) => {
                       const n = { ...p };
                       delete n.b1;
                       return n;
                     });
                   }}
-                  className={`min-h-[42px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold ${
-                    v1Cmp === o.id
-                      ? 'border-sky-500 bg-sky-50 text-sky-950'
-                      : 'border-slate-200 bg-white text-slate-800'
-                  }`}
-                >
-                  {o.t}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Cek rasio */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Cek rasio</span>
-              {mark('b2')}
-            </div>
-            <p className="mb-2 text-xs font-semibold text-slate-600">
-              Bagaimana kamu menunjukkan bahwa 2,25 : 1,5 : 0,75 sama dengan 3 : 2 : 1?
-            </p>
-            <div className="flex flex-col gap-1.5">
-              {V2OPTS.map((o) => (
-                <button
-                  key={o.id}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setV2Opt(o.id);
-                    setS19Status((p) => {
-                      const n = { ...p };
-                      delete n.b2;
-                      return n;
-                    });
-                  }}
-                  className={`min-h-[42px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold ${
-                    v2Opt === o.id
-                      ? 'border-sky-500 bg-sky-50 text-sky-950'
-                      : 'border-slate-200 bg-white text-slate-800'
-                  }`}
-                >
-                  {o.t}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Cek konteks */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Cek konteks</span>
-              {mark('b3')}
-            </div>
-            <p className="mb-2 text-xs font-semibold text-slate-600">
-              Pilih semua pernyataan yang benar.
-            </p>
-            <div className="flex flex-col gap-1.5">
-              {V3.map((c) => {
-                const checked = v3List.includes(c.id);
-                return (
+                  placeholder="L"
+                  className="min-h-[28px] w-16 rounded-lg border border-slate-300 bg-white text-center font-extrabold"
+                />
+                <span>L</span>
+              </div>
+              <div className="mt-1.5 grid grid-cols-1 gap-1">
+                {V1OPTS.map((o) => (
                   <button
-                    key={c.id}
+                    key={o.id}
                     type="button"
                     disabled={isLocked}
-                    aria-pressed={checked}
                     onClick={() => {
                       play('click');
-                      setV3List((prev) =>
-                        prev.includes(c.id) ? prev.filter((x) => x !== c.id) : [...prev, c.id],
-                      );
+                      setV1Cmp(o.id);
                       setS19Status((p) => {
                         const n = { ...p };
-                        delete n.b3;
+                        delete n.b1;
                         return n;
                       });
                     }}
-                    className={`min-h-[42px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold ${
-                      checked
+                    className={`min-h-[26px] rounded-lg border px-2 py-0.5 text-left text-[10px] font-bold ${
+                      v1Cmp === o.id
                         ? 'border-sky-500 bg-sky-50 text-sky-950'
                         : 'border-slate-200 bg-white text-slate-800'
                     }`}
                   >
-                    {checked ? '☑ ' : '☐ '}
-                    {c.t}
+                    Sama dengan: {o.t}
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Kondisi lain */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-sm font-extrabold text-slate-900">
-              <span>Kondisi lain: bagaimana jika total jus 9 L?</span>
-              {mark('b4')}
+            {/* Cek rasio */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-xs font-extrabold text-slate-900">
+                <span>2. Cek rasio (2,25 : 1,5 : 0,75 = 3 : 2 : 1)</span>
+                {mark('b2')}
+              </div>
+              <div className="flex flex-col gap-1">
+                {V2OPTS.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => {
+                      play('click');
+                      setV2Opt(o.id);
+                      setS19Status((p) => {
+                        const n = { ...p };
+                        delete n.b2;
+                        return n;
+                      });
+                    }}
+                    className={`min-h-[28px] rounded-lg border px-2 py-1 text-left text-[10px] leading-tight font-bold ${
+                      v2Opt === o.id
+                        ? 'border-sky-500 bg-sky-50 text-sky-950'
+                        : 'border-slate-200 bg-white text-slate-800'
+                    }`}
+                  >
+                    {o.t}
+                  </button>
+                ))}
+              </div>
             </div>
-            <p className="mb-2 text-xs font-semibold text-slate-600">
-              Jika total jus menjadi 9 L (bagian dipakai bersama dan rasio tetap), berapa liter yang
-              diterima tiap wilayah?
-            </p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <label className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <span>A =</span>
-                <input
-                  type="text"
-                  disabled={isLocked}
-                  value={v4A}
-                  onChange={(e) => setV4A(e.target.value)}
-                  placeholder="jus A"
-                  className="min-h-[40px] w-20 rounded-xl border-2 border-slate-300 bg-white text-center font-extrabold"
-                />
-                <span>L</span>
-              </label>
-              <label className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <span>B =</span>
-                <input
-                  type="text"
-                  disabled={isLocked}
-                  value={v4B}
-                  onChange={(e) => setV4B(e.target.value)}
-                  placeholder="jus B"
-                  className="min-h-[40px] w-20 rounded-xl border-2 border-slate-300 bg-white text-center font-extrabold"
-                />
-                <span>L</span>
-              </label>
-              <label className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <span>C =</span>
-                <input
-                  type="text"
-                  disabled={isLocked}
-                  value={v4C}
-                  onChange={(e) => setV4C(e.target.value)}
-                  placeholder="jus C"
-                  className="min-h-[40px] w-20 rounded-xl border-2 border-slate-300 bg-white text-center font-extrabold"
-                />
-                <span>L</span>
-              </label>
+
+            {/* Cek konteks */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-xs font-extrabold text-slate-900">
+                <span>3. Cek konteks (pilih yang benar)</span>
+                {mark('b3')}
+              </div>
+              <div className="flex flex-col gap-1">
+                {V3.map((c) => {
+                  const checked = v3List.includes(c.id);
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      disabled={isLocked}
+                      aria-pressed={checked}
+                      onClick={() => {
+                        play('click');
+                        setV3List((prev) =>
+                          prev.includes(c.id) ? prev.filter((x) => x !== c.id) : [...prev, c.id],
+                        );
+                        setS19Status((p) => {
+                          const n = { ...p };
+                          delete n.b3;
+                          return n;
+                        });
+                      }}
+                      className={`flex min-h-[26px] items-center gap-1.5 rounded-lg border px-2 py-0.5 text-left text-[10px] leading-tight font-bold ${
+                        checked
+                          ? 'border-sky-500 bg-sky-50 text-sky-950'
+                          : 'border-slate-200 bg-white text-slate-800'
+                      }`}
+                    >
+                      {checked ? (
+                        <SquareCheck className="h-3 w-3 shrink-0 text-sky-700" aria-hidden="true" />
+                      ) : (
+                        <Square className="h-3 w-3 shrink-0 text-slate-400" aria-hidden="true" />
+                      )}
+                      <span>{c.t}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <p className="my-2 text-xs font-semibold text-slate-600">
-              Apakah strategimu masih berlaku?
-            </p>
-            <div className="flex flex-col gap-1.5">
-              {V4OPTS.map((o) => (
-                <button
-                  key={o.id}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setV4Opt(o.id);
-                    setS19Status((p) => {
-                      const n = { ...p };
-                      delete n.b4;
-                      return n;
-                    });
-                  }}
-                  className={`min-h-[42px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold ${
-                    v4Opt === o.id
-                      ? 'border-sky-500 bg-sky-50 text-sky-950'
-                      : 'border-slate-200 bg-white text-slate-800'
-                  }`}
-                >
-                  {o.t}
-                </button>
-              ))}
+
+            {/* Kondisi lain */}
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+              <div className="mb-1 flex items-center justify-between text-xs font-extrabold text-slate-900">
+                <span>4. Kondisi total jus 9 L</span>
+                {mark('b4')}
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                <label className="flex items-center gap-1 text-[11px] font-bold text-slate-800">
+                  <span>A=</span>
+                  <input
+                    type="text"
+                    disabled={isLocked}
+                    value={v4A}
+                    onChange={(e) => setV4A(e.target.value)}
+                    placeholder="L"
+                    className="min-h-[28px] w-full rounded-lg border border-slate-300 bg-white text-center font-extrabold"
+                  />
+                </label>
+                <label className="flex items-center gap-1 text-[11px] font-bold text-slate-800">
+                  <span>B=</span>
+                  <input
+                    type="text"
+                    disabled={isLocked}
+                    value={v4B}
+                    onChange={(e) => setV4B(e.target.value)}
+                    placeholder="L"
+                    className="min-h-[28px] w-full rounded-lg border border-slate-300 bg-white text-center font-extrabold"
+                  />
+                </label>
+                <label className="flex items-center gap-1 text-[11px] font-bold text-slate-800">
+                  <span>C=</span>
+                  <input
+                    type="text"
+                    disabled={isLocked}
+                    value={v4C}
+                    onChange={(e) => setV4C(e.target.value)}
+                    placeholder="L"
+                    className="min-h-[28px] w-full rounded-lg border border-slate-300 bg-white text-center font-extrabold"
+                  />
+                </label>
+              </div>
+              <div className="mt-1.5 flex flex-col gap-1">
+                {V4OPTS.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => {
+                      play('click');
+                      setV4Opt(o.id);
+                      setS19Status((p) => {
+                        const n = { ...p };
+                        delete n.b4;
+                        return n;
+                      });
+                    }}
+                    className={`min-h-[26px] rounded-lg border px-2 py-0.5 text-left text-[10px] leading-tight font-bold ${
+                      v4Opt === o.id
+                        ? 'border-sky-500 bg-sky-50 text-sky-950'
+                        : 'border-slate-200 bg-white text-slate-800'
+                    }`}
+                  >
+                    Strategi berlaku? {o.t}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1740,120 +1775,152 @@ export function E06M04Mission({
     }
 
     // E6-S20
+    const part1Done = SEC20.slice(0, 3).filter((s) => s20Sec[s.id] != null).length;
+    const part2Done =
+      SEC20.slice(3, 6).filter((s) => s20Sec[s.id] != null).length +
+      (s20Concl.trim().length >= 10 ? 1 : 0);
+    const activeSecs = s20Tab === 'part1' ? SEC20.slice(0, 3) : SEC20.slice(3, 6);
+    const baseIdx = s20Tab === 'part1' ? 0 : 3;
+
     return (
-      <div className="flex flex-col gap-4">
-        <div className="rounded-2xl border border-sky-200 bg-sky-50/75 p-3">
-          <p className="mb-1.5 text-xs font-extrabold text-sky-900 uppercase">
-            Format Presentasi Solusi · model solusimu
-          </p>
-          <CouncilBarSvg stage={3} />
-        </div>
-
-        {SEC20.map((sec, si) => (
-          <fieldset
-            key={sec.id}
-            className="flex flex-col gap-1.5 rounded-2xl border border-slate-200 bg-slate-50/60 p-3"
-          >
-            <legend className="mb-1 flex items-center gap-2 text-sm font-extrabold text-slate-900">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-600 text-xs font-extrabold text-white">
-                {si + 1}
-              </span>
-              <span>{sec.t}</span>
-            </legend>
-            {sec.opts.map((opt, oi) => {
-              const on = s20Sec[sec.id] === oi;
-              return (
-                <button
-                  key={oi}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => {
-                    play('click');
-                    setS20Sec((p) => ({ ...p, [sec.id]: oi }));
-                    setFeedback(null);
-                  }}
-                  className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all ${
-                    isLocked && on
-                      ? opt.lv === 2
-                        ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
-                        : 'border-amber-400 bg-amber-50 text-amber-950'
-                      : on
-                        ? 'border-sky-500 bg-sky-50 text-sky-950'
-                        : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
-                  }`}
-                >
-                  {opt.t}
-                </button>
-              );
-            })}
-          </fieldset>
-        ))}
-
-        <div className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-slate-50/60 p-3">
-          <label htmlFor="e6-m4-concl" className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-600 text-xs font-extrabold text-white">
-              7
-            </span>
-            <span>Kesimpulan / keputusan</span>
-          </label>
-          <p className="text-xs font-medium text-slate-600">
-            Tuliskan jawaban akhirmu dengan kalimatmu sendiri: berapa liter jus yang diterima tiap
-            wilayah?
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {[
-              'Jadi, wilayah A menerima…',
-              'Wilayah B menerima … dan wilayah C menerima …',
-              'Strategiku juga berlaku jika…',
-            ].map((starter) => (
-              <button
-                key={starter}
-                type="button"
-                disabled={isLocked}
-                onClick={() => {
-                  play('click');
-                  setS20Concl((prev) => (prev ? `${prev} ${starter}` : starter));
-                }}
-                className="min-h-[38px] rounded-xl border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-900 hover:bg-sky-100"
-              >
-                {starter}
-              </button>
-            ))}
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-sky-200 bg-sky-50/75 px-2.5 py-1.5">
+          <span className="text-[11px] font-extrabold text-sky-950">
+            Solusi: 2/5 dipakai (3,0 L), sisa 4,5 L (A=2,25 L, B=1,5 L, C=0,75 L)
+          </span>
+          <div className="flex shrink-0 gap-1">
+            <button
+              type="button"
+              onClick={() => setS20Tab('part1')}
+              className={`rounded-lg border px-2 py-1 text-[10px] font-extrabold ${
+                s20Tab === 'part1'
+                  ? 'border-sky-600 bg-sky-600 text-white'
+                  : 'border-slate-300 bg-white text-slate-700'
+              }`}
+            >
+              Bagian 1-3 ({part1Done}/3)
+            </button>
+            <button
+              type="button"
+              onClick={() => setS20Tab('part2')}
+              className={`rounded-lg border px-2 py-1 text-[10px] font-extrabold ${
+                s20Tab === 'part2'
+                  ? 'border-sky-600 bg-sky-600 text-white'
+                  : 'border-slate-300 bg-white text-slate-700'
+              }`}
+            >
+              Bagian 4-7 ({part2Done}/4)
+            </button>
           </div>
-          <textarea
-            id="e6-m4-concl"
-            rows={3}
-            disabled={isLocked}
-            value={s20Concl}
-            onChange={(e) => {
-              setS20Concl(e.target.value);
-              setFeedback(null);
-            }}
-            placeholder="Tulis kesimpulanmu"
-            className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
-          />
         </div>
+
+        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+          {activeSecs.map((sec, si) => (
+            <fieldset
+              key={sec.id}
+              className="flex flex-col gap-1 rounded-xl border border-slate-200 bg-slate-50/60 p-2"
+            >
+              <legend className="mb-0.5 flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-600 text-[10px] font-extrabold text-white">
+                  {baseIdx + si + 1}
+                </span>
+                <span>{sec.t}</span>
+              </legend>
+              {sec.opts.map((opt, oi) => {
+                const on = s20Sec[sec.id] === oi;
+                return (
+                  <button
+                    key={oi}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => {
+                      play('click');
+                      setS20Sec((p) => ({ ...p, [sec.id]: oi }));
+                      setFeedback(null);
+                    }}
+                    className={`min-h-[32px] rounded-lg border px-2 py-1 text-left text-[10px] leading-tight font-bold transition-all ${
+                      isLocked && on
+                        ? opt.lv === 2
+                          ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
+                          : 'border-amber-400 bg-amber-50 text-amber-950'
+                        : on
+                          ? 'border-sky-500 bg-sky-50 text-sky-950'
+                          : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
+                    }`}
+                  >
+                    {opt.t}
+                  </button>
+                );
+              })}
+            </fieldset>
+          ))}
+        </div>
+
+        {s20Tab === 'part2' && (
+          <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-slate-50/60 p-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label
+                htmlFor="e6-m4-concl"
+                className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900"
+              >
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-amber-600 text-[10px] font-extrabold text-white">
+                  7
+                </span>
+                <span>Kesimpulan / keputusan (liter tiap wilayah)</span>
+              </label>
+              <div className="flex flex-wrap gap-1">
+                {[
+                  'Jadi, wilayah A menerima',
+                  'Wilayah B menerima',
+                  'dan wilayah C menerima',
+                ].map((starter) => (
+                  <button
+                    key={starter}
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => {
+                      play('click');
+                      setS20Concl((prev) => (prev ? `${prev} ${starter} ` : `${starter} `));
+                    }}
+                    className="rounded-lg border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-900 hover:bg-sky-100"
+                  >
+                    {starter}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <input
+              id="e6-m4-concl"
+              type="text"
+              disabled={isLocked}
+              value={s20Concl}
+              onChange={(e) => {
+                setS20Concl(e.target.value);
+                setFeedback(null);
+              }}
+              placeholder="Tulis kesimpulanmu (mis. A=2,25 L, B=1,5 L, C=0,75 L)"
+              className="min-h-[34px] w-full rounded-xl border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
+            />
+          </div>
+        )}
       </div>
     );
   };
 
   return (
     <MissionShell
-      missionBadge="EPISODE 6 · MISI 4 · DT 6.4 SYNTHESIZE"
-      missionTitle="The Citadel of Integrated Thinking · Benteng Integrasi"
-      missionSubtitle="Mengintegrasikan identifikasi informasi, pemodelan, penalaran beralasan, validasi empat sisi, dan presentasi solusi."
+      missionBadge="EPISODE 6 | MISI 4"
+      missionTitle="The Citadel of Integrated Thinking"
       stageLabel={scene.tag}
       stageTip={scene.stageHint}
-      stageFooter={`Integrated Thinking Crown: ${litCrown} dari 5 permata menyala · Sentuh atau ketik`}
       sceneLabel={`ADEGAN ${scene.id}`}
-      progressLabel={`${sceneIndex + 1} dari ${SCENES.length} · Skor ${score}`}
+      progressLabel={`${sceneIndex + 1}/${SCENES.length} | Skor ${score}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
       kicker={scene.tag}
       title={finished ? 'Misi 4 Selesai!' : scene.title}
       description={
         finished
-          ? 'Kamu menghubungkan konsep, menyusun model, bernalar, memvalidasi, lalu mempresentasikan solusi utuh.'
+          ? 'Kamu menghubungkan konsep, memodelkan, bernalar, memvalidasi, dan mempresentasikan solusi.'
           : scene.ins
       }
       feedback={feedback}
@@ -1872,20 +1939,24 @@ export function E06M04Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa. Salah itu bagian dari proses."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           <NpcDialogCard
-            avatar={scene.avatar}
             speaker={scene.speaker}
             text={mode === 'next' || finished ? scene.sayDone : scene.say}
           />
           {!isLocked && (
             <HintButtonPanel hintText={hintText} onAskHint={handleAskHint} />
           )}
+          <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-2.5 py-1.5">
+            <CrownSvg lit={litCrown} size={32} />
+            <span className="text-[11px] font-extrabold text-amber-950">
+              Mahkota Berpikir Terpadu: {litCrown}/5 permata
+            </span>
+          </div>
           <DidacticalGatePanel
-            title="Didactical Gate – Integrated Thinking Gate"
+            title="Integrated Thinking Gate"
             items={GATE_ITEMS}
             passedIds={passed}
           />

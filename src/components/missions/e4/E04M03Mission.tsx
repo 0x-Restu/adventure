@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { ArrowRight, GraduationCap, Sparkles } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -22,10 +22,8 @@ const SCENES = [
     id: 'S11',
     tag: 'EXPLORE',
     speaker: 'Mentor Akademi',
-    avatar: '🎓',
-    icon: '🔍',
     title: 'Satu situasi, banyak model',
-    say: 'Perhatikan empat model di samping. Masalah yang tepat untuk situasi ini? Apakah lebih dari satu model bisa benar?',
+    say: 'Perhatikan model berikut. Apakah lebih dari satu model bisa benar?',
     ins: 'Pilih semua model yang cocok untuk situasi ini.',
     hint: 'Pilih beberapa model',
   },
@@ -33,10 +31,8 @@ const SCENES = [
     id: 'S12',
     tag: 'CHOOSE',
     speaker: 'Dosen Akademi',
-    avatar: '🏛️',
-    icon: '⚖️',
     title: 'Model mana yang paling membantu?',
-    say: 'Model mana yang menurutmu paling efektif untuk menyelesaikan masalah ini? Jelaskan alasanmu!',
+    say: 'Model mana yang paling efektif untuk menyelesaikan masalah ini?',
     ins: 'Pilih model, hitung hasilnya, dan pilih alasan.',
     hint: 'Pilih model & alasan',
   },
@@ -44,10 +40,8 @@ const SCENES = [
     id: 'S13',
     tag: 'TRANSLATE',
     speaker: 'Mentor Akademi',
-    avatar: '🎓',
-    icon: '🔄',
     title: 'Terjemahkan antarmodel',
-    say: 'Sekarang, ubahlah model area tersebut ke bentuk simbol, desimal, dan tuliskan posisinya pada garis bilangan!',
+    say: 'Ubah model area ke bentuk simbol, desimal, dan letaknya di garis bilangan!',
     ins: 'Isi pecahan, desimal, dan geser penanda ke posisi yang tepat.',
     hint: 'Lengkapi perubahan',
   },
@@ -55,21 +49,17 @@ const SCENES = [
     id: 'S14',
     tag: 'ORGANIZE',
     speaker: 'Dosen Akademi',
-    avatar: '🏛️',
-    icon: '🗂️',
     title: 'Susun alur pemodelan',
-    say: 'Urutkan langkah-langkah pemodelan matematika yang tepat dalam situasi nyata!',
-    ins: 'Ketuk langkah berurutan dari awal. Ketuk lagi untuk membatalkan.',
+    say: 'Urutkan langkah pemodelan matematika yang tepat dalam situasi nyata!',
+    ins: 'Ketuk langkah berurutan dari awal.',
     hint: 'Ketuk berurutan',
   },
   {
     id: 'S15',
     tag: 'REFLECT',
     speaker: 'Mentor Akademi',
-    avatar: '🎓',
-    icon: '✨',
     title: 'Refleksi misi 3',
-    say: 'Sekarang, refleksikan pengalamanmu di Misi 3. Tuliskan jawaban singkat untuk tiga pertanyaan berikut!',
+    say: 'Tuliskan jawaban singkat untuk tiga pertanyaan refleksi berikut!',
     ins: 'Tulis jawabanmu dengan kata-katamu sendiri.',
     hint: 'Ketik jawabanmu',
   },
@@ -391,16 +381,15 @@ export function E04M03Mission({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-indigo-50 p-6 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-100 text-3xl shadow-xs">
-            🎓
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-indigo-50 p-4 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700 shadow-xs">
+            <GraduationCap className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">Misi 3 Selesai!</h3>
-          <p className="max-w-lg text-sm leading-relaxed text-slate-700">
-            Kamu membandingkan model, memilih yang paling efektif, menerjemahkan antarrepresentasi,
-            dan menyusun alur pemodelan.
+          <h3 className="font-display text-xl font-extrabold text-slate-900">Misi 3 Selesai!</h3>
+          <p className="max-w-lg text-xs leading-relaxed text-slate-700 sm:text-sm">
+            Kamu membandingkan model, memilih yang paling efektif, dan menyusun alur pemodelan.
           </p>
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-amber-300 bg-white px-5 py-2.5 text-base font-extrabold text-amber-800 shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-4 py-1.5 text-sm font-extrabold text-amber-800 shadow-xs">
             <Sparkles className="h-4 w-4 text-amber-600" aria-hidden="true" />
             <span>Skor: {score} / 100</span>
           </div>
@@ -410,19 +399,17 @@ export function E04M03Mission({
 
     if (scene.id === 'S11') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 p-4 text-sm text-slate-800">
-            <p className="font-extrabold text-amber-950">
-              Satu situasi dapat dimodelkan dengan berbagai cara.
-            </p>
-            <p className="mt-1">Sebanyak ¾ bagian kue dibagikan kepada 2 kelompok yang sama.</p>
+        <div className="flex flex-col gap-2.5">
+          <div className="rounded-xl border border-amber-200 bg-amber-50/75 px-3 py-2 text-xs text-slate-800 sm:text-sm">
+            <span className="font-extrabold text-amber-950">Situasi: </span>
+            Sebanyak ¾ bagian kue dibagikan kepada 2 kelompok yang sama.
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {[
-              { k: 'a', label: '🍰 Model area: kue dibagi 2 sama besar' },
-              { k: 'b', label: '▭ Model batang: ¾ dipotong menjadi 2 bagian' },
-              { k: 'c', label: '↔ Garis bilangan: ¾ dibagi 2 lompatan' },
+              { k: 'a', label: 'Model area: kue dibagi 2 sama besar' },
+              { k: 'b', label: 'Model batang: ¾ dipotong 2 bagian' },
+              { k: 'c', label: 'Garis bilangan: ¾ dibagi 2 lompatan' },
               { k: 'd', label: 'Model simbol: ¾ ÷ 2' },
               { k: 'e', label: 'Model simbol: ¾ × 2' },
             ].map((item) => {
@@ -442,7 +429,7 @@ export function E04M03Mission({
                       return next;
                     });
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -459,17 +446,16 @@ export function E04M03Mission({
 
     if (scene.id === 'S12') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 p-4 text-sm font-medium text-slate-800">
-            Dari 1,2 liter jus, ¾ bagian digunakan untuk acara sekolah. Berapa liter jus yang
-            digunakan?
+        <div className="flex flex-col gap-2">
+          <div className="rounded-xl border border-amber-200 bg-amber-50/75 px-3 py-2 text-xs font-medium text-slate-800">
+            Dari 1,2 liter jus, ¾ bagian digunakan untuk acara sekolah. Berapa liter jus yang digunakan?
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-1.5">
             {[
               { k: 'a', label: 'Model batang' },
               { k: 'b', label: 'Garis bilangan' },
-              { k: 'c', label: 'Model simbol: ¾ × 1,2' },
+              { k: 'c', label: 'Simbol: ¾ × 1,2' },
             ].map((item) => {
               const selected = s12Model === item.k;
               return (
@@ -482,7 +468,7 @@ export function E04M03Mission({
                     setS12Model(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-3 py-2.5 text-xs font-extrabold transition-all sm:text-sm ${
+                  className={`min-h-[36px] rounded-xl border-2 px-2 py-1 text-xs font-extrabold transition-all ${
                     selected
                       ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -494,8 +480,8 @@ export function E04M03Mission({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5">
-            <span className="font-display text-lg font-extrabold text-slate-800">Hasil:</span>
+          <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50/90 p-2">
+            <span className="font-display text-sm font-extrabold text-slate-800">Hasil:</span>
             <input
               type="text"
               inputMode="decimal"
@@ -507,15 +493,15 @@ export function E04M03Mission({
                 setS12Res(e.target.value);
                 setFeedback(null);
               }}
-              className="h-11 w-24 rounded-xl border-2 border-slate-300 bg-white text-center text-base font-extrabold text-slate-900 focus:border-amber-500 focus:outline-none"
+              className="h-9 w-20 rounded-lg border-2 border-slate-300 bg-white text-center text-sm font-extrabold text-slate-900 focus:border-amber-500 focus:outline-none"
             />
-            <span className="font-display text-lg font-extrabold text-slate-800">liter</span>
+            <span className="font-display text-sm font-extrabold text-slate-800">liter</span>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-extrabold tracking-wide text-slate-600 uppercase">Alasan</p>
+          <div className="flex flex-col gap-1">
+            <p className="text-[11px] font-extrabold tracking-wide text-slate-600 uppercase">Alasan</p>
             {[
-              { k: 'a', label: 'Karena melibatkan desimal dan pecahan, simbol langsung menghitungnya.' },
+              { k: 'a', label: 'Melibatkan desimal dan pecahan, simbol langsung menghitungnya.' },
               { k: 'b', label: 'Karena gambar lebih bagus.' },
               { k: 'c', label: 'Karena angkanya sedikit.' },
             ].map((item) => {
@@ -530,7 +516,7 @@ export function E04M03Mission({
                     setS12Why(item.k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[34px] rounded-xl border-2 px-3 py-1 text-left text-xs font-bold transition-all ${
                     selected
                       ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -548,18 +534,13 @@ export function E04M03Mission({
     if (scene.id === 'S13') {
       const displayVal = (s13Pos / 10).toString().replace('.', ',');
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-sm font-bold text-amber-950">
-            Lengkapi perubahan representasi berikut!
-          </div>
-
-          <div className="flex justify-center">
-            <VisualBarModel n={3} d={5} accentClass="bg-amber-500 border-amber-600" />
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-slate-50/90 p-4">
-            <span className="text-lg font-extrabold text-slate-400">→</span>
-            <div className="inline-flex flex-col items-center gap-1">
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50/90 p-2.5">
+            <div className="w-36">
+              <VisualBarModel n={3} d={5} accentClass="bg-amber-500 border-amber-600" />
+            </div>
+            <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            <div className="inline-flex flex-col items-center gap-0.5">
               <input
                 type="text"
                 inputMode="decimal"
@@ -571,9 +552,9 @@ export function E04M03Mission({
                   setS13N(e.target.value);
                   setFeedback(null);
                 }}
-                className="h-11 w-14 rounded-xl border-2 border-slate-300 bg-white text-center text-base font-extrabold text-slate-900 focus:border-amber-500 focus:outline-none"
+                className="h-8 w-12 rounded-lg border-2 border-slate-300 bg-white text-center text-sm font-extrabold text-slate-900 focus:border-amber-500 focus:outline-none"
               />
-              <span className="h-0.5 w-14 bg-slate-800" />
+              <span className="h-0.5 w-12 bg-slate-800" />
               <input
                 type="text"
                 inputMode="decimal"
@@ -585,11 +566,11 @@ export function E04M03Mission({
                   setS13D(e.target.value);
                   setFeedback(null);
                 }}
-                className="h-11 w-14 rounded-xl border-2 border-slate-300 bg-white text-center text-base font-extrabold text-slate-900 focus:border-amber-500 focus:outline-none"
+                className="h-8 w-12 rounded-lg border-2 border-slate-300 bg-white text-center text-sm font-extrabold text-slate-900 focus:border-amber-500 focus:outline-none"
               />
             </div>
 
-            <span className="text-lg font-extrabold text-slate-400">→</span>
+            <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
 
             <input
               type="text"
@@ -602,20 +583,20 @@ export function E04M03Mission({
                 setS13Dec(e.target.value);
                 setFeedback(null);
               }}
-              className="h-11 w-20 rounded-xl border-2 border-slate-300 bg-white text-center text-base font-extrabold text-slate-900 focus:border-amber-500 focus:outline-none"
+              className="h-9 w-16 rounded-lg border-2 border-slate-300 bg-white text-center text-sm font-extrabold text-slate-900 focus:border-amber-500 focus:outline-none"
             />
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="mb-3 flex items-center justify-between text-xs font-extrabold text-slate-700">
+          <div className="rounded-xl border border-slate-200 bg-white p-2.5">
+            <div className="mb-1.5 flex items-center justify-between text-xs font-extrabold text-slate-700">
               <span>Posisi pada garis bilangan:</span>
-              <span className="rounded-lg bg-amber-100 px-2.5 py-1 text-sm text-amber-900 tabular-nums">
+              <span className="rounded-md bg-amber-100 px-2 py-0.5 text-xs text-amber-900 tabular-nums">
                 {displayVal}
               </span>
             </div>
 
-            <div className="px-3 pt-6 pb-3">
-              <div ref={trackRef} className="relative h-3 touch-none select-none rounded-full bg-slate-200">
+            <div className="px-3 pt-4 pb-3">
+              <div ref={trackRef} className="relative h-2.5 touch-none select-none rounded-full bg-slate-200">
                 <div
                   className="absolute inset-y-0 left-0 rounded-full bg-amber-400"
                   style={{ width: `${s13Pos * 10}%` }}
@@ -623,7 +604,7 @@ export function E04M03Mission({
                 {Array.from({ length: 11 }, (_, tick) => (
                   <span
                     key={tick}
-                    className="absolute top-3.5 -translate-x-1/2 text-[10px] font-bold text-slate-500 tabular-nums"
+                    className="absolute top-3 -translate-x-1/2 text-[9px] font-bold text-slate-500 tabular-nums"
                     style={{ left: `${tick * 10}%` }}
                   >
                     {tick === 0 ? '0' : tick === 10 ? '1' : `0,${tick}`}
@@ -638,14 +619,14 @@ export function E04M03Mission({
                   onPointerUp={handlePinPointerUp}
                   onPointerCancel={() => setDraggingPin(false)}
                   style={{ left: `${s13Pos * 10}%`, touchAction: 'none' }}
-                  className="touch-none select-none absolute top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-amber-600 text-xs font-extrabold text-white shadow-md transition-transform active:scale-110"
+                  className="touch-none select-none absolute top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-amber-600 text-[10px] font-extrabold text-white shadow-md transition-transform active:scale-110"
                 >
                   {displayVal}
                 </button>
               </div>
             </div>
 
-            <div className="mt-5">
+            <div className="mt-3">
               <input
                 type="range"
                 min={0}
@@ -657,7 +638,7 @@ export function E04M03Mission({
                   setS13Pos(Number(e.target.value));
                   setFeedback(null);
                 }}
-                className="touch-none h-3 w-full cursor-pointer accent-amber-600"
+                className="touch-none h-2 w-full cursor-pointer accent-amber-600"
               />
             </div>
           </div>
@@ -667,12 +648,8 @@ export function E04M03Mission({
 
     if (scene.id === 'S14') {
       return (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-sm font-bold text-amber-950">
-            Urutkan proses pemodelan!
-          </div>
-
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {S14_DISPLAY_ORDER.map((k) => {
               const orderIdx = s14Seq.indexOf(k);
               const selected = orderIdx > -1;
@@ -688,7 +665,7 @@ export function E04M03Mission({
                       prev.includes(k) ? prev.filter((item) => item !== k) : [...prev, k],
                     );
                   }}
-                  className={`flex min-h-[48px] items-center justify-between gap-2 rounded-2xl border-2 px-3.5 py-2 text-left text-sm font-bold transition-all ${
+                  className={`flex min-h-[34px] items-center justify-between gap-1 rounded-xl border-2 px-2 py-1 text-left text-[11px] font-bold transition-all ${
                     selected
                       ? 'border-amber-500 bg-amber-50 text-amber-950 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -696,7 +673,7 @@ export function E04M03Mission({
                 >
                   <span>{S14_LABELS[k]}</span>
                   {selected && (
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-600 text-xs font-extrabold text-white">
+                    <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-600 text-[10px] font-extrabold text-white">
                       {orderIdx + 1}
                     </span>
                   )}
@@ -705,13 +682,13 @@ export function E04M03Mission({
             })}
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {Array.from({ length: 7 }, (_, slotIdx) => {
               const k = s14Seq[slotIdx];
               return (
                 <div
                   key={slotIdx}
-                  className={`flex min-h-[42px] items-center rounded-xl border px-3 py-1.5 text-xs font-bold sm:text-sm ${
+                  className={`flex min-h-[30px] items-center rounded-lg border px-2 py-1 text-[11px] font-bold ${
                     k
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
                       : 'border-dashed border-slate-300 bg-slate-50 text-slate-500'
@@ -729,13 +706,13 @@ export function E04M03Mission({
     }
 
     return (
-      <div className="flex flex-col gap-3">
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/75 px-4 py-3 text-sm font-bold text-amber-950">
+      <div className="flex flex-col gap-2">
+        <div className="rounded-xl border border-amber-200 bg-amber-50/75 px-3 py-2 text-xs font-bold text-amber-950 sm:text-sm">
           Mari refleksikan pengalamanmu di Akademi!
         </div>
 
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r1}
           onChange={(e) => {
@@ -743,10 +720,10 @@ export function E04M03Mission({
             setFeedback(null);
           }}
           placeholder="1. Apa yang membuat suatu model baik?"
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none sm:text-sm"
         />
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r2}
           onChange={(e) => {
@@ -754,18 +731,18 @@ export function E04M03Mission({
             setFeedback(null);
           }}
           placeholder="2. Kapan kamu memakai model visual, simbol, atau garis bilangan?"
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none sm:text-sm"
         />
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r3}
           onChange={(e) => {
             setR3(e.target.value);
             setFeedback(null);
           }}
-          placeholder="3. Apa manfaat memiliki lebih dari satu model untuk menyelesaikan masalah?"
-          className="w-full rounded-2xl border-2 border-slate-200 bg-white p-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none"
+          placeholder="3. Apa manfaat memiliki lebih dari satu model?"
+          className="h-10 w-full rounded-xl border-2 border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none sm:text-sm"
         />
       </div>
     );
@@ -773,16 +750,13 @@ export function E04M03Mission({
 
   return (
     <MissionShell
-      missionBadge="EPISODE 4 · MISI 3 · GENERALIZE"
-      missionTitle="The Academy of Universal Models · Akademi Model Universal"
-      missionSubtitle="Membandingkan dan memilih model yang efektif, menerjemahkan antarrepresentasi, serta menyusun pola umum proses pemodelan."
+      missionBadge="EPISODE 4 · MISI 3"
+      missionTitle="Akademi Model Universal"
       stageLabel={scene.tag}
       stageTip={scene.hint}
-      stageFooter="Gunakan sentuhan layar atau tetikus · Satu situasi dapat memiliki lebih dari satu model"
       sceneLabel={`ADEGAN ${scene.id}`}
       progressLabel={`${sceneIndex + 1} dari ${SCENES.length} · Skor ${score}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
       kicker={scene.tag}
       title={finished ? 'Misi 3 Selesai!' : scene.title}
       description={finished ? 'Luar biasa! Kamu lulus dari Akademi.' : scene.ins}
@@ -802,22 +776,15 @@ export function E04M03Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
-          <NpcDialogCard avatar={scene.avatar} speaker={scene.speaker} text={scene.say} />
+        <div className="flex flex-col gap-2">
+          <NpcDialogCard speaker={scene.speaker} text={scene.say} />
           <DidacticalGatePanel
             title="Didactical Gate – Modelling Strategy"
             items={GATE_ITEMS}
             passedIds={passed}
           />
-          {scene.id === 'S12' && (
-            <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600">
-              <StackedFrac n={3} d={4} size="sm" />
-              <span>× 1,2 = ¾ bagian dari 1,2 liter</span>
-            </div>
-          )}
         </div>
       }
     />

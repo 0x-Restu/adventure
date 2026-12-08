@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, RotateCcw, Sparkles } from 'lucide-react';
+import { Award, BookOpen, Check, Landmark, ShoppingBag, Star, Trophy, Waves } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -21,10 +21,8 @@ const SCENES = [
     id: 'S21',
     tag: 'ORIENT',
     speaker: 'Sage',
-    avatar: '🧙',
-    icon: '🔮',
     title: 'Orientasi refleksi',
-    say: 'Sekarang, mari kita rangkum dan pikirkan kembali pengalaman belajarmu.',
+    say: 'Mari rangkum dan pikirkan kembali pengalaman belajarmu.',
     ins: 'Ketuk setiap misi untuk mengingatnya, lalu mulai refleksi.',
     hint: 'Ketuk misi',
   },
@@ -32,8 +30,6 @@ const SCENES = [
     id: 'S22',
     tag: 'SAME',
     speaker: 'Penjaga Gerbang',
-    avatar: '🏛️',
-    icon: '⚖️',
     title: 'Apa yang tetap sama?',
     say: 'Apa yang tetap sama pada ketiga representasi ini?',
     ins: 'Pilih satu jawaban.',
@@ -43,8 +39,6 @@ const SCENES = [
     id: 'S23',
     tag: 'CONNECT',
     speaker: 'Sage',
-    avatar: '🧙',
-    icon: '🔗',
     title: 'Hubungan antarrepresentasi',
     say: 'Jelaskan hubungan antara gambar, pecahan, desimal, dan garis bilangan tersebut.',
     ins: 'Tulis penjelasan singkat dengan kata-katamu.',
@@ -54,10 +48,8 @@ const SCENES = [
     id: 'S24',
     tag: 'MEANING',
     speaker: 'Pustakawan',
-    avatar: '📚',
-    icon: '🔄',
     title: 'Makna konversi',
-    say: 'Menurutmu, apa yang terjadi ketika 3/4 diubah menjadi 0,75? Apakah nilainya berubah?',
+    say: 'Apa yang terjadi ketika 3/4 diubah menjadi 0,75? Apakah nilainya berubah?',
     ins: 'Pilih satu jawaban.',
     hint: 'Pilih jawaban',
   },
@@ -65,8 +57,6 @@ const SCENES = [
     id: 'S25',
     tag: 'STRATEGY',
     speaker: 'Sage',
-    avatar: '🧙',
-    icon: '🧭',
     title: 'Refleksi strategi',
     say: 'Pilih strategi yang paling sering membantumu, lalu jelaskan alasannya!',
     ins: 'Pilih satu strategi dan tulis alasannya.',
@@ -76,10 +66,8 @@ const SCENES = [
     id: 'S26',
     tag: 'COMPARE',
     speaker: 'Pedagang',
-    avatar: '🛒',
-    icon: '📊',
     title: 'Membandingkan kuantitas',
-    say: 'Apa langkah yang paling tepat untuk membandingkan kuantitas dengan bentuk berbeda?',
+    say: 'Apa langkah paling tepat untuk membandingkan kuantitas berbeda bentuk?',
     ins: 'Pilih satu jawaban.',
     hint: 'Pilih jawaban',
   },
@@ -87,8 +75,6 @@ const SCENES = [
     id: 'S27',
     tag: 'FLEXIBLE',
     speaker: 'Penjaga Gerbang',
-    avatar: '🏛️',
-    icon: '🧩',
     title: 'Fleksibilitas representasi',
     say: 'Apakah ada satu representasi yang selalu paling baik?',
     ins: 'Pilih satu jawaban.',
@@ -98,21 +84,17 @@ const SCENES = [
     id: 'S28',
     tag: 'AFFECT',
     speaker: 'Penjaga Gerbang',
-    avatar: '🏛️',
-    icon: '💛',
     title: 'Refleksi perasaan',
-    say: 'Bagian mana yang paling menantang untukmu? Bagaimana perasaanmu saat belajar?',
-    ins: 'Pilih satu misi dan satu perasaan. Tidak ada jawaban salah.',
+    say: 'Bagian mana yang paling menantang dan bagaimana perasaanmu?',
+    ins: 'Pilih satu misi dan satu perasaan.',
     hint: 'Pilih jujur',
   },
   {
     id: 'S29',
     tag: 'CONFIDENCE',
     speaker: 'Sage',
-    avatar: '🧙',
-    icon: '⭐',
     title: 'Cek keyakinan',
-    say: 'Seberapa yakin kamu sekarang dalam memilih dan menggunakan representasi?',
+    say: 'Seberapa yakin kamu dalam memilih dan menggunakan representasi?',
     ins: 'Pilih 1 sampai 5 bintang.',
     hint: 'Pilih bintang',
   },
@@ -120,10 +102,8 @@ const SCENES = [
     id: 'S30',
     tag: 'COMPLETE',
     speaker: 'Sage',
-    avatar: '🧙',
-    icon: '🏆',
     title: 'Episode 3 selesai!',
-    say: 'Kamu telah menyelesaikan Episode 3 dengan sangat baik. Lanjut ke Episode 4 kapan pun kamu siap!',
+    say: 'Kamu menyelesaikan Episode 3 dengan sangat baik!',
     ins: 'Lihat ringkasan, lalu selesaikan episode.',
     hint: 'Ringkasan',
   },
@@ -143,9 +123,9 @@ const STRATEGY_LABELS: Record<string, string> = {
 };
 
 const FEELING_LABELS: Record<string, string> = {
-  a: '😊 Percaya diri',
-  b: '😐 Cukup',
-  c: '😟 Masih sulit',
+  a: 'Percaya diri',
+  b: 'Cukup yakin',
+  c: 'Masih sulit',
 };
 
 export function E03Reflection({
@@ -394,24 +374,24 @@ export function E03Reflection({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50 via-white to-teal-50 p-6 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-600 text-3xl text-white shadow-md">
-            🏆
+        <div className="flex flex-col items-center gap-2.5 rounded-2xl border border-violet-200 bg-gradient-to-b from-violet-50 via-white to-teal-50 p-4 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 text-white shadow-md">
+            <Trophy className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">
+          <h3 className="font-display text-xl font-extrabold text-slate-900">
             Episode 3 Selesai!
           </h3>
-          <p className="max-w-md text-sm text-slate-700">
+          <p className="max-w-md text-xs text-slate-700 sm:text-sm">
             Kamu memahami bahwa pecahan, desimal, dan model visual dapat menunjukkan kuantitas yang sama.
           </p>
-          <div className="rounded-2xl border border-violet-200 bg-white px-5 py-2.5 font-display text-lg font-extrabold text-violet-900">
+          <div className="rounded-xl border border-violet-200 bg-white px-4 py-1.5 font-display text-base font-extrabold text-violet-900">
             Skor refleksi: {score} / 100
           </div>
-          <p className="text-xs font-semibold text-slate-600">
+          <p className="text-[11px] font-semibold text-slate-600">
             Strategi favorit: {STRATEGY_LABELS[s25Strat] || '-'} · Paling menantang:{' '}
             {s28Mission ? `Misi ${s28Mission}` : '-'} · Perasaan:{' '}
             {FEELING_LABELS[s28Feeling] || '-'} · Keyakinan:{' '}
-            {s29Stars ? '⭐'.repeat(Number(s29Stars)) : '-'}
+            {s29Stars ? `${s29Stars}/5` : '-'}
           </p>
         </div>
       );
@@ -419,19 +399,19 @@ export function E03Reflection({
 
     if (scene.id === 'S21') {
       const missions = [
-        ['🌊', 'Misi 1', 'Kesetaraan'],
-        ['🏛️', 'Misi 2', 'Keterkaitan'],
-        ['📚', 'Misi 3', 'Pola'],
-        ['🛒', 'Misi 4', 'Penerapan'],
+        { Icon: Waves, label: 'Misi 1', topic: 'Kesetaraan' },
+        { Icon: Landmark, label: 'Misi 2', topic: 'Keterkaitan' },
+        { Icon: BookOpen, label: 'Misi 3', topic: 'Pola' },
+        { Icon: ShoppingBag, label: 'Misi 4', topic: 'Penerapan' },
       ] as const;
 
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
-            Kamu telah menyelesaikan 4 misi di Episode 3! Mari kita refleksikan apa yang kamu pelajari.
+        <div className="flex flex-col gap-3 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+          <p className="text-center font-display text-xs font-extrabold text-slate-800 sm:text-sm">
+            Kamu telah menyelesaikan 4 misi di Episode 3!
           </p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {missions.map(([emoji, label, topic], idx) => {
+          <div className="grid grid-cols-4 gap-2">
+            {missions.map(({ Icon, label, topic }, idx) => {
               const active = s21Visited.has(idx);
               return (
                 <button
@@ -445,17 +425,15 @@ export function E03Reflection({
                     else next.add(idx);
                     setS21Visited(next);
                   }}
-                  className={`flex min-h-[104px] flex-col items-center justify-center gap-1 rounded-2xl border-2 p-3 transition-all ${
+                  className={`flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-xl border-2 p-2 transition-all ${
                     active
                       ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
                       : 'border-violet-200 bg-white text-slate-800 hover:border-violet-400'
                   }`}
                 >
-                  <span className="text-2xl" aria-hidden="true">
-                    {emoji}
-                  </span>
-                  <span className="text-xs font-extrabold text-slate-500">{label}</span>
-                  <span className="font-display text-sm font-extrabold">{topic}</span>
+                  <Icon className="h-4 w-4 text-violet-600" aria-hidden="true" />
+                  <span className="text-[11px] font-extrabold text-slate-500">{label}</span>
+                  <span className="font-display text-xs font-extrabold">{topic}</span>
                 </button>
               );
             })}
@@ -472,20 +450,17 @@ export function E03Reflection({
       ] as const;
 
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
-            Apa yang tetap sama pada ketiga representasi ini?
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-violet-200 bg-white p-4 shadow-xs">
-            <StackedFrac n={1} d={2} />
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-xl border border-violet-200 bg-white p-2.5 shadow-xs">
+            <StackedFrac n={1} d={2} size="sm" />
             <span className="font-bold text-slate-400">=</span>
-            <div className="w-28">
+            <div className="w-24">
               <VisualBarModel n={1} d={2} />
             </div>
             <span className="font-bold text-slate-400">=</span>
-            <span className="font-display text-2xl font-extrabold text-slate-900">0,5</span>
+            <span className="font-display text-xl font-extrabold text-slate-900">0,5</span>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {options.map(([k, label]) => (
               <button
                 key={k}
@@ -496,7 +471,7 @@ export function E03Reflection({
                   setS22Choice(k);
                   setFeedback(null);
                 }}
-                className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all sm:text-sm ${
                   s22Choice === k
                     ? 'border-violet-600 bg-violet-50 text-violet-950 ring-2 ring-violet-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300'
@@ -512,21 +487,21 @@ export function E03Reflection({
 
     if (scene.id === 'S23') {
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+          <p className="text-center font-display text-xs font-extrabold text-slate-800 sm:text-sm">
             Jelaskan hubungan representasi berikut!
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-violet-200 bg-white p-4 shadow-xs">
-            <div className="w-36">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-xl border border-violet-200 bg-white p-2.5 shadow-xs">
+            <div className="w-28">
               <VisualBarModel n={3} d={5} />
             </div>
             <span className="font-bold text-slate-400">=</span>
-            <StackedFrac n={3} d={5} />
+            <StackedFrac n={3} d={5} size="sm" />
             <span className="font-bold text-slate-400">=</span>
-            <span className="font-display text-2xl font-extrabold text-slate-900">0,6</span>
+            <span className="font-display text-xl font-extrabold text-slate-900">0,6</span>
           </div>
           <textarea
-            rows={3}
+            rows={2}
             disabled={mode === 'next'}
             value={s23Text}
             onChange={(e) => {
@@ -534,7 +509,7 @@ export function E03Reflection({
               setFeedback(null);
             }}
             placeholder="Tuliskan penjelasanmu…"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-violet-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-violet-500 focus:outline-none sm:text-sm"
           />
         </div>
       );
@@ -548,18 +523,15 @@ export function E03Reflection({
       ] as const;
 
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
-            Apa arti mengubah pecahan menjadi desimal?
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-violet-200 bg-white p-4 shadow-xs">
-            <StackedFrac n={3} d={4} />
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-xl border border-violet-200 bg-white p-2.5 shadow-xs">
+            <StackedFrac n={3} d={4} size="sm" />
             <span className="font-bold text-slate-400">=</span>
-            <StackedFrac n={75} d={100} />
+            <StackedFrac n={75} d={100} size="sm" />
             <span className="font-bold text-slate-400">=</span>
-            <span className="font-display text-2xl font-extrabold text-slate-900">0,75</span>
+            <span className="font-display text-xl font-extrabold text-slate-900">0,75</span>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {options.map(([k, label]) => (
               <button
                 key={k}
@@ -570,7 +542,7 @@ export function E03Reflection({
                   setS24Choice(k);
                   setFeedback(null);
                 }}
-                className={`min-h-[48px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all sm:text-sm ${
                   s24Choice === k
                     ? 'border-violet-600 bg-violet-50 text-violet-950 ring-2 ring-violet-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300'
@@ -586,11 +558,8 @@ export function E03Reflection({
 
     if (scene.id === 'S25') {
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
-            Strategi apa yang paling membantumu?
-          </p>
-          <div className="grid grid-cols-2 gap-2.5">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+          <div className="grid grid-cols-2 gap-2">
             {Object.entries(STRATEGY_LABELS).map(([k, label]) => (
               <button
                 key={k}
@@ -601,7 +570,7 @@ export function E03Reflection({
                   setS25Strat(k);
                   setFeedback(null);
                 }}
-                className={`min-h-[48px] rounded-2xl border-2 px-3 py-2 text-xs font-extrabold transition-all sm:text-sm ${
+                className={`min-h-[38px] rounded-xl border-2 px-2.5 py-1.5 text-xs font-extrabold transition-all sm:text-sm ${
                   s25Strat === k
                     ? 'border-violet-600 bg-violet-50 text-violet-950 ring-2 ring-violet-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300'
@@ -612,7 +581,7 @@ export function E03Reflection({
             ))}
           </div>
           <textarea
-            rows={3}
+            rows={2}
             disabled={mode === 'next'}
             value={s25Reason}
             onChange={(e) => {
@@ -620,7 +589,7 @@ export function E03Reflection({
               setFeedback(null);
             }}
             placeholder="Mengapa strategi itu membantumu?"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-violet-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-violet-500 focus:outline-none sm:text-sm"
           />
         </div>
       );
@@ -634,11 +603,11 @@ export function E03Reflection({
       ] as const;
 
       return (
-        <div className="flex flex-col gap-3 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-base font-extrabold text-slate-800">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+          <p className="text-center font-display text-sm font-extrabold text-slate-800">
             Bandingkan: 3/4, 0,8, dan 7/10
           </p>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {options.map(([k, label]) => (
               <button
                 key={k}
@@ -649,7 +618,7 @@ export function E03Reflection({
                   setS26Choice(k);
                   setFeedback(null);
                 }}
-                className={`min-h-[50px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                className={`min-h-[40px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all sm:text-sm ${
                   s26Choice === k
                     ? 'border-violet-600 bg-violet-50 text-violet-950 ring-2 ring-violet-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300'
@@ -670,8 +639,8 @@ export function E03Reflection({
       ] as const;
 
       return (
-        <div className="flex flex-col gap-3 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-base font-extrabold text-slate-800">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+          <p className="text-center font-display text-sm font-extrabold text-slate-800">
             Apakah ada satu representasi yang selalu paling baik?
           </p>
           <div className="flex flex-col gap-2">
@@ -685,7 +654,7 @@ export function E03Reflection({
                   setS27Choice(k);
                   setFeedback(null);
                 }}
-                className={`min-h-[52px] rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition-all ${
+                className={`min-h-[44px] rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition-all sm:text-sm ${
                   s27Choice === k
                     ? 'border-violet-600 bg-violet-50 text-violet-950 ring-2 ring-violet-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300'
@@ -701,12 +670,12 @@ export function E03Reflection({
 
     if (scene.id === 'S28') {
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+          <p className="text-center font-display text-xs font-extrabold text-slate-800 sm:text-sm">
             Pilih misi yang paling menantang dan perasaanmu!
           </p>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="grid grid-cols-4 gap-2">
             {['1', '2', '3', '4'].map((num) => (
               <button
                 key={num}
@@ -717,7 +686,7 @@ export function E03Reflection({
                   setS28Mission(num);
                   setFeedback(null);
                 }}
-                className={`min-h-[46px] rounded-2xl border-2 px-3 py-2 text-xs font-extrabold transition-all ${
+                className={`min-h-[38px] rounded-xl border-2 px-2 py-1.5 text-xs font-extrabold transition-all ${
                   s28Mission === num
                     ? 'border-violet-600 bg-violet-50 text-violet-950 ring-2 ring-violet-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-violet-300'
@@ -728,7 +697,7 @@ export function E03Reflection({
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-2">
             {Object.entries(FEELING_LABELS).map(([k, label]) => (
               <button
                 key={k}
@@ -739,7 +708,7 @@ export function E03Reflection({
                   setS28Feeling(k);
                   setFeedback(null);
                 }}
-                className={`min-h-[48px] rounded-2xl border-2 px-3 py-2 text-xs font-extrabold transition-all sm:text-sm ${
+                className={`min-h-[40px] rounded-xl border-2 px-2.5 py-1.5 text-xs font-extrabold transition-all ${
                   s28Feeling === k
                     ? 'border-amber-500 bg-amber-50 text-amber-950 ring-2 ring-amber-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
@@ -755,11 +724,11 @@ export function E03Reflection({
 
     if (scene.id === 'S29') {
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-base font-extrabold text-slate-800">
+        <div className="flex flex-col gap-3 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+          <p className="text-center font-display text-sm font-extrabold text-slate-800">
             Seberapa yakin kamu sekarang?
           </p>
-          <div className="flex flex-wrap justify-center gap-2.5">
+          <div className="flex flex-wrap justify-center gap-2">
             {['1', '2', '3', '4', '5'].map((n) => (
               <button
                 key={n}
@@ -770,13 +739,16 @@ export function E03Reflection({
                   setS29Stars(n);
                   setFeedback(null);
                 }}
-                className={`min-h-[52px] rounded-2xl border-2 px-4 py-2 text-sm font-extrabold transition-all ${
+                aria-label={`${n} bintang`}
+                className={`flex min-h-[44px] items-center gap-0.5 rounded-xl border-2 px-3 py-1.5 text-xs font-extrabold transition-all ${
                   s29Stars === n
                     ? 'border-amber-500 bg-amber-50 text-amber-950 ring-2 ring-amber-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-amber-300'
                 }`}
               >
-                {'⭐'.repeat(Number(n))}
+                {Array.from({ length: Number(n) }, (_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-500" aria-hidden="true" />
+                ))}
               </button>
             ))}
           </div>
@@ -786,23 +758,21 @@ export function E03Reflection({
 
     // S30
     return (
-      <div className="flex flex-col gap-4 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-6">
-        <p className="text-center font-display text-lg font-extrabold text-slate-900">
+      <div className="flex flex-col gap-3 rounded-2xl border border-violet-200 bg-violet-50/60 p-3 sm:p-4">
+        <p className="text-center font-display text-base font-extrabold text-slate-900">
           Episode 3 Selesai!
         </p>
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="grid grid-cols-4 gap-2">
           {['Kesetaraan', 'Keterkaitan', 'Pola', 'Penerapan'].map((badge) => (
             <div
               key={badge}
-              className="flex min-h-[96px] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-emerald-400 bg-emerald-50 p-3 text-center"
+              className="flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-xl border-2 border-emerald-400 bg-emerald-50 p-2 text-center"
             >
-              <span className="text-2xl" aria-hidden="true">
-                🏅
-              </span>
-              <span className="font-display text-xs font-extrabold text-emerald-950">
+              <Award className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+              <span className="font-display text-[11px] font-extrabold text-emerald-950">
                 {badge}
               </span>
-              <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+              <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />
             </div>
           ))}
         </div>
@@ -814,15 +784,12 @@ export function E03Reflection({
     <MissionShell
       missionBadge="EPISODE 3 • RUANG REFLEKSI"
       missionTitle="The Chamber of Connected Representations"
-      missionSubtitle="Merefleksikan pemahaman tentang keterkaitan representasi pecahan, desimal, dan visual, strategi, fleksibilitas penggunaan representasi, serta pengalaman belajar selama Episode 3."
       stageLabel={scene.tag}
       stageTip={scene.hint}
-      stageFooter="🔮 Ruang Refleksi Episode 3 · Musik tenang aktif"
       sceneLabel={`ADEGAN ${scene.id}`}
       progressLabel={`${sceneIndex + 1} dari ${SCENES.length}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
-      kicker={`SKOR REFLEKSI: ${score} / 100`}
+      kicker={`SKOR: ${score} / 100`}
       title={finished ? 'Episode 3 Selesai!' : scene.title}
       description={
         finished
@@ -843,36 +810,17 @@ export function E03Reflection({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton={finished}
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {!finished && (
-            <NpcDialogCard avatar={scene.avatar} speaker={scene.speaker} text={scene.say} />
+            <NpcDialogCard speaker={scene.speaker} text={scene.say} />
           )}
-          <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-extrabold text-amber-900">
-            <span className="inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-              Skor Refleksi
-            </span>
-            <span className="tabular-nums">{score} / 100</span>
-          </div>
           <DidacticalGatePanel
             title="Indikator Keberhasilan Refleksi"
             items={GATE_ITEMS}
             passedIds={passed}
           />
-          <button
-            type="button"
-            onClick={() => {
-              play('click');
-              handleRestart();
-            }}
-            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-bold text-slate-600 hover:bg-slate-100"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Reset jawaban refleksi</span>
-          </button>
         </div>
       }
     />

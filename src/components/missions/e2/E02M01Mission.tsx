@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Check, GripHorizontal } from 'lucide-react';
+import { Check, GripHorizontal, Square, Waves } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -13,53 +13,42 @@ interface E02M01MissionProps {
 const STEPS = [
   {
     id: 'S01',
-    label: 'DISCOVERING THE QUANTITY',
-    kicker: 'MISI 1 · DISCOVERING THE QUANTITY',
-    icon: '🔎',
+    label: 'MENEMUKAN KUANTITAS',
+    kicker: 'MISI 1 · MENEMUKAN KUANTITAS',
     title: 'Menemukan panjang sungai',
-    description: 'Pilih tiga bagian berwarna pada jalur sungai, lalu periksa pilihanmu.',
-    caption: 'S01 · Mengamati panjang sungai',
+    description: 'Pilih tiga bagian berwarna pada jalur sungai.',
     total: 3,
   },
   {
     id: 'S02',
-    label: 'CHOOSING A MEASURING UNIT',
-    kicker: 'MISI 1 · CHOOSING A MEASURING UNIT',
-    icon: '📏',
+    label: 'MEMILIH SATUAN UKUR',
+    kicker: 'MISI 1 · SATUAN UKUR',
     title: 'Memilih satuan ukur',
-    description:
-      'Gunakan potongan 1/4 sebagai satuan ukur. Seret kartu ke petak kosong, atau ketuk kartu lalu petaknya.',
-    caption: 'S02 · Memilih satuan ukur 1/4',
+    description: 'Seret atau ketuk potongan 1/4 ke petak kosong sebagai satuan ukur.',
     total: 1,
   },
   {
     id: 'S03',
-    label: 'HOW MANY UNITS FIT?',
-    kicker: 'MISI 1 · HOW MANY UNITS FIT?',
-    icon: '🧩',
+    label: 'MENGHITUNG BANYAK SATUAN',
+    kicker: 'MISI 1 · BANYAK SATUAN',
     title: 'Menghitung banyak satuan',
-    description: 'Berapa banyak unit 1/4 yang muat di dalam 3/4? Pilih jawaban yang tepat.',
-    caption: 'S03 · Menghitung unit 1/4 dalam 3/4',
+    description: 'Berapa banyak unit 1/4 yang muat di dalam 3/4?',
     total: 1,
   },
   {
     id: 'S04',
-    label: 'WHEN DIVISION BECOMES LARGER',
-    kicker: 'MISI 1 · WHEN DIVISION BECOMES LARGER',
-    icon: '✨',
+    label: 'MEMBAGI DENGAN PECAHAN',
+    kicker: 'MISI 1 · MEMBAGI DENGAN PECAHAN',
     title: 'Membagi dengan satuan pecahan',
-    description: 'Hitung potongan 1/4 pada dua unit. Pilih setiap potongan, lalu periksa hasilnya.',
-    caption: 'S04 · Membagi 2 unit dengan 1/4',
+    description: 'Pilih semua 8 potongan 1/4 pada kedua unit.',
     total: 8,
   },
   {
     id: 'S05',
-    label: 'MISSION 1 REFLECTION',
+    label: 'REFLEKSI MISI 1',
     kicker: 'MISI 1 · REFLEKSI',
-    icon: '🌟',
     title: 'Refleksi Misi 1',
-    description: 'Jawab pertanyaan refleksi berdasarkan pengalamanmu mengukur dengan pecahan.',
-    caption: 'S05 · Refleksi Misi 1',
+    description: 'Jawab tiga pertanyaan refleksi singkat.',
     total: 3,
   },
 ] as const;
@@ -394,7 +383,7 @@ export function E02M01Mission({
                     onClick={() => toggleSegment(idx)}
                     aria-pressed={picked}
                     aria-label={`Bagian sungai ${idx + 1}`}
-                    className={`relative flex min-h-[108px] flex-col items-center justify-between rounded-2xl border-2 p-2.5 transition-all select-none sm:min-h-[130px] ${
+                    className={`relative flex min-h-[76px] flex-col items-center justify-between rounded-xl border-2 p-2 transition-all select-none sm:min-h-[104px] ${
                       isCorrectHighlight
                         ? 'border-emerald-500 bg-gradient-to-b from-emerald-400 to-teal-500 text-white shadow-md'
                         : picked
@@ -405,10 +394,12 @@ export function E02M01Mission({
                     }`}
                   >
                     <span className="text-[11px] font-bold opacity-85">Bagian {idx + 1}</span>
-                    <span className="text-2xl sm:text-3xl" aria-hidden="true">
-                      {isWater ? '🌊' : '🏜️'}
-                    </span>
-                    <span className="rounded-md bg-white/85 px-2 py-0.5 text-[11px] font-extrabold text-slate-800">
+                    {isWater ? (
+                      <Waves className="h-6 w-6" aria-hidden="true" />
+                    ) : (
+                      <Square className="h-6 w-6 opacity-50" aria-hidden="true" />
+                    )}
+                    <span className="rounded-md bg-white/85 px-1.5 py-0.5 text-[10px] font-extrabold text-slate-800">
                       {isWater ? 'Terisi air' : 'Kosong'}
                     </span>
                     {picked && (
@@ -451,7 +442,7 @@ export function E02M01Mission({
                       disabled={locked}
                       onClick={placeUnit}
                       aria-label="Petak kosong untuk menempatkan satuan 1/4"
-                      className={`flex min-h-[84px] flex-col items-center justify-center rounded-xl border-2 p-2 text-center transition-all ${
+                      className={`flex min-h-[60px] flex-col items-center justify-center rounded-xl border-2 p-2 text-center transition-all ${
                         unitPlaced
                           ? 'border-emerald-500 bg-emerald-50 text-emerald-900 shadow-sm'
                           : dragState?.overDrop || sourceArmed
@@ -459,10 +450,10 @@ export function E02M01Mission({
                             : 'border-dashed border-amber-400 bg-amber-50/70 text-amber-800 hover:bg-amber-100/60'
                       }`}
                     >
-                      <span className="font-display text-lg font-extrabold">
+                      <span className="font-display text-base font-extrabold">
                         {unitPlaced ? '1/4' : '?'}
                       </span>
-                      <span className="text-[11px] font-semibold">
+                      <span className="text-[10px] font-semibold">
                         {unitPlaced ? 'Satuan ukur' : 'Letakkan di sini'}
                       </span>
                     </button>
@@ -472,7 +463,7 @@ export function E02M01Mission({
                 return (
                   <div
                     key={idx}
-                    className={`flex min-h-[84px] items-center justify-center rounded-xl border text-xs font-bold ${
+                    className={`flex min-h-[60px] items-center justify-center rounded-xl border text-xs font-bold ${
                       filled
                         ? 'border-sky-300 bg-sky-200/80 text-sky-900'
                         : 'border-dashed border-slate-300 bg-slate-50 text-slate-400'
@@ -616,7 +607,7 @@ export function E02M01Mission({
                       onClick={() => toggleQuarter(idx)}
                       aria-pressed={picked}
                       aria-label={`Potongan 1/4 nomor ${idx + 1}`}
-                      className={`flex min-h-[68px] flex-col items-center justify-center rounded-xl border-2 font-display text-base font-extrabold transition-all select-none ${
+                      className={`flex min-h-[44px] flex-col items-center justify-center rounded-xl border-2 font-display text-sm font-extrabold transition-all select-none sm:min-h-[54px] ${
                         locked
                           ? 'border-emerald-500 bg-emerald-100 text-emerald-950'
                           : picked
@@ -663,20 +654,20 @@ export function E02M01Mission({
   const renderPanelExtras = () => {
     if (stepIndex === 4) {
       const prompts = [
-        'Apa yang kamu pelajari tentang pembagian pecahan sebagai mengukur?',
-        'Mengapa hasil pembagian kadang dapat lebih besar dari bilangan yang dibagi?',
-        'Apa hal penting yang perlu kamu ingat dari kegiatan hari ini?',
+        'Arti pembagian pecahan sebagai mengukur?',
+        'Mengapa hasil bagi bisa lebih besar?',
+        'Hal penting dari kegiatan ini?',
       ];
       return (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-1.5">
           {prompts.map((promptText, idx) => (
             <label
               key={promptText}
-              className="flex flex-col gap-1 text-xs font-bold text-slate-700"
+              className="flex flex-col gap-0.5 text-[11px] font-bold text-slate-700"
             >
               <span>{promptText}</span>
-              <textarea
-                rows={2}
+              <input
+                type="text"
                 maxLength={500}
                 disabled={locked}
                 value={reflections[idx]}
@@ -686,8 +677,8 @@ export function E02M01Mission({
                   setReflections(next);
                   setFeedback(null);
                 }}
-                placeholder="Tulis jawaban singkatmu..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
+                placeholder="Tulis jawaban singkat..."
+                className="min-h-[32px] w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-900 focus:border-sky-500 focus:bg-white focus:outline-none"
               />
             </label>
           ))}
@@ -696,20 +687,14 @@ export function E02M01Mission({
     }
 
     return (
-      <div className="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5">
+      <div className="rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-2">
         <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-          <span>Pengamatan</span>
+          <span>Kemajuan</span>
           <span className="tabular-nums text-sky-700">
             {choiceCount} / {step.total}
           </span>
         </div>
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
-          <div
-            className="h-full rounded-full bg-sky-500 transition-all duration-300"
-            style={{ width: `${Math.min(100, (choiceCount / step.total) * 100)}%` }}
-          />
-        </div>
-        <p className="mt-2 text-xs text-slate-600">{selectionHint}</p>
+        <p className="mt-0.5 text-[11px] text-slate-600">{selectionHint}</p>
       </div>
     );
   };
@@ -717,16 +702,13 @@ export function E02M01Mission({
   return (
     <>
       <MissionShell
-        missionBadge="EPISODE 2 • MISI 1"
+        missionBadge="EPISODE 2 · MISI 1"
         missionTitle="The River of Measures"
-        missionSubtitle="Ukur panjang sungai dengan satuan pecahan dan temukan makna pembagian."
         stageLabel="SUNGAI UKUR"
         stageTip={locked ? 'Jawaban benar' : step.description}
-        stageFooter="🌊 Mengukur berarti mencari berapa banyak satuan yang muat."
         sceneLabel={`${step.id} · ${step.label}`}
         progressLabel={`${stepIndex + 1} dari ${STEPS.length}`}
         progressPercent={((stepIndex + 1) / STEPS.length) * 100}
-        sceneIcon={step.icon}
         kicker={step.kicker}
         title={step.title}
         description={step.description}
@@ -746,11 +728,6 @@ export function E02M01Mission({
         onRestart={handleRestart}
         onBackToMap={onBackToMap}
         showBackToMapButton={finished || (locked && stepIndex === STEPS.length - 1)}
-        tinyNote={
-          locked
-            ? 'Pilih lanjutkan untuk meneruskan petualangan.'
-            : 'Kamu bisa mengubah pilihan sebelum memeriksa jawaban.'
-        }
         stageContent={renderStage()}
         panelExtras={renderPanelExtras()}
       />

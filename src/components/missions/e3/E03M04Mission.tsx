@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Sparkles } from 'lucide-react';
+import { Check, ShoppingBag } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -21,10 +21,8 @@ const SCENES = [
     id: 'S16',
     tag: 'EXPLORE',
     speaker: 'Pedagang',
-    avatar: '🛒',
-    icon: '🍎',
     title: 'Menjelajah pasar',
-    say: 'Di sini ada beberapa pilihan buah. Perhatikan label kuantitasnya! Kamu akan membantu pembeli menentukan pilihan terbaik.',
+    say: 'Perhatikan label kuantitas buah untuk membantu pembeli menentukan pilihan terbaik.',
     ins: 'Ketuk setiap label untuk membacanya.',
     hint: 'Ketuk label A, B, C',
   },
@@ -32,10 +30,8 @@ const SCENES = [
     id: 'S17',
     tag: 'REPRESENT',
     speaker: 'Penjaga Gerbang',
-    avatar: '🏛️',
-    icon: '⚖️',
     title: 'Satukan bahasanya',
-    say: 'Agar lebih mudah dibandingkan, pilih satu cara untuk menyamakan bentuk ketiga kuantitas itu!',
+    say: 'Pilih satu cara untuk menyamakan bentuk ketiga kuantitas itu!',
     ins: 'Pilih strategi, lalu tulis A dan C dalam desimal.',
     hint: 'Pilih strategi',
   },
@@ -43,21 +39,17 @@ const SCENES = [
     id: 'S18',
     tag: 'COMPARE',
     speaker: 'Sage',
-    avatar: '🧙',
-    icon: '📊',
     title: 'Bandingkan dan urutkan',
-    say: 'Setelah disajikan dalam bentuk yang sama, urutkan kuantitasnya dari yang paling kecil hingga terbesar!',
-    ins: 'Ketuk kartu berurutan: terkecil lebih dulu. Ketuk lagi untuk membatalkan.',
+    say: 'Urutkan kuantitasnya dari yang paling kecil hingga terbesar!',
+    ins: 'Ketuk kartu berurutan dari terkecil.',
     hint: 'Ketuk berurutan',
   },
   {
     id: 'S19',
     tag: 'DECIDE',
     speaker: 'Pedagang',
-    avatar: '🛒',
-    icon: '🧭',
     title: 'Pilih representasi terbaik',
-    say: 'Menurutmu, representasi mana yang paling efektif untuk menyelesaikan masalah ini? Jelaskan alasanmu!',
+    say: 'Representasi mana yang paling efektif untuk menyelesaikan masalah ini?',
     ins: 'Pilih representasi dan alasan yang tepat.',
     hint: 'Pilih & beri alasan',
   },
@@ -65,10 +57,8 @@ const SCENES = [
     id: 'S20',
     tag: 'APPLY',
     speaker: 'Sage',
-    avatar: '🧙',
-    icon: '🏆',
     title: 'Keputusan akhir',
-    say: 'Sekarang, ambil keputusan: buah mana yang paling banyak? Tuliskan alasannya dengan singkat.',
+    say: 'Buah mana yang paling banyak? Pilih buah beserta alasannya.',
     ins: 'Pilih buah dan alasan perbandingannya.',
     hint: 'Pilih & beri alasan',
   },
@@ -307,15 +297,15 @@ export function E03M04Mission({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-teal-200 bg-gradient-to-b from-teal-50 to-white p-6 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-500 text-3xl text-white shadow-md">
-            🛒
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-teal-200 bg-gradient-to-b from-teal-50 to-white p-4 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-500 text-white shadow-md">
+            <ShoppingBag className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">Misi 4 Selesai!</h3>
-          <p className="max-w-md text-sm text-slate-700">
+          <h3 className="font-display text-xl font-extrabold text-slate-900">Misi 4 Selesai!</h3>
+          <p className="max-w-md text-xs text-slate-700 sm:text-sm">
             Kamu memakai berbagai representasi untuk membandingkan, mengurutkan, dan mengambil keputusan.
           </p>
-          <div className="rounded-2xl border border-teal-200 bg-white px-5 py-2.5 font-display text-lg font-extrabold text-teal-800">
+          <div className="rounded-xl border border-teal-200 bg-white px-4 py-1.5 font-display text-base font-extrabold text-teal-800">
             Skor: {score} / 100
           </div>
         </div>
@@ -324,17 +314,13 @@ export function E03M04Mission({
 
     if (sceneIndex === 0) {
       const crates = [
-        { k: 'a', emoji: '🍎', title: 'A', body: <StackedFrac n={3} d={4} size="sm" />, suffix: 'kg' },
-        { k: 'b', emoji: '🍊', title: 'B', body: <span className="font-display text-lg font-extrabold">0,8 kg</span>, suffix: '' },
-        { k: 'c', emoji: '🍌', title: 'C', body: <span className="text-sm font-extrabold">3 dari 4 bagian</span>, suffix: '' },
+        { k: 'a', tag: 'Apel', title: 'Label A', body: <StackedFrac n={3} d={4} size="sm" />, suffix: 'kg' },
+        { k: 'b', tag: 'Jeruk', title: 'Label B', body: <span className="font-display text-base font-extrabold">0,8 kg</span>, suffix: '' },
+        { k: 'c', tag: 'Pisang', title: 'Label C', body: <span className="text-xs font-extrabold sm:text-sm">3 dari 4 bagian</span>, suffix: '' },
       ];
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
-            Selamat datang di Pasar Kuantitas! Bacalah label pada setiap barang.
-          </p>
-
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-3 sm:p-4">
+          <div className="grid grid-cols-3 gap-2">
             {crates.map((crate) => {
               const read = readLabels.has(crate.k);
               return (
@@ -350,23 +336,23 @@ export function E03M04Mission({
                     setActiveInfo(S16_INFO[crate.k]);
                     setFeedback(null);
                   }}
-                  className={`relative flex min-h-[120px] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-3 text-center transition-all ${
+                  className={`relative flex min-h-[84px] flex-col items-center justify-center gap-1 rounded-xl border-2 p-2.5 text-center transition-all ${
                     read
                       ? 'border-emerald-500 bg-emerald-50 text-emerald-950'
                       : 'border-amber-200 bg-white text-slate-900 hover:border-amber-400'
                   }`}
                 >
-                  <span className="text-3xl" aria-hidden="true">
-                    {crate.emoji}
+                  <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+                    {crate.tag}
                   </span>
-                  <span className="text-xs font-extrabold text-slate-500">{crate.title}</span>
+                  <span className="text-[11px] font-extrabold text-slate-500">{crate.title}</span>
                   <div className="flex items-center gap-1">
                     {crate.body}
                     {crate.suffix && <span className="text-xs font-bold">{crate.suffix}</span>}
                   </div>
                   {read && (
-                    <span className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white">
-                      <Check className="h-3 w-3" aria-hidden="true" />
+                    <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-white">
+                      <Check className="h-2.5 w-2.5" aria-hidden="true" />
                     </span>
                   )}
                 </button>
@@ -374,7 +360,7 @@ export function E03M04Mission({
             })}
           </div>
 
-          <div className="rounded-2xl border border-amber-200 bg-white px-4 py-3 text-center text-sm font-bold text-slate-800">
+          <div className="rounded-xl border border-amber-200 bg-white px-3 py-2 text-center text-xs font-bold text-slate-800 sm:text-sm">
             {activeInfo}
           </div>
         </div>
@@ -390,12 +376,8 @@ export function E03M04Mission({
       ] as const;
 
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
-            Pilih cara menyamakan bentuk untuk membandingkan!
-          </p>
-
-          <div className="grid grid-cols-2 gap-2.5">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/60 p-3 sm:p-4">
+          <div className="grid grid-cols-2 gap-2">
             {strats.map(([k, label]) => {
               const picked = s17Strat === k;
               return (
@@ -408,7 +390,7 @@ export function E03M04Mission({
                     setS17Strat(k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[48px] rounded-2xl border-2 px-3 py-2 text-xs font-extrabold transition-all sm:text-sm ${
+                  className={`min-h-[40px] rounded-xl border-2 px-2.5 py-1.5 text-xs font-extrabold transition-all sm:text-sm ${
                     picked
                       ? 'border-teal-600 bg-teal-50 text-teal-950 ring-2 ring-teal-200'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-teal-300'
@@ -420,8 +402,8 @@ export function E03M04Mission({
             })}
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            <div className="flex items-center justify-center gap-2 rounded-2xl border border-amber-200 bg-white p-3">
+          <div className="grid grid-cols-3 gap-2">
+            <div className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-white p-2">
               <span className="text-xs font-extrabold text-slate-600">A</span>
               <StackedFrac n={3} d={4} size="sm" />
               <span className="font-bold">=</span>
@@ -436,15 +418,15 @@ export function E03M04Mission({
                 }}
                 placeholder="0,__"
                 aria-label="Desimal untuk A"
-                className="h-10 w-20 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-base font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
+                className="h-9 w-16 rounded-lg border-2 border-slate-200 bg-slate-50 text-center font-display text-sm font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center justify-center gap-2 rounded-2xl border border-amber-200 bg-white p-3 font-display text-lg font-extrabold text-slate-900">
+            <div className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-white p-2 font-display text-base font-extrabold text-slate-900">
               <span className="text-xs font-extrabold text-slate-600">B</span> 0,8
             </div>
 
-            <div className="flex items-center justify-center gap-2 rounded-2xl border border-amber-200 bg-white p-3">
+            <div className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-white p-2">
               <span className="text-xs font-extrabold text-slate-600">C 3/4 =</span>
               <input
                 type="text"
@@ -457,7 +439,7 @@ export function E03M04Mission({
                 }}
                 placeholder="0,__"
                 aria-label="Desimal untuk C"
-                className="h-10 w-20 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-base font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
+                className="h-9 w-16 rounded-lg border-2 border-slate-200 bg-slate-50 text-center font-display text-sm font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -467,19 +449,19 @@ export function E03M04Mission({
 
     if (sceneIndex === 2) {
       const cards = [
-        { k: 'a', content: <StackedFrac n={3} d={4} /> },
-        { k: 'b', content: <span className="font-display text-2xl font-extrabold">0,8</span> },
-        { k: 'c', content: <StackedFrac n={7} d={10} /> },
+        { k: 'a', content: <StackedFrac n={3} d={4} size="sm" /> },
+        { k: 'b', content: <span className="font-display text-xl font-extrabold">0,8</span> },
+        { k: 'c', content: <StackedFrac n={7} d={10} size="sm" /> },
       ];
       const slotTitles = ['Terkecil', 'Tengah', 'Terbesar'];
 
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
+        <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-3 sm:p-4">
+          <p className="text-center font-display text-xs font-extrabold text-slate-800 sm:text-sm">
             Urutkan dari terkecil ke terbesar!
           </p>
 
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-3 gap-2">
             {cards.map((card) => {
               const orderIdx = s18Seq.indexOf(card.k);
               const picked = orderIdx > -1;
@@ -497,7 +479,7 @@ export function E03M04Mission({
                     }
                     setFeedback(null);
                   }}
-                  className={`relative flex min-h-[78px] items-center justify-center rounded-2xl border-2 p-3 transition-all ${
+                  className={`relative flex min-h-[60px] items-center justify-center rounded-xl border-2 p-2 transition-all ${
                     picked
                       ? 'border-teal-600 bg-teal-50 text-teal-950 ring-2 ring-teal-200'
                       : 'border-slate-200 bg-white text-slate-900 hover:border-teal-300'
@@ -505,7 +487,7 @@ export function E03M04Mission({
                 >
                   {card.content}
                   {picked && (
-                    <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-teal-600 text-xs font-extrabold text-white">
+                    <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-teal-600 text-[10px] font-extrabold text-white">
                       {orderIdx + 1}
                     </span>
                   )}
@@ -518,10 +500,10 @@ export function E03M04Mission({
             {slotTitles.map((title, idx) => (
               <div
                 key={title}
-                className="flex flex-col items-center rounded-xl border border-amber-200 bg-white p-2.5 text-center"
+                className="flex flex-col items-center rounded-xl border border-amber-200 bg-white p-2 text-center"
               >
-                <span className="text-[11px] font-bold text-slate-500 uppercase">{title}</span>
-                <span className="mt-1 font-display text-base font-extrabold text-teal-900">
+                <span className="text-[10px] font-bold text-slate-500 uppercase">{title}</span>
+                <span className="mt-0.5 font-display text-sm font-extrabold text-teal-900">
                   {s18Seq[idx] ? S18_LABELS[s18Seq[idx]] : '—'}
                 </span>
               </div>
@@ -539,18 +521,18 @@ export function E03M04Mission({
         ['d', 'Garis bilangan'],
       ] as const;
       const whys = [
-        ['a', 'Karena ketiganya dapat ditulis dalam bentuk yang sama sehingga mudah dibandingkan.'],
+        ['a', 'Karena ketiganya ditulis dalam bentuk yang sama sehingga mudah dibandingkan.'],
         ['b', 'Karena angkanya lebih pendek.'],
         ['c', 'Karena saya lebih suka bentuk itu.'],
       ] as const;
 
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-6">
-          <p className="text-center text-sm font-bold text-slate-800">
-            Pembeli ingin tahu buah mana paling banyak: A (¾ kg), B (0,8 kg), C (7/10 kg).
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/60 p-3 sm:p-4">
+          <p className="text-center text-xs font-bold text-slate-800">
+            Bandingkan: A (¾ kg), B (0,8 kg), C (7/10 kg).
           </p>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div className="grid grid-cols-4 gap-2">
             {reps.map(([k, label]) => (
               <button
                 key={k}
@@ -561,7 +543,7 @@ export function E03M04Mission({
                   setS19Rep(k);
                   setFeedback(null);
                 }}
-                className={`min-h-[48px] rounded-2xl border-2 px-3 py-2 text-xs font-extrabold transition-all sm:text-sm ${
+                className={`min-h-[38px] rounded-xl border-2 px-2 py-1.5 text-xs font-extrabold transition-all ${
                   s19Rep === k
                     ? 'border-teal-600 bg-teal-50 text-teal-950 ring-2 ring-teal-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-teal-300'
@@ -572,7 +554,7 @@ export function E03M04Mission({
             ))}
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {whys.map(([k, label]) => (
               <button
                 key={k}
@@ -583,7 +565,7 @@ export function E03M04Mission({
                   setS19Why(k);
                   setFeedback(null);
                 }}
-                className={`min-h-[50px] rounded-2xl border-2 px-4 py-2.5 text-left text-xs font-bold transition-all sm:text-sm ${
+                className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                   s19Why === k
                     ? 'border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-200'
                     : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
@@ -599,9 +581,9 @@ export function E03M04Mission({
 
     // S20
     const finalCrates = [
-      { k: 'a', emoji: '🍎', title: 'A', body: <StackedFrac n={3} d={4} size="sm" />, suffix: 'kg' },
-      { k: 'b', emoji: '🍊', title: 'B', body: <span className="font-display text-lg font-extrabold">0,8 kg</span>, suffix: '' },
-      { k: 'c', emoji: '🍌', title: 'C', body: <StackedFrac n={7} d={10} size="sm" />, suffix: 'kg' },
+      { k: 'a', tag: 'Apel', title: 'A', body: <StackedFrac n={3} d={4} size="sm" />, suffix: 'kg' },
+      { k: 'b', tag: 'Jeruk', title: 'B', body: <span className="font-display text-base font-extrabold">0,8 kg</span>, suffix: '' },
+      { k: 'c', tag: 'Pisang', title: 'C', body: <StackedFrac n={7} d={10} size="sm" />, suffix: 'kg' },
     ];
     const finalReasons = [
       ['a', 'Karena 0,8 lebih besar dari 0,75 (3/4) dan 0,70 (7/10).'],
@@ -610,12 +592,8 @@ export function E03M04Mission({
     ] as const;
 
     return (
-      <div className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-6">
-        <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
-          Keputusan akhirmu! Mana yang paling banyak?
-        </p>
-
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/60 p-3 sm:p-4">
+        <div className="grid grid-cols-3 gap-2">
           {finalCrates.map((crate) => (
             <button
               key={crate.k}
@@ -626,16 +604,15 @@ export function E03M04Mission({
                 setS20Fruit(crate.k);
                 setFeedback(null);
               }}
-              className={`flex min-h-[112px] flex-col items-center justify-center gap-1 rounded-2xl border-2 p-3 transition-all ${
+              className={`flex min-h-[68px] flex-col items-center justify-center gap-0.5 rounded-xl border-2 p-2 transition-all ${
                 s20Fruit === crate.k
                   ? 'border-teal-600 bg-teal-50 text-teal-950 ring-2 ring-teal-200'
                   : 'border-slate-200 bg-white text-slate-900 hover:border-teal-300'
               }`}
             >
-              <span className="text-3xl" aria-hidden="true">
-                {crate.emoji}
+              <span className="text-[10px] font-extrabold text-slate-500">
+                {crate.title} · {crate.tag}
               </span>
-              <span className="text-xs font-extrabold text-slate-500">{crate.title}</span>
               <div className="flex items-center gap-1">
                 {crate.body}
                 {crate.suffix && <span className="text-xs font-bold">{crate.suffix}</span>}
@@ -644,7 +621,7 @@ export function E03M04Mission({
           ))}
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           {finalReasons.map(([k, label]) => (
             <button
               key={k}
@@ -655,7 +632,7 @@ export function E03M04Mission({
                 setS20Why(k);
                 setFeedback(null);
               }}
-              className={`min-h-[50px] rounded-2xl border-2 px-4 py-2.5 text-left text-xs font-bold transition-all sm:text-sm ${
+              className={`min-h-[36px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all ${
                 s20Why === k
                   ? 'border-sky-600 bg-sky-50 text-sky-950 ring-2 ring-sky-200'
                   : 'border-slate-200 bg-white text-slate-800 hover:border-sky-300'
@@ -673,15 +650,12 @@ export function E03M04Mission({
     <MissionShell
       missionBadge="EPISODE 3 • MISI 4"
       missionTitle="Pasar Kuantitas"
-      missionSubtitle="Menggunakan berbagai representasi pecahan dan desimal secara fleksibel untuk membandingkan, mengurutkan, dan mengambil keputusan dalam konteks nyata."
       stageLabel={scene.tag}
       stageTip={scene.hint}
-      stageFooter="🛒 Samakan bentuk representasi sebelum membandingkan kuantitas"
       sceneLabel={`ADEGAN ${scene.id}`}
       progressLabel={`${sceneIndex + 1} dari ${SCENES.length}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
-      kicker={`SKOR SAAT INI: ${score} / 100`}
+      kicker={`SKOR: ${score} / 100`}
       title={finished ? 'Misi 4 Selesai!' : scene.title}
       description={
         finished ? 'Keputusan yang hebat! Pasar Kuantitas puas.' : scene.ins
@@ -702,20 +676,12 @@ export function E03M04Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton={finished}
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {!finished && (
-            <NpcDialogCard avatar={scene.avatar} speaker={scene.speaker} text={scene.say} />
+            <NpcDialogCard speaker={scene.speaker} text={scene.say} />
           )}
-          <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-extrabold text-amber-900">
-            <span className="inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-              Skor Misi
-            </span>
-            <span className="tabular-nums">{score} / 100</span>
-          </div>
           <DidacticalGatePanel
             title="Didactical Gate – Representation Equivalence"
             items={GATE_ITEMS}

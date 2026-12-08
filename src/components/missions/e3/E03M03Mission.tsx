@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
 import { MissionShell } from '../e1/MissionShell';
@@ -20,45 +20,40 @@ const SCENES = [
   {
     id: 'S11',
     tag: 'OBSERVE',
-    icon: '📖',
     title: 'Membaca rak pola',
-    say: 'Perhatikan beberapa pasangan pecahan dan desimal ini. Apa hubungan penyebut 10 atau 100 dengan letak koma desimal?',
+    say: 'Apa hubungan penyebut 10 atau 100 dengan letak koma desimal?',
     ins: 'Amati pasangan, lalu pilih kesimpulan yang tepat.',
     hint: 'Amati polanya',
   },
   {
     id: 'S12',
     tag: 'CONVERT',
-    icon: '🔧',
     title: 'Dari pecahan ke desimal',
-    say: 'Ubah 3/4 menjadi pecahan berpenyebut 100 terlebih dahulu, lalu tulis dalam bentuk desimal.',
+    say: 'Ubah 3/4 menjadi pecahan berpenyebut 100, lalu tulis desimalnya.',
     ins: 'Isi pengali, pembilang baru, dan desimalnya.',
     hint: 'Isi titik-titiknya',
   },
   {
     id: 'S13',
     tag: 'STRATEGIZE',
-    icon: '🧭',
     title: 'Memilih strategi',
-    say: '3/5 dapat diubah menjadi desimal dengan beberapa cara. Pilih satu strategi dan jelaskan hasilnya!',
+    say: 'Pilih satu strategi untuk mengubah 3/5 ke desimal, lalu tulis hasilnya!',
     ins: 'Pilih satu strategi, lalu tulis hasil desimalnya.',
     hint: 'Pilih strategi',
   },
   {
     id: 'S14',
     tag: 'INVESTIGATE',
-    icon: '🔍',
     title: 'Menyelidiki pola desimal',
-    say: 'Amati hasil konversi beberapa pecahan. Apakah semua pecahan menjadi desimal dengan pola yang sama?',
+    say: 'Amati hasil konversi pecahan. Pola apa yang kamu temukan?',
     ins: 'Lengkapi tabel, lalu pilih pola yang kamu simpulkan.',
     hint: 'Isi tabel & pilih pola',
   },
   {
     id: 'S15',
     tag: 'REFLECT',
-    icon: '✨',
     title: 'Refleksi misi 3',
-    say: 'Sekarang, refleksikan pemahamanmu! Jawablah pertanyaan berikut dengan singkat.',
+    say: 'Jawablah ketiga pertanyaan refleksi berikut dengan singkat.',
     ins: 'Tulis jawabanmu dengan kata-katamu sendiri.',
     hint: 'Ketik jawabanmu',
   },
@@ -303,15 +298,15 @@ export function E03M03Mission({
   const renderStage = () => {
     if (finished) {
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-teal-200 bg-gradient-to-b from-teal-50 to-white p-6 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-500 text-3xl text-white shadow-md">
-            📚
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-teal-200 bg-gradient-to-b from-teal-50 to-white p-4 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-500 text-white shadow-md">
+            <BookOpen className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-display text-2xl font-extrabold text-slate-900">Misi 3 Selesai!</h3>
-          <p className="max-w-md text-sm text-slate-700">
+          <h3 className="font-display text-xl font-extrabold text-slate-900">Misi 3 Selesai!</h3>
+          <p className="max-w-md text-xs text-slate-700 sm:text-sm">
             Kamu menemukan pola dan strategi konversi pecahan ke desimal.
           </p>
-          <div className="rounded-2xl border border-teal-200 bg-white px-5 py-2.5 font-display text-lg font-extrabold text-teal-800">
+          <div className="rounded-xl border border-teal-200 bg-white px-4 py-1.5 font-display text-base font-extrabold text-teal-800">
             Skor: {score} / 100
           </div>
         </div>
@@ -326,31 +321,27 @@ export function E03M03Mission({
         [45, 100, '0,45'],
       ] as const;
       const options = [
-        ['a', 'A. Penyebut 10 → satu angka di belakang koma; penyebut 100 → dua angka.'],
-        ['b', 'B. Penyebut 10 → dua angka di belakang koma.'],
+        ['a', 'A. Penyebut 10 -> 1 angka di belakang koma; 100 -> 2 angka.'],
+        ['b', 'B. Penyebut 10 -> 2 angka di belakang koma.'],
         ['c', 'C. Penyebut tidak memengaruhi letak koma.'],
       ] as const;
 
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-teal-200 bg-amber-50/50 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
-            Amati pasangan berikut! Pola apa yang kamu temukan?
-          </p>
-
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-teal-200 bg-amber-50/50 p-3 sm:p-4">
+          <div className="grid grid-cols-4 gap-2">
             {pairs.map(([n, d, dec]) => (
               <div
                 key={`${n}-${d}`}
-                className="flex items-center justify-center gap-2 rounded-2xl border border-amber-200 bg-white p-3 shadow-xs"
+                className="flex items-center justify-center gap-1.5 rounded-xl border border-amber-200 bg-white p-2 shadow-xs"
               >
                 <StackedFrac n={n} d={d} size="sm" />
                 <span className="font-bold text-slate-400">=</span>
-                <span className="font-display text-lg font-extrabold text-teal-900">{dec}</span>
+                <span className="font-display text-sm font-extrabold text-teal-900 sm:text-base">{dec}</span>
               </div>
             ))}
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {options.map(([k, label]) => {
               const picked = s11Choice === k;
               return (
@@ -363,7 +354,7 @@ export function E03M03Mission({
                     setS11Choice(k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[52px] rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all sm:text-sm ${
                     picked
                       ? 'border-teal-600 bg-teal-50 text-teal-950 ring-2 ring-teal-200'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-teal-300'
@@ -380,14 +371,14 @@ export function E03M03Mission({
 
     if (sceneIndex === 1) {
       return (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-teal-200 bg-amber-50/50 p-4 sm:p-6">
-          <p className="font-display text-sm font-extrabold text-slate-800 sm:text-base">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-teal-200 bg-amber-50/50 p-3 sm:p-4">
+          <p className="font-display text-xs font-extrabold text-slate-800 sm:text-sm">
             Lengkapi konversi berikut!
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-amber-200 bg-white p-4 shadow-xs sm:p-6">
-            <StackedFrac n={3} d={4} size="lg" />
-            <span className="font-display text-lg font-extrabold text-slate-600">×</span>
+          <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-xl border border-amber-200 bg-white p-3 shadow-xs sm:p-4">
+            <StackedFrac n={3} d={4} size="md" />
+            <span className="font-display text-base font-extrabold text-slate-600">×</span>
             <input
               type="text"
               inputMode="decimal"
@@ -399,9 +390,9 @@ export function E03M03Mission({
               }}
               placeholder="?"
               aria-label="Bilangan pengali"
-              className="h-12 w-16 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-lg font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
+              className="h-10 w-14 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-base font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
             />
-            <span className="font-display text-lg font-extrabold text-slate-600">=</span>
+            <span className="font-display text-base font-extrabold text-slate-600">=</span>
             <div className="inline-flex flex-col items-center">
               <input
                 type="text"
@@ -414,13 +405,13 @@ export function E03M03Mission({
                 }}
                 placeholder="?"
                 aria-label="Pembilang baru per 100"
-                className="h-11 w-16 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-lg font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
+                className="h-9 w-14 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-base font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
               />
-              <span className="mt-1 w-full border-t-2 border-slate-800 pt-1 text-center font-display text-lg font-extrabold text-slate-900">
+              <span className="mt-1 w-full border-t-2 border-slate-800 pt-0.5 text-center font-display text-sm font-extrabold text-slate-900">
                 100
               </span>
             </div>
-            <span className="font-display text-lg font-extrabold text-slate-600">=</span>
+            <span className="font-display text-base font-extrabold text-slate-600">=</span>
             <input
               type="text"
               inputMode="decimal"
@@ -432,7 +423,7 @@ export function E03M03Mission({
               }}
               placeholder="0,__"
               aria-label="Hasil desimal"
-              className="h-12 w-24 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-lg font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
+              className="h-10 w-20 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-base font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -441,18 +432,14 @@ export function E03M03Mission({
 
     if (sceneIndex === 2) {
       const strategies = [
-        ['a', 'A. Gunakan pecahan ekuivalen (penyebut 10)'],
-        ['b', 'B. Gunakan pembagian (3 ÷ 5)'],
-        ['c', 'C. Gunakan model visual (10 bagian)'],
+        ['a', 'A. Pecahan ekuivalen (penyebut 10)'],
+        ['b', 'B. Pembagian (3 ÷ 5)'],
+        ['c', 'C. Model visual (10 bagian)'],
       ] as const;
 
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-teal-200 bg-amber-50/50 p-4 sm:p-6">
-          <p className="text-center font-display text-sm font-extrabold text-slate-800 sm:text-base">
-            Ubah 3/5 menjadi desimal. Pilih strateginya!
-          </p>
-
-          <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-teal-200 bg-amber-50/50 p-3 sm:p-4">
+          <div className="flex flex-col gap-1.5">
             {strategies.map(([k, label]) => {
               const picked = s13Strat === k;
               return (
@@ -465,7 +452,7 @@ export function E03M03Mission({
                     setS13Strat(k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[50px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[38px] rounded-xl border-2 px-3 py-1.5 text-left text-xs font-bold transition-all sm:text-sm ${
                     picked
                       ? 'border-teal-600 bg-teal-50 text-teal-950 ring-2 ring-teal-200'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-teal-300'
@@ -477,9 +464,9 @@ export function E03M03Mission({
             })}
           </div>
 
-          <div className="flex items-center justify-center gap-3 rounded-2xl border border-amber-200 bg-white p-4 shadow-xs">
-            <StackedFrac n={3} d={5} size="lg" />
-            <span className="font-display text-xl font-extrabold text-slate-600">=</span>
+          <div className="flex items-center justify-center gap-3 rounded-xl border border-amber-200 bg-white p-2.5 shadow-xs">
+            <StackedFrac n={3} d={5} size="sm" />
+            <span className="font-display text-lg font-extrabold text-slate-600">=</span>
             <input
               type="text"
               inputMode="decimal"
@@ -491,7 +478,7 @@ export function E03M03Mission({
               }}
               placeholder="0,_"
               aria-label="Hasil desimal 3/5"
-              className="h-12 w-24 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-xl font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
+              className="h-10 w-20 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-lg font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -500,39 +487,39 @@ export function E03M03Mission({
 
     if (sceneIndex === 3) {
       const patterns = [
-        ['a', 'A. Semakin besar penyebut (pembilang tetap 1), nilainya semakin kecil.'],
-        ['b', 'B. Semakin besar penyebut, nilainya semakin besar.'],
+        ['a', 'A. Makin besar penyebut (pembilang 1), nilainya makin kecil.'],
+        ['b', 'B. Makin besar penyebut, nilainya makin besar.'],
         ['c', 'C. Penyebut tidak memengaruhi nilai.'],
       ] as const;
 
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-teal-200 bg-amber-50/50 p-4 sm:p-6">
-          <div className="overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-xs">
-            <table className="w-full text-center text-sm">
-              <thead className="bg-amber-50 text-xs font-extrabold text-amber-900 uppercase">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-teal-200 bg-amber-50/50 p-3 sm:p-4">
+          <div className="overflow-hidden rounded-xl border border-amber-200 bg-white shadow-xs">
+            <table className="w-full text-center text-xs sm:text-sm">
+              <thead className="bg-amber-50 text-[11px] font-extrabold text-amber-900 uppercase">
                 <tr>
-                  <th className="px-4 py-2.5">Pecahan</th>
-                  <th className="px-4 py-2.5">Desimal</th>
+                  <th className="px-3 py-1.5">Pecahan</th>
+                  <th className="px-3 py-1.5">Desimal</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-display text-base font-extrabold text-slate-900">
+              <tbody className="divide-y divide-slate-100 font-display text-sm font-extrabold text-slate-900">
                 <tr>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-1">
                     <StackedFrac n={1} d={2} size="sm" />
                   </td>
-                  <td className="px-4 py-2.5">0,5</td>
+                  <td className="px-3 py-1">0,5</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-1">
                     <StackedFrac n={1} d={4} size="sm" />
                   </td>
-                  <td className="px-4 py-2.5">0,25</td>
+                  <td className="px-3 py-1">0,25</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-1">
                     <StackedFrac n={1} d={8} size="sm" />
                   </td>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-1">
                     <input
                       type="text"
                       inputMode="decimal"
@@ -544,7 +531,7 @@ export function E03M03Mission({
                       }}
                       placeholder="?"
                       aria-label="Desimal untuk 1/8"
-                      className="h-10 w-24 rounded-xl border-2 border-slate-200 bg-slate-50 text-center font-display text-base font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
+                      className="h-8 w-20 rounded-lg border-2 border-slate-200 bg-slate-50 text-center font-display text-sm font-extrabold text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
                     />
                   </td>
                 </tr>
@@ -552,7 +539,7 @@ export function E03M03Mission({
             </table>
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {patterns.map(([k, label]) => {
               const picked = s14Pattern === k;
               return (
@@ -565,7 +552,7 @@ export function E03M03Mission({
                     setS14Pattern(k);
                     setFeedback(null);
                   }}
-                  className={`min-h-[50px] rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-bold transition-all ${
+                  className={`min-h-[34px] rounded-xl border-2 px-3 py-1 text-left text-xs font-bold transition-all ${
                     picked
                       ? 'border-teal-600 bg-teal-50 text-teal-950 ring-2 ring-teal-200'
                       : 'border-slate-200 bg-white text-slate-800 hover:border-teal-300'
@@ -582,12 +569,12 @@ export function E03M03Mission({
 
     // S15
     return (
-      <div className="flex flex-col gap-3 rounded-2xl border border-teal-200 bg-amber-50/50 p-4 sm:p-6">
-        <p className="font-display text-sm font-extrabold text-slate-800 sm:text-base">
+      <div className="flex flex-col gap-2 rounded-2xl border border-teal-200 bg-amber-50/50 p-3 sm:p-4">
+        <p className="font-display text-xs font-extrabold text-slate-800 sm:text-sm">
           Mari refleksikan temuanmu!
         </p>
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r1}
           onChange={(e) => {
@@ -595,10 +582,10 @@ export function E03M03Mission({
             setFeedback(null);
           }}
           placeholder="1. Apa yang terjadi ketika pecahan diubah menjadi desimal?"
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-900 focus:border-teal-500 focus:outline-none sm:text-sm"
         />
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r2}
           onChange={(e) => {
@@ -606,10 +593,10 @@ export function E03M03Mission({
             setFeedback(null);
           }}
           placeholder="2. Strategi mana yang lebih membantumu? Mengapa?"
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-900 focus:border-teal-500 focus:outline-none sm:text-sm"
         />
-        <textarea
-          rows={2}
+        <input
+          type="text"
           disabled={mode === 'next'}
           value={r3}
           onChange={(e) => {
@@ -617,7 +604,7 @@ export function E03M03Mission({
             setFeedback(null);
           }}
           placeholder="3. Apa hal baru yang kamu temukan pada Misi 3?"
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-500 focus:outline-none"
+          className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-900 focus:border-teal-500 focus:outline-none sm:text-sm"
         />
       </div>
     );
@@ -627,15 +614,12 @@ export function E03M03Mission({
     <MissionShell
       missionBadge="EPISODE 3 • MISI 3"
       missionTitle="Perpustakaan Pola"
-      missionSubtitle="Menemukan pola hubungan pecahan dan desimal, serta menyusun alasan konversi (bukan sekadar prosedur)."
       stageLabel={scene.tag}
       stageTip={scene.hint}
-      stageFooter="📚 Konversi mengubah bentuk penulisan, bukan nilai kuantitasnya"
       sceneLabel={`ADEGAN ${scene.id}`}
       progressLabel={`${sceneIndex + 1} dari ${SCENES.length}`}
       progressPercent={((sceneIndex + 1) / SCENES.length) * 100}
-      sceneIcon={scene.icon}
-      kicker={`SKOR SAAT INI: ${score} / 100`}
+      kicker={`SKOR: ${score} / 100`}
       title={finished ? 'Misi 3 Selesai!' : scene.title}
       description={finished ? 'Hebat! Pola konversi kini kamu kuasai.' : scene.ins}
       feedback={feedback}
@@ -654,20 +638,12 @@ export function E03M03Mission({
       onRestart={handleRestart}
       onBackToMap={onBackToMap}
       showBackToMapButton={finished}
-      tinyNote="Kamu bisa mengubah jawaban sebelum memeriksa."
       stageContent={renderStage()}
       panelExtras={
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           {!finished && (
-            <NpcDialogCard avatar="📚" speaker="Pustakawan" text={scene.say} />
+            <NpcDialogCard speaker="Pustakawan" text={scene.say} />
           )}
-          <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-extrabold text-amber-900">
-            <span className="inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-              Skor Misi
-            </span>
-            <span className="tabular-nums">{score} / 100</span>
-          </div>
           <DidacticalGatePanel
             title="Didactical Gate – Representation Equivalence"
             items={GATE_ITEMS}

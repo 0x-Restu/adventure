@@ -4,10 +4,18 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  BookOpen,
   Check,
+  Droplets,
+  Grid2x2,
   GripVertical,
+  MessageSquare,
+  Repeat,
   RotateCcw,
+  Scale,
+  Search,
   Sparkles,
+  Utensils,
 } from 'lucide-react';
 import { useGameAudio } from '../../../hooks/useGameAudio';
 import { WrongAttempt } from '../../../types/game';
@@ -49,14 +57,14 @@ const DEFAULT_ANSWERS: ReflectionAnswers = {
 };
 
 const STEPS = [
-  { id: 'S21-1', title: 'Welcome to the Reflection Chamber' },
-  { id: 'S21-2', title: 'Conceptual Reflection' },
-  { id: 'S21-3', title: 'Representation Reflection' },
-  { id: 'S21-4', title: 'Algorithm Reflection' },
-  { id: 'S21-5', title: 'Contextual Reflection' },
-  { id: 'S21-6', title: 'Strategy Reflection' },
-  { id: 'S21-7', title: 'Affective Reflection' },
-  { id: 'S21-8', title: 'Confidence Check & Closing' },
+  { id: 'S21-1', title: 'Orientasi Refleksi' },
+  { id: 'S21-2', title: 'Refleksi Konsep' },
+  { id: 'S21-3', title: 'Refleksi Representasi' },
+  { id: 'S21-4', title: 'Refleksi Algoritma' },
+  { id: 'S21-5', title: 'Refleksi Konteks' },
+  { id: 'S21-6', title: 'Refleksi Strategi' },
+  { id: 'S21-7', title: 'Refleksi Perasaan' },
+  { id: 'S21-8', title: 'Tingkat Keyakinan' },
 ] as const;
 
 const ORDER_LABELS = [
@@ -89,7 +97,7 @@ function loadSavedAnswers(): { data: ReflectionAnswers; notice: string } {
   } catch {
     return {
       data: { ...DEFAULT_ANSWERS },
-      notice: 'Data refleksi tersimpan tidak dapat dibaca. Refleksi baru dimulai.',
+      notice: 'Refleksi baru dimulai.',
     };
   }
 }
@@ -110,7 +118,6 @@ export function E01Reflection({
   const [confirmReset, setConfirmReset] = useState(false);
   const [wrongCount, setWrongCount] = useState(0);
 
-  // Pointer Events reorder state for S21-4
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [dragInfo, setDragInfo] = useState<{
     fromIndex: number;
@@ -132,7 +139,7 @@ export function E01Reflection({
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
-      setStatusMessage('Jawaban tersimpan hanya selama halaman ini terbuka.');
+      setStatusMessage('Jawaban tersimpan selama halaman terbuka.');
       setStatusSuccess(false);
     }
   };
@@ -243,9 +250,7 @@ export function E01Reflection({
     const isCorrect = answers.order.join(',') === '0,1,2';
     if (isCorrect) {
       play('correct');
-      setStatusMessage(
-        'Urutannya tepat: pahami pola, susun aturan, lalu terapkan pada contoh baru.',
-      );
+      setStatusMessage('Urutan tepat: pahami pola, susun aturan, lalu terapkan pada contoh baru.');
       setStatusSuccess(true);
     } else {
       const msg = 'Urutan belum tepat. Atur kembali langkah-langkahnya.';
@@ -269,7 +274,7 @@ export function E01Reflection({
   const goNext = () => {
     if (!canContinue()) {
       play('hint');
-      setStatusMessage('Lengkapi pilihan atau jawaban pada layar ini untuk melanjutkan.');
+      setStatusMessage('Lengkapi pilihan atau jawaban untuk melanjutkan.');
       setStatusSuccess(false);
       return;
     }
@@ -279,9 +284,7 @@ export function E01Reflection({
         const completedAnswers = { ...answers, completed: true };
         persistAnswers(completedAnswers);
         play('complete');
-        setStatusMessage(
-          'Refleksi Episode 1 selesai. Terima kasih sudah merenungkan perjalanan belajarmu!',
-        );
+        setStatusMessage('Refleksi Episode 1 selesai.');
         setStatusSuccess(true);
 
         const score = Math.max(80, 100 - wrongCount * 5);
@@ -333,76 +336,80 @@ export function E01Reflection({
     switch (stepIndex) {
       case 0:
         return (
-          <div className="flex flex-col items-center gap-4 py-4 text-center">
-            <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-violet-600/30 border-2 border-violet-300/60 text-amber-300 shadow-lg">
-              <Sparkles className="h-10 w-10" aria-hidden="true" />
+          <div className="flex items-center gap-4 rounded-2xl border border-violet-300/30 bg-violet-950/40 p-4 sm:p-5">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-violet-300/60 bg-violet-600/30 text-amber-300 shadow-md">
+              <Sparkles className="h-7 w-7" aria-hidden="true" />
             </div>
-            <h3 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
-              Selamat Datang di The Knowledge Chamber
-            </h3>
-            <p className="max-w-lg text-sm leading-relaxed text-violet-100 sm:text-base">
-              Kamu telah menyelesaikan empat misi Episode 1. Sekarang mari kita renungkan konsep, representasi, aturan, strategi, serta keyakinanmu tentang perkalian pecahan.
-            </p>
+            <div>
+              <h3 className="font-display text-lg font-extrabold text-white sm:text-xl">
+                The Knowledge Chamber
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-violet-100 sm:text-sm">
+                Renungkan konsep, model, aturan, strategi, dan keyakinanmu tentang perkalian pecahan setelah menuntaskan empat misi Episode 1.
+              </p>
+            </div>
           </div>
         );
 
       case 1:
         return (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-semibold text-violet-100">
-              Bagaimana kamu menjelaskan makna perkalian pecahan (misalnya 1/2 × 1/3) kepada temanmu dengan kalimatmu sendiri?
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-semibold text-violet-100 sm:text-sm">
+              Bagaimana kamu menjelaskan makna perkalian pecahan (misalnya 1/2 × 1/3) dengan kalimatmu sendiri?
             </p>
             <textarea
-              rows={4}
+              rows={3}
               maxLength={500}
               value={answers.concept}
               onChange={(e) => updateField('concept', e.target.value)}
               aria-label="Jawaban refleksi konseptual"
-              placeholder="Jelaskan dengan kalimatmu sendiri ..."
-              className="w-full rounded-2xl border-2 border-violet-300/50 bg-white/95 p-3.5 text-sm text-slate-900 outline-none focus:border-amber-300"
+              placeholder="Jelaskan dengan kalimatmu sendiri..."
+              className="w-full rounded-xl border-2 border-violet-300/50 bg-white/95 p-2.5 text-xs text-slate-900 outline-none focus:border-amber-300 sm:text-sm"
             />
           </div>
         );
 
       case 2: {
         const repChoices = [
-          'Lebih mudah melihat bagian yang saling tumpang tindih (irisan).',
-          'Menunjukkan hubungan yang jelas antara berbagai representasi.',
-          'Membantu menghitung banyaknya bagian yang menjadi irisan.',
+          'Lebih mudah melihat bagian tumpang tindih (irisan).',
+          'Menunjukkan hubungan antar representasi.',
+          'Membantu menghitung banyak bagian irisan.',
           'Lainnya (tulis alasanmu sendiri).',
         ];
         return (
-          <div className="flex flex-col gap-2.5">
-            <p className="text-sm font-semibold text-violet-100">
-              Mengapa model visual (petak/mosaik) membantumu memahami perkalian pecahan? (Boleh pilih lebih dari satu)
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-semibold text-violet-100 sm:text-sm">
+              Mengapa model visual membantu memahami perkalian pecahan?
             </p>
-            {repChoices.map((label, idx) => {
-              const checked = answers.representation.includes(idx);
-              return (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => toggleListValue('representation', idx)}
-                  aria-pressed={checked}
-                  className={`flex min-h-[48px] items-center gap-3 rounded-2xl border-2 px-4 py-2.5 text-left text-sm font-semibold transition-all ${
-                    checked
-                      ? 'border-amber-300 bg-violet-700/80 text-white'
-                      : 'border-violet-400/40 bg-violet-950/40 text-violet-100 hover:bg-violet-900/50'
-                  }`}
-                >
-                  <span
-                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {repChoices.map((label, idx) => {
+                const checked = answers.representation.includes(idx);
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => toggleListValue('representation', idx)}
+                    aria-pressed={checked}
+                    className={`flex min-h-[40px] items-center gap-2.5 rounded-xl border-2 px-3 py-1.5 text-left text-xs font-semibold transition-all ${
                       checked
-                        ? 'border-amber-300 bg-amber-300 text-slate-900'
-                        : 'border-violet-300/60'
+                        ? 'border-amber-300 bg-violet-700/80 text-white'
+                        : 'border-violet-400/40 bg-violet-950/40 text-violet-100 hover:bg-violet-900/50'
                     }`}
                   >
-                    {checked && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
-                  </span>
-                  <span>{label}</span>
-                </button>
-              );
-            })}
+                    <span
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                        checked
+                          ? 'border-amber-300 bg-amber-300 text-slate-900'
+                          : 'border-violet-300/60'
+                      }`}
+                    >
+                      {checked && <Check className="h-3 w-3" aria-hidden="true" />}
+                    </span>
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
             {answers.representation.includes(3) && (
               <input
@@ -412,7 +419,7 @@ export function E01Reflection({
                 onChange={(e) => updateField('representationOther', e.target.value)}
                 aria-label="Alasan lain"
                 placeholder="Tulis alasanmu..."
-                className="mt-1 min-h-[46px] w-full rounded-xl border-2 border-amber-300/70 bg-white px-3.5 text-sm text-slate-900 outline-none"
+                className="min-h-[38px] w-full rounded-xl border-2 border-amber-300/70 bg-white px-3 text-xs text-slate-900 outline-none sm:text-sm"
               />
             )}
           </div>
@@ -421,12 +428,21 @@ export function E01Reflection({
 
       case 3:
         return (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-semibold text-violet-100">
-              Urutkan langkah menemukan aturan perkalian pecahan dari awal hingga akhir (seret kartu atau tekan panah atas/bawah):
-            </p>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-violet-100 sm:text-sm">
+                Urutkan langkah menemukan aturan perkalian pecahan:
+              </p>
+              <button
+                type="button"
+                onClick={handleCheckOrder}
+                className="inline-flex min-h-[34px] shrink-0 items-center justify-center rounded-xl border-2 border-amber-300 bg-amber-400 px-3 text-xs font-extrabold text-slate-900 shadow-sm transition-all hover:bg-amber-300 active:scale-95"
+              >
+                Periksa urutan
+              </button>
+            </div>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-1.5">
               {answers.order.map((val, idx) => {
                 const isDragging = dragInfo?.fromIndex === idx;
                 const isHover = dragInfo?.hoverIndex === idx && dragInfo.fromIndex !== idx;
@@ -436,11 +452,11 @@ export function E01Reflection({
                     ref={(el) => {
                       cardRefs.current[idx] = el;
                     }}
-                    className={`flex items-center justify-between gap-2 rounded-2xl border-2 p-2.5 transition-all ${
+                    className={`flex items-center justify-between gap-2 rounded-xl border-2 px-2.5 py-1 transition-all ${
                       isDragging
                         ? 'opacity-40 border-amber-300 bg-violet-800'
                         : isHover
-                          ? 'border-emerald-300 bg-violet-700/90 scale-[1.01]'
+                          ? 'border-emerald-300 bg-violet-700/90'
                           : 'border-violet-300/50 bg-white/95 text-slate-900'
                     }`}
                   >
@@ -451,13 +467,13 @@ export function E01Reflection({
                       onPointerUp={handlePointerUpOrder}
                       onPointerCancel={() => setDragInfo(null)}
                       aria-label={`${ORDER_LABELS[val]}. Seret untuk mengurutkan.`}
-                      className="touch-none select-none flex min-h-[44px] flex-1 cursor-grab items-center gap-2.5 text-left font-bold text-slate-900 active:cursor-grabbing"
+                      className="touch-none select-none flex min-h-[34px] flex-1 cursor-grab items-center gap-2 text-left font-bold text-slate-900 active:cursor-grabbing"
                     >
-                      <GripVertical className="h-5 w-5 shrink-0 text-violet-600" aria-hidden="true" />
-                      <span className="tabular-nums flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet-100 text-xs font-extrabold text-violet-900">
+                      <GripVertical className="h-4 w-4 shrink-0 text-violet-600" aria-hidden="true" />
+                      <span className="tabular-nums flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-100 text-[11px] font-extrabold text-violet-900">
                         {idx + 1}
                       </span>
-                      <span className="text-sm">{ORDER_LABELS[val]}</span>
+                      <span className="text-xs sm:text-sm">{ORDER_LABELS[val]}</span>
                     </button>
 
                     <div className="flex items-center gap-1 shrink-0">
@@ -469,9 +485,9 @@ export function E01Reflection({
                           moveOrder(idx, idx - 1);
                         }}
                         aria-label={`Pindahkan ${ORDER_LABELS[val]} ke atas`}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 disabled:opacity-35 hover:bg-slate-100"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 disabled:opacity-35 hover:bg-slate-100"
                       >
-                        <ArrowUp className="h-4 w-4" aria-hidden="true" />
+                        <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
@@ -481,69 +497,59 @@ export function E01Reflection({
                           moveOrder(idx, idx + 1);
                         }}
                         aria-label={`Pindahkan ${ORDER_LABELS[val]} ke bawah`}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 disabled:opacity-35 hover:bg-slate-100"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 disabled:opacity-35 hover:bg-slate-100"
                       >
-                        <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                        <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
                 );
               })}
             </div>
-
-            <button
-              type="button"
-              onClick={handleCheckOrder}
-              className="mt-1 inline-flex min-h-[46px] items-center justify-center self-start rounded-2xl border-2 border-amber-300 bg-amber-400 px-5 text-sm font-extrabold text-slate-900 shadow-sm transition-all hover:bg-amber-300 active:scale-95"
-            >
-              Periksa urutan
-            </button>
           </div>
         );
 
       case 4: {
         const contextCards = [
-          { label: 'Berbagi makanan', icon: '🍕' },
-          { label: 'Mengukur bahan', icon: '🥣' },
-          { label: 'Waktu minum', icon: '💧' },
-          { label: 'Waktu belajar', icon: '📚' },
+          { label: 'Berbagi makanan', Icon: Utensils },
+          { label: 'Mengukur bahan', Icon: Scale },
+          { label: 'Waktu minum', Icon: Droplets },
+          { label: 'Waktu belajar', Icon: BookOpen },
         ];
         return (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-semibold text-violet-100">
-              Dalam situasi apa perkalian pecahan berguna di kehidupan sehari-hari?
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-semibold text-violet-100 sm:text-sm">
+              Situasi nyata di mana perkalian pecahan berguna:
             </p>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {contextCards.map((card, idx) => {
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {contextCards.map(({ label, Icon }, idx) => {
                 const picked = answers.contexts.includes(idx);
                 return (
                   <button
-                    key={card.label}
+                    key={label}
                     type="button"
                     onClick={() => toggleListValue('contexts', idx)}
                     aria-pressed={picked}
-                    className={`flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-3 text-center text-xs font-bold transition-all ${
+                    className={`flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl border-2 p-2 text-center text-xs font-bold transition-all ${
                       picked
                         ? 'border-amber-300 bg-violet-700 text-white shadow-md'
                         : 'border-violet-400/40 bg-violet-950/40 text-violet-100 hover:bg-violet-900/50'
                     }`}
                   >
-                    <span className="text-2xl" aria-hidden="true">
-                      {card.icon}
-                    </span>
-                    <span>{card.label}</span>
+                    <Icon className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                    <span>{label}</span>
                   </button>
                 );
               })}
             </div>
-            <textarea
-              rows={2}
+            <input
+              type="text"
               maxLength={500}
               value={answers.contextExample}
               onChange={(e) => updateField('contextExample', e.target.value)}
               aria-label="Contoh lain"
-              placeholder="Tuliskan contohmu di sini... (opsional)"
-              className="w-full rounded-2xl border border-violet-300/50 bg-white/95 p-3 text-sm text-slate-900 outline-none focus:border-amber-300"
+              placeholder="Contoh lain (opsional)..."
+              className="min-h-[38px] w-full rounded-xl border border-violet-300/50 bg-white/95 px-3 text-xs text-slate-900 outline-none focus:border-amber-300 sm:text-sm"
             />
           </div>
         );
@@ -551,50 +557,48 @@ export function E01Reflection({
 
       case 5: {
         const strategies = [
-          { label: 'Membuat gambar (area model)', value: 'model', icon: '🟩' },
-          { label: 'Mencoba contoh berkali-kali', value: 'examples', icon: '🔁' },
-          { label: 'Mencari pola', value: 'patterns', icon: '🔍' },
-          { label: 'Menjelaskan dengan kata-kata', value: 'words', icon: '💬' },
+          { label: 'Model gambar area', value: 'model', Icon: Grid2x2 },
+          { label: 'Mencoba contoh ulang', value: 'examples', Icon: Repeat },
+          { label: 'Mencari pola', value: 'patterns', Icon: Search },
+          { label: 'Menjelaskan dengan kata', value: 'words', Icon: MessageSquare },
         ];
         return (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-semibold text-violet-100">
-              Strategi apa yang paling membantumu selama Episode 1?
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-semibold text-violet-100 sm:text-sm">
+              Strategi yang paling membantumu selama Episode 1:
             </p>
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {strategies.map((item) => {
-                const picked = answers.strategy === item.value;
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {strategies.map(({ label, value, Icon }) => {
+                const picked = answers.strategy === value;
                 return (
                   <button
-                    key={item.value}
+                    key={value}
                     type="button"
                     onClick={() => {
                       play('click');
-                      updateField('strategy', item.value);
+                      updateField('strategy', value);
                     }}
                     aria-pressed={picked}
-                    className={`flex min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-3 text-center text-xs font-bold transition-all ${
+                    className={`flex min-h-[56px] flex-col items-center justify-center gap-1 rounded-xl border-2 p-2 text-center text-xs font-bold transition-all ${
                       picked
                         ? 'border-amber-300 bg-violet-700 text-white shadow-md'
                         : 'border-violet-400/40 bg-violet-950/40 text-violet-100 hover:bg-violet-900/50'
                     }`}
                   >
-                    <span className="text-2xl" aria-hidden="true">
-                      {item.icon}
-                    </span>
-                    <span>{item.label}</span>
+                    <Icon className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                    <span>{label}</span>
                   </button>
                 );
               })}
             </div>
-            <textarea
-              rows={2}
+            <input
+              type="text"
               maxLength={500}
               value={answers.strategyNote}
               onChange={(e) => updateField('strategyNote', e.target.value)}
               aria-label="Ceritakan strategimu"
-              placeholder="Ceritakan caramu... (opsional)"
-              className="w-full rounded-2xl border border-violet-300/50 bg-white/95 p-3 text-sm text-slate-900 outline-none focus:border-amber-300"
+              placeholder="Ceritakan caramu (opsional)..."
+              className="min-h-[38px] w-full rounded-xl border border-violet-300/50 bg-white/95 px-3 text-xs text-slate-900 outline-none focus:border-amber-300 sm:text-sm"
             />
           </div>
         );
@@ -602,87 +606,86 @@ export function E01Reflection({
 
       case 6: {
         const missions = [
-          ['Misi 1: The Lost Garden', 'mission-1'],
-          ['Misi 2: Crystal Mosaic', 'mission-2'],
-          ['Misi 3: Ancient Pattern', 'mission-3'],
-          ['Misi 4: Harvest Festival', 'mission-4'],
+          ['Misi 1 · The Lost Garden', 'mission-1'],
+          ['Misi 2 · Crystal Mosaic', 'mission-2'],
+          ['Misi 3 · Ancient Pattern', 'mission-3'],
+          ['Misi 4 · Harvest Festival', 'mission-4'],
         ] as const;
         const emotions = [
-          ['Sangat percaya diri', 'very-confident', '😄'],
-          ['Cukup percaya diri', 'confident', '🙂'],
-          ['Biasa saja', 'neutral', '😐'],
-          ['Agak ragu', 'unsure', '😕'],
-          ['Sangat ragu', 'very-unsure', '😟'],
+          ['Sangat yakin', 'very-confident'],
+          ['Cukup yakin', 'confident'],
+          ['Biasa saja', 'neutral'],
+          ['Agak ragu', 'unsure'],
+          ['Sangat ragu', 'very-unsure'],
         ] as const;
         return (
-          <div className="flex flex-col gap-3">
-            <div>
-              <p className="text-xs font-bold text-amber-200 uppercase">
-                Misi yang paling diragukan / menantang:
-              </p>
-              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {missions.map(([label, val]) => {
-                  const picked = answers.mission === val;
-                  return (
-                    <button
-                      key={val}
-                      type="button"
-                      onClick={() => {
-                        play('click');
-                        updateField('mission', val);
-                      }}
-                      aria-pressed={picked}
-                      className={`min-h-[48px] rounded-xl border-2 px-3 py-2 text-xs font-bold transition-all ${
-                        picked
-                          ? 'border-amber-300 bg-violet-700 text-white'
-                          : 'border-violet-400/40 bg-violet-950/40 text-violet-100 hover:bg-violet-900/50'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
+          <div className="flex flex-col gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div>
+                <p className="text-[11px] font-bold text-amber-200 uppercase">
+                  Misi paling menantang:
+                </p>
+                <div className="mt-1 grid grid-cols-2 gap-1.5">
+                  {missions.map(([label, val]) => {
+                    const picked = answers.mission === val;
+                    return (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => {
+                          play('click');
+                          updateField('mission', val);
+                        }}
+                        aria-pressed={picked}
+                        className={`min-h-[36px] rounded-xl border-2 px-2 py-1 text-[11px] font-bold transition-all ${
+                          picked
+                            ? 'border-amber-300 bg-violet-700 text-white'
+                            : 'border-violet-400/40 bg-violet-950/40 text-violet-100 hover:bg-violet-900/50'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-bold text-amber-200 uppercase">Perasaan saat belajar:</p>
+                <div className="mt-1 grid grid-cols-3 gap-1.5 sm:grid-cols-2">
+                  {emotions.map(([label, val]) => {
+                    const picked = answers.emotion === val;
+                    return (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => {
+                          play('click');
+                          updateField('emotion', val);
+                        }}
+                        aria-pressed={picked}
+                        className={`min-h-[34px] rounded-xl border-2 px-2 py-1 text-[11px] font-bold transition-all ${
+                          picked
+                            ? 'border-amber-300 bg-violet-700 text-white'
+                            : 'border-violet-400/40 bg-violet-950/40 text-violet-100 hover:bg-violet-900/50'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
-            <div>
-              <p className="text-xs font-bold text-amber-200 uppercase">Tingkat keyakinanmu:</p>
-              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
-                {emotions.map(([label, val, emoji]) => {
-                  const picked = answers.emotion === val;
-                  return (
-                    <button
-                      key={val}
-                      type="button"
-                      onClick={() => {
-                        play('click');
-                        updateField('emotion', val);
-                      }}
-                      aria-pressed={picked}
-                      className={`flex min-h-[60px] flex-col items-center justify-center gap-1 rounded-xl border-2 p-2 text-center text-[11px] font-bold transition-all ${
-                        picked
-                          ? 'border-amber-300 bg-violet-700 text-white'
-                          : 'border-violet-400/40 bg-violet-950/40 text-violet-100 hover:bg-violet-900/50'
-                      }`}
-                    >
-                      <span className="text-lg" aria-hidden="true">
-                        {emoji}
-                      </span>
-                      <span>{label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <textarea
-              rows={2}
+            <input
+              type="text"
               maxLength={500}
               value={answers.affectiveNote}
               onChange={(e) => updateField('affectiveNote', e.target.value)}
               aria-label="Alasan merasa ragu"
-              placeholder="Tuliskan alasannya di sini ... (opsional)"
-              className="w-full rounded-2xl border border-violet-300/50 bg-white/95 p-3 text-sm text-slate-900 outline-none focus:border-amber-300"
+              placeholder="Catatan tambahan (opsional)..."
+              className="min-h-[36px] w-full rounded-xl border border-violet-300/50 bg-white/95 px-3 text-xs text-slate-900 outline-none focus:border-amber-300"
             />
           </div>
         );
@@ -697,11 +700,11 @@ export function E01Reflection({
           ['5 · Sangat yakin', '5'],
         ] as const;
         return (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-semibold text-violet-100">
-              Seberapa yakin kamu sekarang memahami makna dan aturan perkalian pecahan?
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-semibold text-violet-100 sm:text-sm">
+              Seberapa yakin kamu memahami makna dan aturan perkalian pecahan?
             </p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
               {levels.map(([label, val]) => {
                 const picked = answers.confidence === val;
                 return (
@@ -713,7 +716,7 @@ export function E01Reflection({
                       updateField('confidence', val);
                     }}
                     aria-pressed={picked}
-                    className={`min-h-[54px] rounded-2xl border-2 px-2 py-2 text-center text-xs font-extrabold transition-all ${
+                    className={`min-h-[42px] rounded-xl border-2 px-2 py-1.5 text-center text-xs font-extrabold transition-all ${
                       picked
                         ? 'border-amber-300 bg-emerald-600 text-white shadow-md'
                         : 'border-violet-400/40 bg-violet-950/40 text-violet-100 hover:bg-violet-900/50'
@@ -724,14 +727,14 @@ export function E01Reflection({
                 );
               })}
             </div>
-            <textarea
-              rows={2}
+            <input
+              type="text"
               maxLength={500}
               value={answers.closingNote}
               onChange={(e) => updateField('closingNote', e.target.value)}
               aria-label="Catatan penutup (opsional)"
-              placeholder="Apa hal penting yang kamu pelajari? (opsional)"
-              className="w-full rounded-2xl border border-violet-300/50 bg-white/95 p-3 text-sm text-slate-900 outline-none focus:border-amber-300"
+              placeholder="Hal penting yang dipelajari (opsional)..."
+              className="min-h-[38px] w-full rounded-xl border border-violet-300/50 bg-white/95 px-3 text-xs text-slate-900 outline-none focus:border-amber-300 sm:text-sm"
             />
           </div>
         );
@@ -749,15 +752,15 @@ export function E01Reflection({
         : 'Lanjut';
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 safe-px py-4 sm:px-6 sm:py-6">
-      <div className="overflow-hidden rounded-3xl border-2 border-violet-300/60 bg-gradient-to-b from-[#2E1065] via-[#3B0764] to-[#1E1B4B] p-5 text-white shadow-2xl sm:p-7">
+    <div className="mx-auto flex h-full min-h-0 w-full max-w-5xl flex-col justify-center safe-px py-1.5 sm:px-6 sm:py-3">
+      <div className="flex max-h-full flex-col justify-between overflow-hidden rounded-3xl border-2 border-violet-300/60 bg-gradient-to-b from-[#2E1065] via-[#3B0764] to-[#1E1B4B] p-3.5 text-white shadow-2xl sm:p-5">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-violet-400/30 pb-4">
-          <div>
-            <p className="text-xs font-bold tracking-wider text-amber-300 uppercase">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-violet-400/30 pb-2.5">
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold tracking-wider text-amber-300 uppercase">
               Ruang Refleksi · Episode 1
             </p>
-            <h2 className="font-display mt-0.5 text-xl font-extrabold text-white sm:text-2xl">
+            <h2 className="font-display truncate text-base font-extrabold text-white sm:text-xl">
               The Knowledge Chamber
             </h2>
           </div>
@@ -768,50 +771,50 @@ export function E01Reflection({
               play('click');
               setConfirmReset(true);
             }}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-violet-300/40 bg-violet-900/60 px-3.5 text-xs font-bold text-violet-100 hover:bg-violet-800"
+            className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-xl border border-violet-300/40 bg-violet-900/60 px-3 text-xs font-bold text-violet-100 hover:bg-violet-800"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            <span>Ulangi refleksi</span>
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Ulangi</span>
           </button>
         </div>
 
         {/* Inline Reset Confirmation */}
         {confirmReset && (
-          <div className="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-950/80 p-3.5 sm:flex-row sm:items-center">
+          <div className="mt-2 flex shrink-0 items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-950/80 px-3 py-2">
             <p className="text-xs font-semibold text-amber-100">
-              Hapus semua jawaban refleksi dan mulai dari awal?
+              Hapus jawaban dan mulai ulang?
             </p>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   play('click');
                   setConfirmReset(false);
                 }}
-                className="min-h-[40px] rounded-xl border border-white/30 px-3 text-xs font-bold text-white"
+                className="min-h-[30px] rounded-lg border border-white/30 px-2.5 text-xs font-bold text-white"
               >
                 Batal
               </button>
               <button
                 type="button"
                 onClick={executeReset}
-                className="min-h-[40px] rounded-xl bg-rose-600 px-3 text-xs font-bold text-white"
+                className="min-h-[30px] rounded-lg bg-rose-600 px-2.5 text-xs font-bold text-white"
               >
-                Ya, hapus &amp; ulangi
+                Ya, hapus
               </button>
             </div>
           </div>
         )}
 
         {/* Step Header & Progress */}
-        <div className="mt-4">
-          <div className="flex items-center justify-between text-xs font-bold text-violet-200">
+        <div className="mt-2 shrink-0">
+          <div className="flex items-center justify-between text-[11px] font-bold text-violet-200">
             <span>{step.title}</span>
             <span className="tabular-nums text-amber-300">
               {step.id} · {stepIndex + 1} dari {STEPS.length}
             </span>
           </div>
-          <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-violet-950">
+          <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-violet-950">
             <div
               className="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300"
               style={{ width: `${((stepIndex + 1) / STEPS.length) * 100}%` }}
@@ -820,7 +823,7 @@ export function E01Reflection({
         </div>
 
         {/* Step Body */}
-        <div className="mt-5">{renderStepContent()}</div>
+        <div className="my-2.5 min-h-0">{renderStepContent()}</div>
 
         {/* Status Message */}
         {statusMessage && (
@@ -828,7 +831,7 @@ export function E01Reflection({
             id="reflection-status"
             role="status"
             aria-live="polite"
-            className={`mt-4 rounded-2xl border px-4 py-3 text-sm font-semibold ${
+            className={`mb-2 shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold ${
               statusSuccess
                 ? 'border-emerald-300/60 bg-emerald-950/70 text-emerald-100'
                 : 'border-rose-300/60 bg-rose-950/70 text-rose-100'
@@ -841,13 +844,13 @@ export function E01Reflection({
         {/* Navigation Controls */}
         <nav
           aria-label="Navigasi refleksi"
-          className="mt-6 flex items-center justify-between gap-3 border-t border-violet-400/30 pt-4"
+          className="flex shrink-0 items-center justify-between gap-2 border-t border-violet-400/30 pt-2.5"
         >
           <button
             type="button"
             disabled={stepIndex === 0}
             onClick={goPrevious}
-            className="inline-flex min-h-[48px] items-center gap-1.5 rounded-2xl border border-violet-300/40 bg-violet-900/60 px-4 text-sm font-bold text-white disabled:opacity-35 hover:bg-violet-800"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-violet-300/40 bg-violet-900/60 px-3.5 text-xs font-bold text-white disabled:opacity-35 hover:bg-violet-800 sm:text-sm"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Sebelumnya</span>
@@ -856,7 +859,7 @@ export function E01Reflection({
           <button
             type="button"
             onClick={goNext}
-            className={`inline-flex min-h-[48px] items-center gap-2 rounded-2xl px-5 text-sm font-extrabold transition-all ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 text-xs font-extrabold transition-all sm:text-sm ${
               canContinue()
                 ? 'bg-emerald-500 text-white shadow-md hover:bg-emerald-400 active:scale-95'
                 : 'bg-violet-800/70 text-violet-200'
@@ -868,10 +871,9 @@ export function E01Reflection({
         </nav>
       </div>
 
-      {/* Pointer Drag Floating Ghost for S21-4 */}
       {dragInfo && (
         <div
-          className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-1/2 rounded-2xl border-2 border-amber-300 bg-violet-800 px-4 py-2.5 text-sm font-extrabold text-white shadow-2xl"
+          className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-1/2 rounded-2xl border-2 border-amber-300 bg-violet-800 px-4 py-2 text-xs font-extrabold text-white shadow-2xl"
           style={{ left: dragInfo.x, top: dragInfo.y }}
         >
           {dragInfo.label}

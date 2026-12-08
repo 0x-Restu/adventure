@@ -65,7 +65,7 @@ export function HintButtonPanel({
   const { play } = useGameAudio();
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <button
         type="button"
         disabled={disabled}
@@ -73,22 +73,21 @@ export function HintButtonPanel({
           play('hint');
           onAskHint();
         }}
-        className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border px-4 py-2 text-xs font-extrabold transition-all ${
+        className={`inline-flex min-h-[34px] items-center justify-center gap-1.5 rounded-xl border px-3 py-1 text-xs font-extrabold transition-all ${
           disabled
             ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
             : 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 active:scale-[0.98]'
         }`}
       >
-        <Lightbulb className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
-        <span>Butuh petunjuk?</span>
+        <Lightbulb className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+        <span>Petunjuk</span>
       </button>
 
       {hintText && (
         <div
           role="status"
-          className="rounded-2xl border border-amber-200 bg-amber-50/90 px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-amber-950"
+          className="rounded-xl border border-amber-200 bg-amber-50/90 px-2.5 py-1.5 text-[11px] font-semibold leading-snug text-amber-950"
         >
-          <span className="font-extrabold text-amber-800">Petunjuk: </span>
           {hintText}
         </div>
       )}
@@ -121,7 +120,7 @@ export function JugSvg({
   return (
     <svg
       viewBox="0 0 130 160"
-      className="h-36 w-28 shrink-0 text-slate-700 sm:h-40 sm:w-32"
+      className="h-24 w-20 shrink-0 text-slate-700 sm:h-28 sm:w-24"
       role="img"
       aria-label={label || 'Kendi jus'}
     >
@@ -226,7 +225,7 @@ export function BottleSvg({ full }: { full: boolean }) {
     'M13 24 L27 24 L27 30 Q35 34 35 44 L35 74 Q35 78 31 78 L9 78 Q5 78 5 74 L5 44 Q5 34 13 30 Z';
 
   return (
-    <svg viewBox="0 0 40 84" className="h-14 w-7 text-slate-600" aria-hidden="true">
+    <svg viewBox="0 0 40 84" className="h-10 w-5 text-slate-600 sm:h-12 sm:w-6" aria-hidden="true">
       <defs>
         <clipPath id={clipId}>
           <path d={path} />
@@ -301,7 +300,7 @@ export function ConceptMapSvg({ active }: { active: boolean }) {
   return (
     <svg
       viewBox="0 0 360 210"
-      className="w-full max-w-sm text-slate-800"
+      className="max-h-32 w-full max-w-xs text-slate-800 sm:max-h-36"
       role="img"
       aria-label={`Peta konsep: pecahan, desimal, operasi, dan konteks terhubung ke rantai penyelesaian${active ? '' : ' (belum lengkap)'}`}
     >
@@ -403,7 +402,7 @@ export function NumberLineCompareSvg() {
   return (
     <svg
       viewBox="0 0 420 142"
-      className="w-full text-slate-700"
+      className="max-h-24 w-full text-slate-700"
       role="img"
       aria-label="Garis bilangan diperbesar antara 0,6 dan 0,8. Titik 0,68 berada di kiri titik 0,75 yang sama dengan 3/4."
     >
@@ -528,7 +527,7 @@ export function RibbonSvg({ stage }: { stage: number }) {
   ][Math.min(3, Math.max(0, stage))];
 
   return (
-    <svg viewBox="0 0 480 112" className="w-full text-slate-700" role="img" aria-label={desc}>
+    <svg viewBox="0 0 480 112" className="max-h-20 w-full text-slate-700" role="img" aria-label={desc}>
       {stage === 0 && (
         <>
           <rect x={x0} y={y} width="440" height={h} rx="6" fill="#d97706" />
@@ -692,7 +691,7 @@ export function CouncilBarSvg({ stage }: { stage: number }) {
   ][Math.min(3, Math.max(0, stage))];
 
   return (
-    <svg viewBox="0 0 520 108" className="w-full text-slate-700" role="img" aria-label={desc}>
+    <svg viewBox="0 0 520 108" className="max-h-20 w-full text-slate-700" role="img" aria-label={desc}>
       <path d={`M${x0} 22H${x0 + W}M${x0} 17V27M${x0 + W} 17V27`} stroke="currentColor" strokeOpacity="0.7" strokeWidth="1.5" />
       <text x={x0 + W / 2} y="14" textAnchor="middle" fontSize="12" fontWeight="800" fill="currentColor">
         total 7,5 L
@@ -734,7 +733,7 @@ export function ModelOptionSvg({ kind }: { kind: 'a' | 'b' | 'c' }) {
     const bb = (r * 2) / 6;
     const c = r / 6;
     return (
-      <svg viewBox="0 0 300 74" className="w-full text-slate-700" role="img" aria-label="Batang dengan 2/5 dipakai dan sisanya dibagi 3 : 2 : 1">
+      <svg viewBox="0 0 300 74" className="max-h-14 w-full text-slate-700" role="img" aria-label="Batang dengan 2/5 dipakai dan sisanya dibagi 3 : 2 : 1">
         <rect x={X} y={Y} width={u} height={H} fill="#fbbf24" stroke="#0f172a" strokeWidth="2" />
         <text x={X + u / 2} y={Y + H / 2 + 4} textAnchor="middle" fontSize="12" fontWeight="800" fill="#0f172a">2/5</text>
         <rect x={X + u} y={Y} width={a} height={H} fill="#2dd4bf" stroke="#0f172a" strokeWidth="2" />
@@ -752,7 +751,7 @@ export function ModelOptionSvg({ kind }: { kind: 'a' | 'b' | 'c' }) {
   if (kind === 'b') {
     const w = W / 3;
     return (
-      <svg viewBox="0 0 300 74" className="w-full text-slate-700" role="img" aria-label="Batang 7,5 liter dibagi tiga sama besar">
+      <svg viewBox="0 0 300 74" className="max-h-14 w-full text-slate-700" role="img" aria-label="Batang 7,5 liter dibagi tiga sama besar">
         <rect x={X} y={Y} width={w} height={H} fill="#2dd4bf" stroke="#0f172a" strokeWidth="2" />
         <text x={X + w / 2} y={Y + H / 2 + 4} textAnchor="middle" fontSize="12" fontWeight="800" fill="#0f172a">A</text>
         <rect x={X + w} y={Y} width={w} height={H} fill="#60a5fa" stroke="#0f172a" strokeWidth="2" />
@@ -766,7 +765,7 @@ export function ModelOptionSvg({ kind }: { kind: 'a' | 'b' | 'c' }) {
 
   const w = W / 5;
   return (
-    <svg viewBox="0 0 300 74" className="w-full text-slate-700" role="img" aria-label="Batang dibagi lima, dua bagian dipakai, sisanya tidak dibagi lagi">
+    <svg viewBox="0 0 300 74" className="max-h-14 w-full text-slate-700" role="img" aria-label="Batang dibagi lima, dua bagian dipakai, sisanya tidak dibagi lagi">
       {Array.from({ length: 5 }, (_, i) => (
         <rect
           key={i}
@@ -861,7 +860,7 @@ export function BridgeSvg() {
   return (
     <svg
       viewBox="0 0 560 124"
-      className="w-full text-slate-800"
+      className="max-h-24 w-full text-slate-800"
       role="img"
       aria-label="Situasi nyata diwakili oleh model matematika, model dihitung menjadi penyelesaian, lalu penyelesaian ditafsirkan kembali ke situasi nyata"
     >

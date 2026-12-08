@@ -66,25 +66,32 @@ export function DidacticalGatePanel({
   passedIds: Set<string>;
 }) {
   return (
-    <div className="rounded-2xl border border-teal-200 bg-teal-50/75 p-3.5">
-      <p className="text-xs font-extrabold tracking-wide text-teal-900 uppercase">{title}</p>
-      <ul className="mt-2 flex flex-col gap-1.5">
+    <div className="rounded-xl border border-teal-200 bg-teal-50/75 px-2.5 py-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <p className="truncate text-[10px] font-extrabold tracking-wide text-teal-900 uppercase">
+          {title}
+        </p>
+        <span className="tabular-nums shrink-0 text-[10px] font-extrabold text-teal-800">
+          {passedIds.size}/{items.length}
+        </span>
+      </div>
+      <ul className="mt-1 grid grid-cols-2 gap-1">
         {items.map((item) => {
           const passed = passedIds.has(item.id);
           return (
             <li
               key={item.id}
-              className={`flex items-start gap-2 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[10px] font-semibold leading-tight transition-colors ${
                 passed ? 'bg-emerald-100/90 text-emerald-950' : 'bg-white/80 text-slate-600'
               }`}
             >
               <CheckCircle2
-                className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                className={`h-3 w-3 shrink-0 ${
                   passed ? 'text-emerald-600' : 'text-slate-300'
                 }`}
                 aria-hidden="true"
               />
-              <span>{item.text}</span>
+              <span className="truncate">{item.text}</span>
             </li>
           );
         })}
@@ -94,30 +101,19 @@ export function DidacticalGatePanel({
 }
 
 export function NpcDialogCard({
-  avatar,
   speaker,
   text,
 }: {
-  avatar: string;
+  avatar?: string;
   speaker: string;
   text: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-sky-200 bg-sky-50/85 p-3">
-      <div
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-200 bg-white text-xl shadow-xs"
-        aria-hidden="true"
-      >
-        {avatar}
-      </div>
-      <div className="min-w-0">
-        <p className="text-[11px] font-extrabold tracking-wider text-sky-800 uppercase">
-          {speaker}
-        </p>
-        <p className="mt-0.5 text-xs font-medium leading-relaxed text-slate-800 sm:text-sm">
-          “{text}”
-        </p>
-      </div>
+    <div className="rounded-xl border border-sky-200 bg-sky-50/85 px-2.5 py-1.5">
+      <p className="text-[11px] font-medium leading-snug text-slate-800 sm:text-xs">
+        <span className="font-extrabold tracking-wide text-sky-900">{speaker}: </span>
+        “{text}”
+      </p>
     </div>
   );
 }

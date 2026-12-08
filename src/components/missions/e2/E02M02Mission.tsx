@@ -13,56 +13,42 @@ interface E02M02MissionProps {
 const STEPS = [
   {
     id: 'S06',
-    label: 'OBSERVING THE REPRESENTATIONS',
-    kicker: 'MISI 2 · OBSERVING THE REPRESENTATIONS',
-    icon: '🔎',
+    label: 'MENGAMATI REPRESENTASI',
+    kicker: 'MISI 2 · MENGAMATI',
     title: 'Mengamati representasi',
-    description:
-      'Amati model area, ekspresi simbolik, dan makna verbal. Ketiganya menyatakan situasi pembagian yang sama.',
-    caption: 'S06 · Mengamati representasi',
+    description: 'Amati model area, ekspresi simbolik, dan makna verbal yang sama.',
     total: 1,
   },
   {
     id: 'S07',
-    label: 'MATCHING THE REPRESENTATIONS',
-    kicker: 'MISI 2 · MATCHING THE REPRESENTATIONS',
-    icon: '🧩',
+    label: 'MENCOCOKKAN REPRESENTASI',
+    kicker: 'MISI 2 · MENCOCOKKAN',
     title: 'Mencocokkan representasi',
-    description:
-      'Pilih satu model, ekspresi, dan kalimat yang menyatakan situasi sama. Cocokkan ketiga kelompok.',
-    caption: 'S07 · Mencocokkan representasi',
+    description: 'Pasangkan model, ekspresi, dan kalimat yang menyatakan situasi sama.',
     total: 3,
   },
   {
     id: 'S08',
-    label: 'IDENTIFYING THE ROLES',
-    kicker: 'MISI 2 · IDENTIFYING THE ROLES',
-    icon: '⚖️',
+    label: 'PERAN BILANGAN',
+    kicker: 'MISI 2 · PERAN BILANGAN',
     title: 'Mengenali peran bilangan',
-    description:
-      'Tempatkan 3/4 sebagai kuantitas yang diukur dan 1/4 sebagai ukuran satu unit.',
-    caption: 'S08 · Mengenali peran bilangan',
+    description: 'Tempatkan 3/4 sebagai kuantitas diukur dan 1/4 sebagai ukuran satu unit.',
     total: 2,
   },
   {
     id: 'S09',
-    label: 'DIFFERENT FORMS, SAME MEANING',
-    kicker: 'MISI 2 · DIFFERENT FORMS, SAME MEANING',
-    icon: '🔷',
-    title: 'Berbagai bentuk, makna yang sama',
+    label: 'MAKNA YANG SAMA',
+    kicker: 'MISI 2 · MAKNA YANG SAMA',
+    title: 'Berbagai bentuk, makna sama',
     description: 'Pilih semua representasi yang menyatakan 3/4 ÷ 1/8.',
-    caption: 'S09 · Berbagai bentuk, makna yang sama',
     total: 4,
   },
   {
     id: 'S10',
-    label: 'MISSION 2 REFLECTION',
+    label: 'REFLEKSI MISI 2',
     kicker: 'MISI 2 · REFLEKSI',
-    icon: '🌟',
     title: 'Refleksi Misi 2',
-    description:
-      'Ceritakan kembali peran bilangan dalam pembagian pecahan dan bagaimana model gambar membantu.',
-    caption: 'S10 · Refleksi Misi 2',
+    description: 'Ceritakan peran bilangan dan bagaimana model gambar membantu.',
     total: 2,
   },
 ] as const;
@@ -499,36 +485,36 @@ export function E02M02Mission({
   const renderStage = () => {
     if (stepIndex === 0) {
       return (
-        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 sm:grid-cols-3 sm:p-5">
-          <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-sky-200 bg-white p-4 text-center shadow-xs">
-            <span className="rounded-lg bg-sky-100 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-800 uppercase">
+        <div className="grid grid-cols-3 gap-2 rounded-2xl border border-sky-200 bg-sky-50/70 p-3">
+          <div className="flex flex-col items-center justify-between gap-2 rounded-xl border border-sky-200 bg-white p-3 text-center shadow-xs">
+            <span className="rounded-lg bg-sky-100 px-2 py-0.5 text-[10px] font-extrabold text-sky-800 uppercase">
               Model Area
             </span>
             <FractionStripSvg parts={4} filled={3} />
-            <p className="text-xs font-semibold text-slate-600">
-              3 bagian dari 4 bagian masing-masing berukuran 1/4
+            <p className="text-[11px] font-semibold text-slate-600">
+              3 dari 4 bagian berukuran 1/4
             </p>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-white p-4 text-center shadow-xs">
-            <span className="rounded-lg bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-800 uppercase">
+          <div className="flex flex-col items-center justify-between gap-2 rounded-xl border border-amber-200 bg-white p-3 text-center shadow-xs">
+            <span className="rounded-lg bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 uppercase">
               Ekspresi Simbolik
             </span>
-            <p className="font-display text-2xl font-extrabold text-slate-900">3/4 ÷ 1/4 = 3</p>
-            <p className="text-xs font-semibold text-slate-600">
-              Kuantitas dibagi ukuran satu unit
+            <p className="font-display text-xl font-extrabold text-slate-900">3/4 ÷ 1/4 = 3</p>
+            <p className="text-[11px] font-semibold text-slate-600">
+              Kuantitas ÷ ukuran 1 unit
             </p>
           </div>
 
-          <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-white p-4 text-center shadow-xs">
-            <span className="rounded-lg bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800 uppercase">
+          <div className="flex flex-col items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-white p-3 text-center shadow-xs">
+            <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800 uppercase">
               Makna Verbal
             </span>
-            <p className="text-sm font-bold text-slate-900">
-              “Ada 3 unit berukuran 1/4 di dalam 3/4”
+            <p className="text-xs font-bold text-slate-900">
+              “Ada 3 unit 1/4 di dalam 3/4”
             </p>
-            <p className="text-xs font-semibold text-slate-600">
-              Pembagian berarti mengukur banyak unit
+            <p className="text-[11px] font-semibold text-slate-600">
+              Mengukur banyak unit
             </p>
           </div>
         </div>
@@ -537,11 +523,11 @@ export function E02M02Mission({
 
     if (stepIndex === 1) {
       return (
-        <div className="flex flex-col gap-3 rounded-2xl border border-sky-200 bg-sky-50/60 p-3.5 sm:p-5">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="flex flex-col gap-2 rounded-2xl border border-sky-200 bg-sky-50/60 p-2.5 sm:p-3.5">
+          <div className="grid grid-cols-3 gap-2">
             {/* Column 1: Model */}
-            <div className="flex flex-col gap-2">
-              <p className="text-center text-xs font-extrabold tracking-wider text-sky-800 uppercase">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-center text-[11px] font-extrabold tracking-wider text-sky-800 uppercase">
                 1. Model Area
               </p>
               {MODEL_CARDS.map((card) => {
@@ -558,7 +544,7 @@ export function E02M02Mission({
                       setFeedback(null);
                     }}
                     aria-label={card.label}
-                    className={`flex min-h-[68px] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-2.5 transition-all ${
+                    className={`flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border-2 p-1.5 transition-all ${
                       isMatched
                         ? 'border-emerald-400 bg-emerald-50 opacity-85'
                         : isPicked
@@ -571,15 +557,15 @@ export function E02M02Mission({
                       filled={card.filled}
                       accent={isMatched ? '#10b981' : '#0284c7'}
                     />
-                    <span className="text-xs font-bold text-slate-700">{card.value}</span>
+                    <span className="text-[11px] font-bold text-slate-700">{card.value}</span>
                   </button>
                 );
               })}
             </div>
 
             {/* Column 2: Expression */}
-            <div className="flex flex-col gap-2">
-              <p className="text-center text-xs font-extrabold tracking-wider text-amber-800 uppercase">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-center text-[11px] font-extrabold tracking-wider text-amber-800 uppercase">
                 2. Ekspresi
               </p>
               {EXPRESSION_CARDS.map((card) => {
@@ -596,7 +582,7 @@ export function E02M02Mission({
                       setFeedback(null);
                     }}
                     aria-label={card.label}
-                    className={`flex min-h-[68px] items-center justify-center rounded-2xl border-2 px-3 py-2 font-display text-base font-extrabold transition-all ${
+                    className={`flex min-h-[48px] items-center justify-center rounded-xl border-2 px-2 py-1.5 font-display text-sm font-extrabold transition-all ${
                       isMatched
                         ? 'border-emerald-400 bg-emerald-50 text-emerald-900 opacity-85'
                         : isPicked
@@ -611,8 +597,8 @@ export function E02M02Mission({
             </div>
 
             {/* Column 3: Verbal */}
-            <div className="flex flex-col gap-2">
-              <p className="text-center text-xs font-extrabold tracking-wider text-violet-800 uppercase">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-center text-[11px] font-extrabold tracking-wider text-violet-800 uppercase">
                 3. Makna Verbal
               </p>
               {VERBAL_CARDS.map((card) => {
@@ -629,7 +615,7 @@ export function E02M02Mission({
                       setFeedback(null);
                     }}
                     aria-label={card.label}
-                    className={`flex min-h-[68px] items-center justify-center rounded-2xl border-2 px-3 py-2 text-center text-xs font-bold leading-snug transition-all ${
+                    className={`flex min-h-[48px] items-center justify-center rounded-xl border-2 px-2 py-1 text-center text-[11px] font-bold leading-tight transition-all ${
                       isMatched
                         ? 'border-emerald-400 bg-emerald-50 text-emerald-900 opacity-85'
                         : isPicked
@@ -649,22 +635,21 @@ export function E02M02Mission({
 
     if (stepIndex === 2) {
       return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 sm:p-6">
-          <div className="rounded-2xl border border-sky-200 bg-white p-4 text-center shadow-xs">
-            <p className="text-xs font-bold text-slate-500 uppercase">Ekspresi Pembagian</p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-slate-900">
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-sky-200 bg-sky-50/70 p-3">
+          <div className="rounded-xl border border-sky-200 bg-white px-3 py-2 text-center shadow-xs">
+            <p className="font-display text-lg font-extrabold text-slate-900">
               3/4 ÷ 1/4 = 3
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2.5">
             <button
               ref={dividendRef}
               type="button"
               disabled={locked}
               onClick={() => placeRoleTap('dividend')}
               aria-label="Area kuantitas yang diukur, pembilang 3/4"
-              className={`flex min-h-[100px] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-4 text-center transition-all ${
+              className={`flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-xl border-2 p-2.5 text-center transition-all ${
                 locked
                   ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
                   : dragInfo?.hoverTarget === 'dividend' || activeRoleCard
@@ -674,14 +659,11 @@ export function E02M02Mission({
                       : 'border-dashed border-slate-300 bg-white text-slate-500'
               }`}
             >
-              <span className="text-xs font-extrabold tracking-wider text-sky-800 uppercase">
-                Kuantitas yang Diukur
+              <span className="text-[11px] font-extrabold tracking-wider text-sky-800 uppercase">
+                Kuantitas Diukur
               </span>
-              <span className="font-display text-2xl font-extrabold text-slate-900">
+              <span className="font-display text-xl font-extrabold text-slate-900">
                 {rolePlacements.dividend || '?'}
-              </span>
-              <span className="text-[11px] font-semibold text-slate-500">
-                Seret atau ketuk untuk mengisi
               </span>
             </button>
 
@@ -691,7 +673,7 @@ export function E02M02Mission({
               disabled={locked}
               onClick={() => placeRoleTap('divisor')}
               aria-label="Area ukuran satu unit, pembagi 1/4"
-              className={`flex min-h-[100px] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-4 text-center transition-all ${
+              className={`flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-xl border-2 p-2.5 text-center transition-all ${
                 locked
                   ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
                   : dragInfo?.hoverTarget === 'divisor' || activeRoleCard
@@ -701,48 +683,40 @@ export function E02M02Mission({
                       : 'border-dashed border-slate-300 bg-white text-slate-500'
               }`}
             >
-              <span className="text-xs font-extrabold tracking-wider text-amber-800 uppercase">
-                Ukuran Satu Unit
+              <span className="text-[11px] font-extrabold tracking-wider text-amber-800 uppercase">
+                Ukuran 1 Unit
               </span>
-              <span className="font-display text-2xl font-extrabold text-slate-900">
+              <span className="font-display text-xl font-extrabold text-slate-900">
                 {rolePlacements.divisor || '?'}
-              </span>
-              <span className="text-[11px] font-semibold text-slate-500">
-                Seret atau ketuk untuk mengisi
               </span>
             </button>
           </div>
 
-          <div className="flex flex-col items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3.5">
-            <span className="text-xs font-semibold text-slate-600">
-              Seret kartu ke kotak peran, atau ketuk kartu lalu ketuk kotaknya:
-            </span>
-            <div className="flex flex-wrap justify-center gap-3">
-              {(['3/4', '1/4'] as const).map((val) => {
-                const isArmed = activeRoleCard === val;
-                return (
-                  <button
-                    key={val}
-                    type="button"
-                    disabled={locked}
-                    onPointerDown={(e) => handlePointerDownRole(e, val)}
-                    onPointerMove={handlePointerMoveRole}
-                    onPointerUp={(e) => handlePointerUpRole(e, val)}
-                    onPointerCancel={handlePointerCancelRole}
-                    aria-label={`Kartu pecahan ${val}`}
-                    style={{ touchAction: 'none' }}
-                    className={`inline-flex min-h-[50px] min-w-[110px] cursor-grab items-center justify-center gap-2 rounded-2xl border-2 px-4 font-display text-lg font-extrabold transition-all select-none active:cursor-grabbing ${
-                      isArmed
-                        ? 'border-sky-600 bg-sky-50 text-sky-900 ring-4 ring-sky-200'
-                        : 'border-amber-300 bg-amber-50 text-amber-950 shadow-xs hover:border-amber-400'
-                    }`}
-                  >
-                    <GripHorizontal className="h-4 w-4 text-amber-600" aria-hidden="true" />
-                    <span>{val}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white p-2">
+            {(['3/4', '1/4'] as const).map((val) => {
+              const isArmed = activeRoleCard === val;
+              return (
+                <button
+                  key={val}
+                  type="button"
+                  disabled={locked}
+                  onPointerDown={(e) => handlePointerDownRole(e, val)}
+                  onPointerMove={handlePointerMoveRole}
+                  onPointerUp={(e) => handlePointerUpRole(e, val)}
+                  onPointerCancel={handlePointerCancelRole}
+                  aria-label={`Kartu pecahan ${val}`}
+                  style={{ touchAction: 'none' }}
+                  className={`inline-flex min-h-[40px] min-w-[96px] cursor-grab items-center justify-center gap-1.5 rounded-xl border-2 px-3 font-display text-base font-extrabold transition-all select-none active:cursor-grabbing ${
+                    isArmed
+                      ? 'border-sky-600 bg-sky-50 text-sky-900 ring-2 ring-sky-200'
+                      : 'border-amber-300 bg-amber-50 text-amber-950 shadow-xs hover:border-amber-400'
+                  }`}
+                >
+                  <GripHorizontal className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+                  <span>{val}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       );
@@ -750,7 +724,7 @@ export function E02M02Mission({
 
     if (stepIndex === 3) {
       return (
-        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 sm:grid-cols-2 sm:p-5">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-sky-200 bg-sky-50/70 p-3">
           {S09_FORMS.map((item) => {
             const isPicked = selectedForms.has(item.id);
             return (
@@ -854,20 +828,14 @@ export function E02M02Mission({
     }
 
     return (
-      <div className="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5">
+      <div className="rounded-xl border border-slate-200 bg-slate-50/90 px-3 py-2">
         <div className="flex items-center justify-between text-xs font-bold text-slate-700">
           <span>Kemajuan</span>
           <span className="tabular-nums text-sky-700">
             {progress.count} / {progress.total}
           </span>
         </div>
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
-          <div
-            className="h-full rounded-full bg-sky-500 transition-all duration-300"
-            style={{ width: `${Math.min(100, (progress.count / progress.total) * 100)}%` }}
-          />
-        </div>
-        <p className="mt-2 text-xs text-slate-600">{selectionHint}</p>
+        <p className="mt-0.5 text-[11px] text-slate-600">{selectionHint}</p>
       </div>
     );
   };
@@ -875,16 +843,13 @@ export function E02M02Mission({
   return (
     <>
       <MissionShell
-        missionBadge="EPISODE 2 • MISI 2"
+        missionBadge="EPISODE 2 · MISI 2"
         missionTitle="The Bridge of Units"
-        missionSubtitle="Hubungkan model, ekspresi, dan makna verbal untuk memahami pembagian pecahan."
         stageLabel="THE BRIDGE OF UNITS"
         stageTip={locked ? 'Jawaban benar' : step.description}
-        stageFooter="🌉 Satu situasi, beberapa representasi yang saling terhubung."
         sceneLabel={`${step.id} · ${step.label}`}
         progressLabel={`${stepIndex + 1} dari ${STEPS.length}`}
         progressPercent={((stepIndex + 1) / STEPS.length) * 100}
-        sceneIcon={step.icon}
         kicker={step.kicker}
         title={step.title}
         description={step.description}
@@ -906,11 +871,6 @@ export function E02M02Mission({
         onRestart={handleRestart}
         onBackToMap={onBackToMap}
         showBackToMapButton={finished || (locked && stepIndex === STEPS.length - 1)}
-        tinyNote={
-          locked
-            ? 'Lanjutkan petualangan untuk membuka tahap berikutnya.'
-            : 'Kamu bisa mengubah pilihan sebelum memeriksa jawaban.'
-        }
         stageContent={renderStage()}
         panelExtras={renderPanelExtras()}
       />
